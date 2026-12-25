@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>frieze — 分數練習</title>
+<style>
+  :root{
+    --bg:#f2f6fb;
+    --bg2:#e9f0f9;
+    --card:#ffffff;
+    --ink:#26324d;
+    --muted:#6b7893;
+    --blue:#4a7dd4;
+    --cyan:#5ab8d6;
+    --glowOn:0 2px 8px rgba(74,125,212,.22);
+    --good:#5a9a7c;
+    --bad:#d06a80;
+    --gold:#c29a52;
+    --r:20px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
+    background:radial-gradient(1200px 800px at 20% -10%, var(--bg) 0%, var(--bg2) 60%, #e1ebf7 100%);
+    color:var(--ink);
+    min-height:100vh;
+    -webkit-user-select:none; user-select:none;
+  }
+  .wrap{max-width:900px; margin:0 auto; padding:18px 20px 140px;}
+
+  /* Header */
+  header{display:flex; align-items:center; gap:12px; padding:8px 4px 14px; flex-wrap:wrap;}
+  .logo{font-size:26px; font-weight:800; letter-spacing:1px;
+    background:linear-gradient(90deg,var(--blue),var(--cyan));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:0 1px 3px rgba(74,125,212,.18);}
+  .logo small{display:block; font-size:11px; font-weight:600; color:var(--muted); letter-spacing:2px;
+    -webkit-text-fill-color:var(--muted);}
+  .hud{margin-left:auto; display:flex; align-items:center; gap:8px;}
+  .chip{background:#fff; border:1px solid #dbe5f5; border-radius:999px; padding:6px 12px; font-size:13px;
+    font-weight:700; color:var(--ink); box-shadow:0 2px 8px rgba(30,60,120,.06); display:flex; align-items:center; gap:6px;
+    transition:transform .2s ease, box-shadow .2s ease;}
+  .chip b{color:var(--blue);}
+  .mute{width:38px; height:38px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
+    border:1px solid #dbe5f5; background:#fff; font-size:18px; cursor:pointer;
+    box-shadow:0 2px 8px rgba(30,60,120,.06); transition:transform .12s ease, border-color .2s ease;}
+  .mute:hover{border-color:#bfd3f5;}
+  .mute:active{transform:scale(.92);}
+
+  .fire{position:relative; display:inline-block; transform-origin:50% 85%;}
+  .fire.bump{animation:fireBump .9s cubic-bezier(.2,1.4,.4,1);}
+  .fire.bump::after{content:""; position:absolute; inset:-7px; border-radius:50%;
+    border:2px solid rgba(255,160,50,.9); pointer-events:none; opacity:0;
+    animation:fireRing .75s ease-out;}
+  @keyframes fireBump{
+    0%{transform:scale(1) rotate(0);}
+    15%{transform:scale(1.9) rotate(-18deg); filter:drop-shadow(0 0 10px rgba(255,150,40,.95)) drop-shadow(0 0 22px rgba(255,90,20,.8));}
+    32%{transform:scale(1.4) rotate(14deg); filter:drop-shadow(0 0 8px rgba(255,150,40,.9));}
+    48%{transform:scale(1.75) rotate(-10deg); filter:drop-shadow(0 0 12px rgba(255,170,50,.95)) drop-shadow(0 0 24px rgba(255,80,10,.75));}
+    64%{transform:scale(1.3) rotate(7deg); filter:drop-shadow(0 0 8px rgba(255,150,40,.85));}
+    80%{transform:scale(1.5) rotate(-3deg); filter:drop-shadow(0 0 6px rgba(255,150,40,.7));}
+    100%{transform:scale(1) rotate(0); filter:drop-shadow(0 0 0 rgba(255,150,40,0));}
+  }
+  @keyframes fireRing{0%{opacity:.9; transform:scale(.45);}100%{opacity:0; transform:scale(2);}}
+
+  /* Tabs */
+  .tabs{display:flex; gap:8px; background:#fff; padding:6px; border-radius:999px;
+    border:1px solid #dbe5f5; box-shadow:0 4px 16px rgba(30,60,120,.08); margin-bottom:20px;}
+  .tab{flex:1; border:none; background:transparent; font-size:17px; font-weight:800; color:var(--muted);
+    padding:13px 10px; border-radius:999px; cursor:pointer; transition:all .25s ease; letter-spacing:1px;}
+  .tab:hover:not(.active){color:var(--blue); background:#f4f8ff;}
+  .tab.active{color:#fff; background:linear-gradient(90deg,var(--blue),var(--cyan));
+    box-shadow:0 2px 8px rgba(74,125,212,.22);}
+
+  /* Buttons */
+  .btn{border:none; cursor:pointer; font-family:inherit; font-weight:800; font-size:17px; color:#fff;
+    background:linear-gradient(90deg,var(--blue),var(--cyan)); padding:15px 26px; border-radius:var(--r);
+    box-shadow:0 4px 14px rgba(74,125,212,.28);
+    transition:transform .12s ease, box-shadow .2s ease, filter .2s ease; letter-spacing:1px;}
+  .btn:hover{filter:brightness(1.03); box-shadow:0 6px 18px rgba(74,125,212,.34);}
+  .btn:active{transform:scale(.95);}
+  .btn.ghost{background:#fff; color:var(--blue); border:2px solid #cfe0ff;
+    box-shadow:0 4px 12px rgba(30,60,120,.08);}
+  .btn.ghost:hover{background:#f4f8ff; border-color:#adc9fb;}
+  .btn.ghost:active{background:#eaf2ff;}
+  button:focus-visible, input:focus-visible{outline:3px solid rgba(74,125,212,.35); outline-offset:2px;}
+
+  /* Cards */
+  .card{background:var(--card); border-radius:24px; border:1px solid #e3edfb;
+    box-shadow:0 8px 24px rgba(30,60,120,.08); padding:22px; margin-bottom:18px;
+    animation:cardIn .3s ease;}
+
+  /* Learn */
+  .learn h2{font-size:20px; margin:4px 0 14px;}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  @media(max-width:640px){.grid{grid-template-columns:1fr;}}
+  .skill{background:#f7fbff; border:1px solid #e3edfb; border-radius:18px; padding:16px;
+    transition:transform .15s ease, box-shadow .2s ease, border-color .2s ease;}
+  .skill:hover,.term:hover{border-color:#cfe0ff; box-shadow:0 4px 12px rgba(30,60,120,.06);}
+  .skill h3{margin:0 0 6px; font-size:16px; color:var(--blue);}
+  .skill p{margin:0; font-size:14px; line-height:1.6; color:var(--muted);}
+  .skill .frac, .skill .frac .num{border-color:currentColor;}
+  .term{background:#f7fbff; border:1px solid #e3edfb; border-radius:16px; padding:14px 16px;
+    transition:border-color .2s ease, box-shadow .2s ease;}
+  .term b{color:var(--ink);}
+  .term p{margin:4px 0 0; font-size:14px; color:var(--muted); line-height:1.6;}
+  .hint{background:linear-gradient(90deg,#eaf3ff,#e6fbff); border-left:4px solid var(--cyan);
+    border-radius:14px; padding:12px 16px; font-size:14px; color:var(--ink); margin-top:10px;}
+  .hint b{color:var(--blue);}
+
+  /* Fraction rendering */
+  .frac{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 3px; line-height:1.1;}
+  .frac .num{padding:1px 6px; border-bottom:2px solid currentColor;}
+  .frac .den{padding:1px 6px;}
+  .op{font-weight:800; margin:0 6px; color:var(--muted);}
+
+  /* Practice */
+  .qcard{background:var(--card); border-radius:24px; border:1px solid #e3edfb;
+    box-shadow:0 8px 24px rgba(30,60,120,.08); padding:24px; margin-bottom:18px; position:relative; overflow:hidden;
+    animation:cardIn .3s ease;}
+  .qmeta{display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap;}
+  .qdots{display:inline-flex; gap:6px; align-items:center; margin-left:4px;}
+  .qdot{width:10px; height:10px; border-radius:50%; background:#dce6f5; transition:background .25s ease, transform .25s ease;}
+  .qdot.cur{background:var(--blue); transform:scale(1.2);}
+  .qdot.ok{background:var(--good);}
+  .qdot.no{background:var(--bad);}
+  .exitbtn{margin-left:auto; border:1px solid #d6e2f2; background:#fff; color:var(--muted);
+    font-family:inherit; font-weight:700; font-size:14px; padding:7px 15px; border-radius:999px; cursor:pointer;
+    transition:transform .12s ease, border-color .2s ease, color .2s ease;}
+  .exitbtn:active{transform:scale(.94);}
+  .exitbtn:hover{border-color:var(--bad); color:var(--bad);}
+  .badge{font-size:12px; font-weight:800; padding:5px 12px; border-radius:999px; letter-spacing:1px;}
+  .badge.easy{background:#e7f1ec; color:#3f7a60;}
+  .badge.med{background:#f3ecdf; color:#9a7a3f;}
+  .badge.hard{background:#ffe7ec; color:#d6335c;}
+  .qnum{font-size:13px; color:var(--muted); font-weight:700;}
+  .prompt{font-size:40px; text-align:center; padding:26px 6px; font-weight:800; min-height:100px;
+    display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:2px;}
+  .prompt .frac .num,.prompt .frac .den{padding:1px 10px;}
+  .prompt .frac .num{border-width:3px;}
+  .options{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .option{border:2px solid #dbe6f7; background:#fbfdff; border-radius:18px; padding:18px 8px; font-size:24px;
+    font-weight:800; color:var(--ink); cursor:pointer; font-family:inherit; position:relative;
+    transition:transform .12s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;}
+  .option:hover:not(:disabled){border-color:#9dbdf0; background:#f3f8ff; transform:translateY(-1px);}
+  .option:active:not(:disabled){transform:scale(.95);}
+  .option .frac .num,.option .frac .den{padding:0 8px;}
+  .option.pick{animation:pop .35s ease;}
+  .option.correct{border-color:var(--good); background:#eef6f1; color:#3f7a60;
+    box-shadow:0 0 6px rgba(90,154,124,.28);}
+  .option.wrong{border-color:var(--bad); background:#fbeef1; color:#b04a63;
+    box-shadow:0 0 6px rgba(208,106,128,.28);}
+  .option:disabled{cursor:default; opacity:.92;}
+  @keyframes pop{0%{transform:scale(1);}40%{transform:scale(1.08);}100%{transform:scale(1);}}
+
+  .typed{text-align:center; margin-top:6px;}
+  .typed-hint{font-size:13px; color:var(--muted); margin:0 0 12px;}
+  .typed-row{display:flex; align-items:center; justify-content:center; gap:20px; flex-wrap:wrap;}
+  .typed-row input{font-family:inherit; font-weight:800; color:var(--ink); text-align:center;
+    border:2px solid #d6e2f2; border-radius:12px; background:#fbfdff;
+    -webkit-appearance:none; appearance:none; caret-color:var(--blue);
+    transition:border-color .15s ease, box-shadow .15s ease;}
+  .typed-row input:focus{outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(74,125,212,.12);}
+  .typed-row input::placeholder{color:#a9b6cc; font-weight:700; font-size:15px;}
+  .wholein{width:86px; height:58px; font-size:28px;}
+  .frac-stack{display:flex; flex-direction:column; align-items:center; gap:3px;}
+  .frac-stack input{width:98px; height:50px; font-size:28px;}
+  .frac-stack .fbar{width:106px; height:3px; background:var(--ink); border-radius:2px;}
+  .typed-ok{margin-top:18px;}
+  .shake{animation:shake .4s ease;}
+  @keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-8px);}40%{transform:translateX(8px);}60%{transform:translateX(-5px);}80%{transform:translateX(5px);}}
+
+  .feedback{margin-top:16px; font-size:17px; font-weight:700; min-height:28px; text-align:center;}
+  .feedback.ok{color:var(--good);}
+  .feedback.no{color:var(--bad);}
+  .nextrow{text-align:center; margin-top:14px;}
+  .hidden{display:none !important;}
+
+  /* Mascot */
+  .mascot{position:fixed; right:16px; bottom:16px; width:108px; height:108px; z-index:40; pointer-events:none;}
+  .mascot svg{width:100%; height:100%; filter:drop-shadow(0 6px 12px rgba(30,60,120,.25));}
+  .mascot .bub{position:absolute; bottom:108px; right:-4px; background:#fff; border:2px solid #cfe0ff;
+    border-radius:16px; padding:8px 12px; font-size:13px; font-weight:700; color:var(--ink);
+    box-shadow:0 4px 14px rgba(30,60,120,.15); animation:bubIn .3s ease; max-width:190px; white-space:normal;}
+  .mascot .bub:after{content:""; position:absolute; bottom:-8px; right:26px; width:14px; height:14px;
+    background:#fff; border-right:2px solid #cfe0ff; border-bottom:2px solid #cfe0ff; transform:rotate(45deg);}
+  @keyframes bubIn{from{opacity:0; transform:translateY(8px) scale(.9);}to{opacity:1; transform:none;}}
+  .float{animation:floaty 3.4s ease-in-out infinite;}
+  @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-9px);}}
+  .hop{animation:hop .7s ease;}
+  @keyframes hop{0%{transform:translateY(0) scale(1);}30%{transform:translateY(-22px) scale(1.08);}
+    55%{transform:translateY(0) scale(.96);}75%{transform:translateY(-8px) scale(1.02);}100%{transform:translateY(0) scale(1);}}
+  .sad{animation:sad .8s ease;}
+  @keyframes sad{0%{transform:translateY(0) rotate(0);}30%{transform:translateY(4px) rotate(-6deg);}
+    60%{transform:translateY(0) rotate(5deg);}100%{transform:translateY(0) rotate(0);}}
+
+  /* Mobile tweaks */
+  @media(max-width:600px){
+    .wrap{padding:14px 14px 120px;}
+    .prompt{font-size:34px; padding:18px 4px;}
+    .option{font-size:21px; padding:15px 6px;}
+    .mascot{width:80px; height:80px; right:10px; bottom:10px;}
+    .mascot .bub{bottom:82px; max-width:160px; font-size:12px;}
+  }
+
+  /* Celebration overlay */
+  #celebrate{position:fixed; inset:0; z-index:100; display:none; overflow:hidden;
+    background:radial-gradient(circle at 50% 20%, #141a3a 0%, #050818 70%);}
+  #celebrate.show{display:block;}
+  .stars{position:absolute; inset:0;}
+  .star{position:absolute; font-size:34px; color:#fff; text-shadow:0 0 14px #fff, 0 0 30px var(--cyan);
+    animation:twinkle 1.2s ease-in-out infinite;}
+  @keyframes twinkle{0%,100%{opacity:.5; transform:scale(.8);}50%{opacity:1; transform:scale(1.2);}}
+  .earth{position:absolute; left:50%; bottom:-120px; transform:translateX(-50%); width:520px; height:520px;
+    border-radius:50%; background:radial-gradient(circle at 35% 35%, #39c6ff 0%, #1a6cff 45%, #0b2a66 75%);
+    box-shadow:0 0 60px rgba(57,198,255,.35);}
+  .earth .land{position:absolute; left:20%; top:22%; width:55%; height:38%; border-radius:50%;
+    background:radial-gradient(circle at 40% 40%, #39d98a, #0f9d5f); opacity:.85;}
+  .earth .land2{position:absolute; right:8%; bottom:20%; width:34%; height:26%; border-radius:50%;
+    background:radial-gradient(circle at 50% 50%, #39d98a, #0f9d5f); opacity:.8;}
+  .flyer{position:absolute; left:50%; top:68%; transform:translate(-50%,-120vh); width:150px; height:150px; z-index:5;}
+  .flyer svg{width:100%; height:100%; filter:drop-shadow(0 4px 14px rgba(0,0,0,.35));}
+  .flyer.go{animation:flyDown 1.25s cubic-bezier(.35,.05,.4,1) forwards;}
+  @keyframes flyDown{0%{transform:translate(-50%,-120vh) scale(.6) rotate(-10deg);}
+    70%{transform:translate(-50%,0) scale(1.05) rotate(0);}
+    88%{transform:translate(-50%,0) scale(.85,.65);}
+    100%{transform:translate(-50%,0) scale(.55,.35); opacity:0;}}
+  .flyer .fstar{position:absolute; font-size:24px; color:#f0c95c; text-shadow:0 0 10px rgba(240,201,92,.8);
+    opacity:0; animation:fstarIn .4s ease forwards;}
+  .flyer .fstar[data-i="0"]{left:-30px; top:32px; animation-delay:.1s;}
+  .flyer .fstar[data-i="1"]{left:50%; top:-16px; transform:translateX(-50%); animation-delay:.2s;}
+  .flyer .fstar[data-i="2"]{right:-30px; top:40px; animation-delay:.3s;}
+  @keyframes fstarIn{from{opacity:0; transform:scale(.3);}to{opacity:1; transform:scale(1);}}
+  .impact{position:absolute; left:50%; top:68%; z-index:6; display:none;}
+  .impact.show{display:block;}
+  .impact .rock{position:absolute; left:0; top:0; background:#8a6a4a; border-radius:3px; animation:rockFly .9s ease-out forwards;}
+  .impact .dust{position:absolute; left:0; top:0; border-radius:50%; background:rgba(180,150,110,.7); animation:dustOut 1s ease-out forwards;}
+  .impact .shock{position:absolute; left:0; top:0; width:20px; height:20px; border-radius:50%;
+    border:4px solid rgba(255,255,255,.8); transform:translate(-50%,-50%); animation:ringOut2 .8s ease-out forwards;}
+  @keyframes rockFly{0%{transform:translate(0,0) rotate(0); opacity:1;}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot)); opacity:0;}}
+  @keyframes dustOut{0%{transform:translate(0,0) scale(.4); opacity:.9;}100%{transform:translate(var(--dx),var(--dy)) scale(2.4); opacity:0;}}
+  @keyframes ringOut2{0%{width:20px; height:20px; opacity:1;}100%{width:320px; height:320px; opacity:0;}}
+  .pops{position:absolute; left:50%; top:68%; z-index:7; transform:translateX(-50%);}
+  .popstar{position:absolute; top:0; font-size:40px; color:#f0c95c; text-shadow:0 0 14px rgba(240,201,92,.9);
+    opacity:0; transform:scale(.2);}
+  .popstar[data-i="0"]{margin-left:-70px;}
+  .popstar[data-i="1"]{margin-left:-20px;}
+  .popstar[data-i="2"]{margin-left:30px;}
+  .popstar.show{animation:popStar .6s cubic-bezier(.2,1.4,.4,1) forwards;}
+  @keyframes popStar{0%{opacity:0; transform:scale(.2) translateY(30px);}60%{opacity:1; transform:scale(1.3) translateY(-8px);}
+    100%{opacity:1; transform:scale(1) translateY(-26px);}}
+  .msg{position:absolute; left:50%; bottom:16%; transform:translateX(-50%); z-index:8; text-align:center;
+    color:#fff; font-size:26px; font-weight:800; text-shadow:0 2px 10px rgba(0,0,0,.5); opacity:0;}
+  .msg.show{animation:msgIn .5s ease forwards;}
+  @keyframes msgIn{from{opacity:0; transform:translate(-50%,20px);}to{opacity:1; transform:translate(-50%,0);}}
+  .msg .sub{font-size:15px; font-weight:600; color:#cfe3f5; margin-top:6px;}
+  .msg .again{display:inline-block; margin-top:16px; background:#fff; color:#26324d; border:none;
+    border-radius:999px; padding:12px 26px; font-size:16px; font-weight:800; cursor:pointer;
+    box-shadow:0 4px 14px rgba(0,0,0,.3);}
+  .msg .again:active{transform:scale(.95);}
+
+  /* Review */
+  .review-item{border:1px solid #e3edfb; border-radius:16px; padding:14px 16px; margin-bottom:10px; background:#fbfdff;}
+  .review-item .q{font-size:16px; font-weight:700; margin-bottom:6px;}
+  .review-item .line{font-size:14px; margin:3px 0; color:var(--muted);}
+  .review-item.ok{border-left:4px solid var(--good);}
+  .review-item.no{border-left:4px solid var(--bad);}
+  .review-item.minor{border-left:4px solid var(--gold);}
+  .example{background:#faf5ea; border:1px solid #e8d9b4; border-radius:12px; padding:10px 14px; margin-top:8px;
+    font-size:14px; color:#8a6d3a;}
+
+  .revbtn{position:relative;}
+  .revbadge{position:absolute; top:-8px; right:-8px; background:var(--bad); color:#fff; font-size:12px;
+    font-weight:800; border-radius:999px; min-width:22px; height:22px; line-height:22px; text-align:center;
+    padding:0 6px; box-shadow:0 2px 8px rgba(255,93,122,.5);}
+
+  .section-title{font-size:20px; font-weight:800; margin:6px 0 12px; display:flex; align-items:center; gap:8px;}
+  .section-title .dot{width:10px; height:10px; border-radius:50%; background:var(--cyan); box-shadow:0 0 6px rgba(90,184,214,.5);}
+  .intro{color:var(--muted); font-size:15px; line-height:1.7; margin:0 0 14px;}
+
+  @keyframes cardIn{from{opacity:0; transform:translateY(10px);}to{opacity:1; transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<!-- ===== Uxie symbol (drawn once, reused) ===== -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="uxieSymbol" viewBox="0 0 240 240">
+    <!-- tails (behind) -->
+    <g>
+      <path d="M112 188 C 100 200 90 208 84 214" stroke="#cdd7e4" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M128 188 C 140 200 150 208 156 214" stroke="#cdd7e4" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M84 212 C 72 220 68 232 74 238 C 78 234 82 234 84 230 C 86 234 90 234 94 238 C 100 232 96 220 84 212 Z" fill="#cdd7e4"/>
+      <circle cx="84" cy="224" r="5" fill="#e8485a"/>
+      <path d="M156 212 C 144 220 140 232 146 238 C 150 234 154 234 156 230 C 158 234 162 234 166 238 C 172 232 168 220 156 212 Z" fill="#cdd7e4"/>
+      <circle cx="156" cy="224" r="5" fill="#e8485a"/>
+    </g>
+    <!-- body -->
+    <path d="M120 48 C 88 48 62 74 62 112 C 62 154 88 186 120 198 C 152 186 178 154 178 112 C 178 74 152 48 120 48 Z" fill="#cdd7e4"/>
+    <!-- arms -->
+    <path d="M74 132 C 64 130 56 124 50 118" stroke="#cdd7e4" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M166 132 C 176 130 184 124 190 118" stroke="#cdd7e4" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <!-- feet -->
+    <path d="M104 192 L110 208 L116 192 Z" fill="#cdd7e4"/>
+    <path d="M124 192 L130 208 L136 192 Z" fill="#cdd7e4"/>
+    <!-- helmet (crown with 4 rounded bumps) -->
+    <rect x="66" y="42" width="108" height="30" rx="15" fill="#f6c944"/>
+    <circle cx="88" cy="42" r="13" fill="#f6c944"/>
+    <circle cx="109" cy="39" r="13" fill="#f6c944"/>
+    <circle cx="131" cy="39" r="13" fill="#f6c944"/>
+    <circle cx="152" cy="42" r="13" fill="#f6c944"/>
+    <!-- face -->
+    <ellipse cx="120" cy="102" rx="36" ry="31" fill="#f6c944"/>
+    <!-- forehead gem -->
+    <rect x="113" y="67" width="14" height="14" rx="2" transform="rotate(45 120 74)" fill="#e8485a"/>
+    <circle cx="117" cy="71" r="2" fill="#ffb3bd" opacity=".8"/>
+    <!-- closed eyes -->
+    <path d="M98 100 Q106 107 114 100" stroke="#d9a21f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M126 100 Q134 107 142 100" stroke="#d9a21f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <!-- cheeks -->
+    <ellipse cx="90" cy="108" rx="7" ry="4.5" fill="#e9eef5" opacity=".75"/>
+    <ellipse cx="150" cy="108" rx="7" ry="4.5" fill="#e9eef5" opacity=".75"/>
+    <!-- mouth -->
+    <path d="M113 116 Q120 122 127 116" stroke="#5a6470" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+  <header>
+    <div class="logo">frieze<small>分數練習 · 小五至小六</small></div>
+    <div class="hud">
+      <div class="chip" title="連對次數"><span class="fire" id="fire">🔥</span> <b id="streak">0</b></div>
+      <div class="chip" title="總準確率">🎯 <b id="acc">–</b></div>
+      <button class="mute" id="muteBtn" aria-label="聲音開關" title="聲音開關">🔊</button>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" id="tabLearn">📖 學習</button>
+    <button class="tab" id="tabPractice">🎮 練習</button>
+  </div>
+
+  <!-- ============ LEARN ============ -->
+  <section class="learn" id="learnSec">
+    <div class="card">
+      <div class="section-title"><span class="dot"></span>基本定義</div>
+      <div class="grid">
+        <div class="term"><b>分數</b><p>表示「整體的一部分」，例如 1/2 表示把一件東西平均分成 2 份，取其中 1 份。</p></div>
+        <div class="term"><b>分子 &amp; 分母</b><p>分數線上面的數字是<b>分子</b>（取了多少份）；下面是<b>分母</b>（整體分成幾份），分母不能是 0。</p></div>
+        <div class="term"><b>真分數</b><p>分子 &lt; 分母，數值小於 1，例如 <span class="frac"><span class="num">3</span><span class="den">4</span></span>。</p></div>
+        <div class="term"><b>假分數</b><p>分子 ≥ 分母，數值等於或大於 1，例如 <span class="frac"><span class="num">7</span><span class="den">4</span></span>。</p></div>
+        <div class="term"><b>帶分數</b><p>整數加真分數，例如 1<span class="frac"><span class="num">3</span><span class="den">4</span></span>（即 <span class="frac"><span class="num">7</span><span class="den">4</span></span>）。</p></div>
+        <div class="term"><b>等值分數</b><p>數值相同但寫法不同，例如 <span class="frac"><span class="num">1</span><span class="den">2</span></span> = <span class="frac"><span class="num">2</span><span class="den">4</span></span> = <span class="frac"><span class="num">3</span><span class="den">6</span></span>。</p></div>
+        <div class="term"><b>最簡分數</b><p>分子和分母除了 1 外再無公因數，例如 <span class="frac"><span class="num">2</span><span class="den">3</span></span>（<span class="frac"><span class="num">4</span><span class="den">6</span></span> 約簡後）。</p></div>
+        <div class="term"><b>通分</b><p>把兩個分母不同的分數，化成相同分母（找分母的 L.C.M.）。</p></div>
+        <div class="term"><b>倒數</b><p>分子與分母對調，例如 <span class="frac"><span class="num">3</span><span class="den">4</span></span> 的倒數是 <span class="frac"><span class="num">4</span><span class="den">3</span></span>。</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title"><span class="dot"></span>四則運算</div>
+      <div class="grid">
+        <div class="skill"><h3>➕ 加法</h3><p>先通分（找 L.C.M.），再分子相加，最後約簡。</p>
+          <div class="hint"><b>例：</b> <span class="frac"><span class="num">1</span><span class="den">4</span></span> + <span class="frac"><span class="num">1</span><span class="den">6</span></span> = <span class="frac"><span class="num">3</span><span class="den">12</span></span> + <span class="frac"><span class="num">2</span><span class="den">12</span></span> = <span class="frac"><span class="num">5</span><span class="den">12</span></span></div></div>
+        <div class="skill"><h3>➖ 減法</h3><p>同樣先通分，再分子相減，最後約簡。</p>
+          <div class="hint"><b>例：</b> <span class="frac"><span class="num">3</span><span class="den">4</span></span> − <span class="frac"><span class="num">1</span><span class="den">6</span></span> = <span class="frac"><span class="num">9</span><span class="den">12</span></span> − <span class="frac"><span class="num">2</span><span class="den">12</span></span> = <span class="frac"><span class="num">7</span><span class="den">12</span></span></div></div>
+        <div class="skill"><h3>✖️ 乘法</h3><p>分子 × 分子，分母 × 分母，可先交叉約分再乘，最後約簡。</p>
+          <div class="hint"><b>例：</b> <span class="frac"><span class="num">2</span><span class="den">3</span></span> × <span class="frac"><span class="num">3</span><span class="den">4</span></span> = <span class="frac"><span class="num">2×3</span><span class="den">3×4</span></span> = <span class="frac"><span class="num">1</span><span class="den">2</span></span></div></div>
+        <div class="skill"><h3>➗ 除法</h3><p>除以一個分數 = 乘以它的倒數（分子分母對調）。</p>
+          <div class="hint"><b>例：</b> <span class="frac"><span class="num">1</span><span class="den">2</span></span> ÷ <span class="frac"><span class="num">3</span><span class="den">4</span></span> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> × <span class="frac"><span class="num">4</span><span class="den">3</span></span> = <span class="frac"><span class="num">2</span><span class="den">3</span></span></div></div>
+        <div class="skill"><h3>⚖️ 比較大小</h3><p>交叉相乘，或先通分再比較分子。</p>
+          <div class="hint"><b>例：</b> <span class="frac"><span class="num">2</span><span class="den">3</span></span> ? <span class="frac"><span class="num">3</span><span class="den">4</span></span> → 2×4=8，3×3=9，8&lt;9，所以 2/3 &lt; 3/4。</div></div>
+        <div class="skill"><h3>💡 帶分數化假分數</h3><p>整數 × 分母 + 分子，例如 2<span class="frac"><span class="num">1</span><span class="den">3</span></span> = <span class="frac"><span class="num">7</span><span class="den">3</span></span>。</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title"><span class="dot"></span>快捷技巧</div>
+      <div class="grid">
+        <div class="term"><b>⚡ 乘前先約分</b><p>乘法時先交叉約簡，數字更小、算得更快。</p></div>
+        <div class="term"><b>⚡ 整數 = 分母 1</b><p>任何整數都可以寫成分母 1，例如 3 = <span class="frac"><span class="num">3</span><span class="den">1</span></span>。</p></div>
+        <div class="term"><b>⚡ 記住等值分數</b><p><span class="frac"><span class="num">1</span><span class="den">2</span></span>=<span class="frac"><span class="num">2</span><span class="den">4</span></span>=<span class="frac"><span class="num">4</span><span class="den">8</span></span>、<span class="frac"><span class="num">1</span><span class="den">3</span></span>=<span class="frac"><span class="num">2</span><span class="den">6</span></span>。</p></div>
+        <div class="term"><b>⚡ 約簡 = 同除公因數</b><p>分子分母同時除以最大公因數，直到最簡。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRACTICE ============ -->
+  <section class="practice hidden" id="pracSec">
+    <div class="card" id="startCard" style="text-align:center;">
+      <p class="intro">每局 3 題：<span class="badge easy">簡單</span> <span class="badge med">中等</span> <span class="badge hard">困難</span>。答完會話你知邊度啱、邊度錯，等你學得又開心又記得牢！</p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:4px;">
+        <button class="btn" id="startBtn" style="font-size:19px; padding:17px 34px;">🚀 開始練習</button>
+        <button class="btn ghost" id="infBtn" style="font-size:19px; padding:17px 34px;">♾️ 無限模式</button>
+      </div>
+      <div style="margin-top:14px;">
+        <button class="btn ghost revbtn" id="reviewBtn">📚 錯題複習 <span class="revbadge hidden" id="revBadge">0</span></button>
+      </div>
+    </div>
+
+    <!-- Question card -->
+    <div class="qcard hidden" id="qcard">
+      <div class="qmeta">
+        <span class="qnum" id="qnum"></span>
+        <span class="qdots hidden" id="qdots">
+          <span class="qdot"></span>
+          <span class="qdot"></span>
+          <span class="qdot"></span>
+        </span>
+        <span class="badge" id="qbadge"></span>
+        <button class="exitbtn hidden" id="exitBtn">✖ 退出</button>
+      </div>
+      <div class="prompt" id="prompt"></div>
+      <div class="options" id="options"></div>
+      <div class="typed hidden" id="typedBox">
+        <p class="typed-hint">整數可留空；按 Enter 鍵可直接確認</p>
+        <div class="typed-row">
+          <input id="inWhole" class="wholein" type="number" min="0" inputmode="numeric" aria-label="整數" placeholder="整數">
+          <div class="frac-stack">
+            <input id="inNum" type="number" min="0" inputmode="numeric" aria-label="分子" placeholder="分子">
+            <div class="fbar"></div>
+            <input id="inDen" type="number" min="1" inputmode="numeric" aria-label="分母" placeholder="分母">
+          </div>
+        </div>
+        <div class="typed-ok"><button class="btn" id="typedOk">確認 ✔</button></div>
+      </div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nextrow hidden" id="nextrow"><button class="btn" id="nextBtn">下一題 ➜</button></div>
+    </div>
+
+    <!-- Session review -->
+    <div class="card hidden" id="reviewCard">
+      <div class="section-title"><span class="dot"></span>本局回顧</div>
+      <div id="reviewList"></div>
+      <div style="text-align:center; margin-top:14px;">
+        <button class="btn" id="playAgainBtn">🚀 再嚟一局</button>
+        <button class="btn ghost" id="againBtn" style="margin-left:8px;">🔄 返回開始</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Mascot (persistent) -->
+<div class="mascot" id="mascot">
+  <div class="bub hidden" id="bub"></div>
+  <div id="mascotSvg"><svg><use href="#uxieSymbol" xlink:href="#uxieSymbol" width="100%" height="100%"/></svg></div>
+</div>
+
+<!-- Celebration overlay -->
+<div id="celebrate">
+  <div class="stars" id="starsBox"></div>
+  <div class="earth"><div class="land"></div><div class="land2"></div></div>
+  <div class="flyer" id="flyer">
+    <svg><use href="#uxieSymbol" xlink:href="#uxieSymbol" width="100%" height="100%"/></svg>
+    <span class="fstar" data-i="0">★</span>
+    <span class="fstar" data-i="1">★</span>
+    <span class="fstar" data-i="2">★</span>
+  </div>
+  <div class="impact" id="impact"></div>
+  <div class="pops" id="pops">
+    <span class="popstar" data-i="0">★</span>
+    <span class="popstar" data-i="1">★</span>
+    <span class="popstar" data-i="2">★</span>
+  </div>
+  <div class="msg" id="celebMsg">
+    <div id="celebTitle">三題全對！</div>
+    <div class="sub" id="celebSub">你係分數小天才！</div>
+    <button class="again" id="celebAgain">太棒了！</button>
+  </div>
+</div>
+
+<script>
+/* ============================ Utilities ============================ */
+const $ = s => document.querySelector(s);
+function rnd(a,b){ return a + Math.floor(Math.random()*(b-a+1)); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; }
+function simplify(n,d){ if(d<0){ n=-n; d=-d; } const g=gcd(n,d); return {n:n/g, d:d/g}; }
+function sameF(a,b){ return a.n===b.n && a.d===b.d; }
+
+// Fraction -> pretty HTML (mixed number, stacked)
+function fracHTML(n,d){
+  if(d===1) return String(n);
+  const s=simplify(n,d);
+  let neg=s.n<0, an=Math.abs(s.n), sd=s.d, out='';
+  if(an>=sd){
+    const w=Math.floor(an/sd), r=an%sd;
+    if(r===0) return (neg?'−':'')+w;
+    out=(neg?'−':'')+w; an=r;
+  } else if(neg){ out='−'; }
+  out+='<span class="frac"><span class="num">'+an+'</span><span class="den">'+sd+'</span></span>';
+  return out;
+}
+function fracFrom(f){ return f.raw ? fracRawHTML(f.n, f.d) : fracHTML(f.n, f.d); }
+// Raw (no-simplify) fraction — used for the "forgot to simplify" distractor
+function fracRawHTML(n,d){
+  if(d===1) return String(n);
+  let out='';
+  const an=Math.abs(n);
+  if(an>d){
+    const w=Math.floor(an/d), r=an%d;
+    if(r===0) return (n<0?'−':'')+w;
+    out=(n<0?'−':'')+w; n=r;
+  } else if(n<0){ out='−'; n=an; }
+  out+='<span class="frac"><span class="num">'+n+'</span><span class="den">'+d+'</span></span>';
+  return out;
+}
+
+/* ============================ Sound (Web Audio) ============================ */
+let audioCtx=null, muted=false;
+function ctx(){
+  if(!audioCtx){
+    try{ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){}
+  }
+  if(audioCtx && audioCtx.state==='suspended') audioCtx.resume();
+  return audioCtx;
+}
+function tone(freq, t0, dur, type, vol){
+  const c=ctx(); if(!c||muted) return;
+  const o=c.createOscillator(), g=c.createGain();
+  o.type=type||'sine'; o.frequency.value=freq;
+  g.gain.setValueAtTime(0.0001, c.currentTime+t0);
+  g.gain.exponentialRampToValueAtTime(vol||0.18, c.currentTime+t0+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime+t0+dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(c.currentTime+t0); o.stop(c.currentTime+t0+dur+0.05);
+}
+function sndCorrect(){ tone(660,0,.12,'sine'); tone(880,0.1,.18,'sine'); }
+function sndWrong(){ tone(220,0,.2,'triangle',0.14); tone(180,0.12,.22,'triangle',0.12); }
+function sndCelebrate(){ [523,659,784,1047].forEach((f,i)=>tone(f,i*0.12,.3,'sine',0.16)); }
+$('#muteBtn').addEventListener('click',()=>{
+  muted=!muted;
+  $('#muteBtn').textContent=muted?'🔇':'🔊';
+});
+
+/* ============================ Mascot ============================ */
+const mascotName = 'Uxie';
+let bubTimer=null;
+function say(text, ms){
+  const b=$('#bub'); b.textContent=text; b.classList.remove('hidden');
+  clearTimeout(bubTimer); bubTimer=setTimeout(()=>b.classList.add('hidden'), ms||2200);
+}
+function mascotAnim(kind){
+  const svg=$('#mascotSvg'); svg.classList.remove('float','hop','sad');
+  void svg.offsetWidth;
+  if(kind==='hop'){ svg.classList.add('hop'); }
+  else if(kind==='sad'){ svg.classList.add('sad'); }
+  else { svg.classList.add('float'); }
+}
+mascotAnim('float');
+
+/* ============================ Question generator ============================ */
+const DIFF_CN = {easy:'簡單', medium:'中等', hard:'困難'};
+const DIFF_BADGE = {easy:'easy', medium:'med', hard:'hard'};
+
+function buildOpts(cs, un){
+  const skey=f=>{ const s=simplify(f.n,f.d); return s.n+'/'+s.d; };
+  const arr=[cs];
+  const has=f=>arr.some(x=>skey(x)===skey(f));
+  if(un && !sameF(cs,un)) arr.push({n:un.n, d:un.d, raw:true});
+  const cands=[
+    {n:cs.n+1,d:cs.d},
+    {n:Math.max(1,cs.n-1),d:cs.d},
+    {n:cs.n,d:cs.d+1},
+    {n:cs.n+cs.d,d:cs.d},
+    {n:cs.n,d:cs.d*2},
+    {n:cs.n+cs.d,d:cs.d+cs.d},
+    {n:cs.d,d:cs.n}
+  ];
+  shuffle(cands);
+  for(const w of cands){
+    if(arr.length>=4) break;
+    if(w.n<=0||w.d<=0||w.n>=w.d*6) continue;
+    if(!has(w)) arr.push(w);
+  }
+  let k=1;
+  while(arr.length<4){ const w={n:cs.n+k,d:cs.d}; k++; if(!has(w)) arr.push(w); }
+  shuffle(arr);
+  return { options:arr, correctIndex:arr.indexOf(cs), minorIndex: arr.findIndex(o=>o.raw===true) };
+}
+
+function makeQuestion(diff){
+  const types=['add','sub','mul','div','compare'];
+  const type=types[rnd(0,4)];
+  if(type==='compare') return makeCompare(diff);
+  let a=randOperand(diff), b=randOperand(diff);
+  if(diff==='easy' && (type==='add'||type==='sub')){
+    b={n:rnd(1,a.d-1), d:a.d};
+  }
+  let resN, resD;
+  if(type==='add'){ resN=a.n*b.d + b.n*a.d; resD=a.d*b.d; }
+  else if(type==='sub'){
+    let na=a.n*b.d, nb=b.n*a.d;
+    if(na<nb){ [a,b]=[b,a]; na=a.n*b.d; nb=b.n*a.d; }
+    resN=na-nb; resD=a.d*b.d;
+  }
+  else if(type==='mul'){ resN=a.n*b.n; resD=a.d*b.d; }
+  else { resN=a.n*b.d; resD=a.d*b.n; }
+  if(resN<=0||resD<=0) return makeQuestion(diff);
+  const un={n:resN,d:resD};
+  const cs=simplify(resN,resD);
+  const built=buildOpts(cs, sameF(cs,un)?null:un);
+  if(cs.n<=0||cs.d<=0||a.n<=0||a.d<=0||b.n<=0||b.d<=0) return makeQuestion(diff);
+  if(built.options.some(o=> typeof o!=='string' && (o.n<=0||o.d<=0))) return makeQuestion(diff);
+  const syms={add:'+',sub:'−',mul:'×',div:'÷'};
+  return {
+    type, diff,
+    prompt: fracFrom(a)+'<span class="op">'+syms[type]+'</span>'+fracFrom(b),
+    a, b,
+    options: built.options, correctIndex: built.correctIndex, minorIndex: built.minorIndex,
+    correct: cs
+  };
+}
+
+function randOperand(diff){
+  if(diff==='easy'){
+    const d=rnd(2,10), n=rnd(1,d-1); return {n,d};
+  }
+  if(diff==='medium'){
+    return randProper();
+  }
+  if(Math.random()<0.6){
+    const w=rnd(1,3), d=rnd(2,8), n=rnd(1,d-1); return {n:w*d+n, d};
+  }
+  const d=rnd(2,9), n=rnd(d, d*2); return {n,d};
+}
+function randProper(){ const d=rnd(2,12), n=rnd(1,d-1); return {n,d}; }
+
+function makeCompare(diff){
+  let a,b;
+  if(diff==='easy'){
+    const d=rnd(3,12);
+    const n1=rnd(1,d-1);
+    let n2=rnd(1,d-1);
+    while(n2===n1){ n2=rnd(1,d-1); }
+    a={n:n1,d}; b={n:n2,d};
+  } else if(diff==='medium'){
+    a=randProper(); b=randProper();
+    let guard=0;
+    while(a.d===b.d && guard++<10){ b={n:b.n,d:rnd(2,12)}; }
+  } else {
+    a={n:rnd(5,18),d:rnd(2,7)}; b={n:rnd(5,18),d:rnd(2,7)};
+    let guard=0;
+    while(a.n*b.d===b.n*a.d && guard++<10){ b={n:rnd(5,18),d:rnd(2,7)}; }
+  }
+  const cmp=a.n*b.d - b.n*a.d;
+  const correct = cmp>0?'&gt;':(cmp<0?'&lt;':'=');
+  const opts=['&lt;','&gt;','='];
+  return {
+    type:'compare', diff,
+    prompt: fracFrom(a)+'<span class="op">?</span>'+fracFrom(b),
+    a,b, options:opts, correctIndex:opts.indexOf(correct), minorIndex:-1, correct
+  };
+}
+
+/* ============================ Storage ============================ */
+const DAY=86400000;
+const SCHEDULE=[1,3,7,14];
+function load(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function getBank(){ return load('frieze_bank',[]); }
+function setBank(b){ save('frieze_bank',b); }
+function getStats(){ return load('frieze_stats',{sessions:0,correct:0,total:0,streak:0,best:0}); }
+function setStats(s){ save('frieze_stats',s); }
+function dueItems(){ return getBank().filter(x=>Date.now()>=x.nextReview); }
+
+function recordResult(correct){
+  const s=getStats();
+  s.total++; if(correct) s.correct++; else s.streak=0;
+  if(correct){ s.streak++; s.best=Math.max(s.best,s.streak); }
+  setStats(s); updateHUD();
+}
+let prevStreak=null;
+function updateHUD(){
+  const s=getStats();
+  const fire=$('#fire');
+  if(fire && prevStreak!==null && s.streak>prevStreak){
+    fire.classList.remove('bump'); void fire.offsetWidth; fire.classList.add('bump');
+  }
+  prevStreak=s.streak;
+  $('#streak').textContent=s.streak;
+  $('#acc').textContent = s.total? Math.round(s.correct/s.total*100)+'%' : '–';
+  const due=dueItems().length;
+  $('#revBadge').textContent = due;
+  $('#revBadge').classList.toggle('hidden', due===0);
+}
+
+/* ============================ Session state ============================ */
+let session=null, mode='normal'; // normal | review | infinity
+let reviewQueue=[];
+let infCount=0, infDone=false, celebKind='session';
+
+function updateDots(){
+  const dotsWrap=$('#qdots');
+  if(mode!=='normal'){ dotsWrap.classList.add('hidden'); return; }
+  dotsWrap.classList.remove('hidden');
+  const dots=[...dotsWrap.children];
+  dots.forEach((d,i)=>{
+    d.className='qdot';
+    if(session && session.results[i]){
+      d.classList.add(session.results[i].isCorrect ? 'ok' : 'no');
+    } else if(session && i===session.idx){
+      d.classList.add('cur');
+    }
+  });
+}
+
+function startSession(){
+  mode='normal';
+  session={ qs:[makeQuestion('easy'), makeQuestion('medium'), makeQuestion('hard')], idx:0, results:[] };
+  $('#startCard').classList.add('hidden');
+  $('#reviewCard').classList.add('hidden');
+  $('#qcard').classList.remove('hidden');
+  showQuestion();
+}
+
+function startInfinity(){
+  mode='infinity'; infCount=0; infDone=false;
+  $('#startCard').classList.add('hidden');
+  $('#reviewCard').classList.add('hidden');
+  $('#qcard').classList.remove('hidden');
+  nextInfinityQuestion();
+}
+function nextInfinityQuestion(){
+  $('#nextrow').classList.add('hidden');
+  const diffs=['easy','medium','hard'];
+  const q=makeQuestion(diffs[infCount % 3]);
+  session={ qs:[q], idx:0, results:[] };
+  showQuestion();
+}
+function resetToIdle(){
+  mode='normal'; session=null;
+  $('#startCard').classList.remove('hidden');
+  $('#qcard').classList.add('hidden');
+  $('#reviewCard').classList.add('hidden');
+  $('#prompt').innerHTML=''; $('#options').innerHTML='';
+  $('#typedBox').classList.add('hidden');
+  $('#feedback').textContent=''; $('#nextrow').classList.add('hidden');
+  $('#qdots').classList.add('hidden');
+}
+
+function answerMode(q){
+  if(q.type==='compare') return 'compare';
+  return q.diff==='easy' ? 'mc' : 'typed';
+}
+function correctStrOf(q){ return q.type==='compare' ? q.correct : fracFrom(q.correct); }
+
+function showQuestion(){
+  const q=session.qs[session.idx];
+  $('#qnum').textContent = (mode==='infinity') ? ('♾️ 無限模式 · 第 '+(infCount+1)+' 題') : ('第 '+(session.idx+1)+' / 3 題');
+  $('#exitBtn').classList.toggle('hidden', mode==='normal');
+  const b=$('#qbadge'); b.textContent=DIFF_CN[q.diff]; b.className='badge '+DIFF_BADGE[q.diff];
+  updateDots();
+  $('#prompt').innerHTML=q.prompt;
+  $('#feedback').textContent=''; $('#feedback').className='feedback';
+  $('#nextrow').classList.add('hidden');
+  const box=$('#options'), typedBox=$('#typedBox'); box.innerHTML='';
+  if(answerMode(q)==='typed'){
+    box.classList.add('hidden'); typedBox.classList.remove('hidden');
+    $('#inWhole').value=''; $('#inNum').value=''; $('#inDen').value='';
+    enableTyped(true);
+    setTimeout(()=>$('#inNum').focus(), 80);
+    return;
+  }
+  box.classList.remove('hidden'); typedBox.classList.add('hidden');
+  q.options.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='option';
+    btn.innerHTML = (typeof opt==='string') ? opt : fracFrom(opt);
+    btn.addEventListener('click', ()=>choose(i));
+    box.appendChild(btn);
+  });
+}
+
+function enableTyped(on){
+  ['inWhole','inNum','inDen'].forEach(id=>$('#'+id).disabled=!on);
+  $('#typedOk').disabled=!on;
+  $('#typedOk').closest('.typed-ok').classList.toggle('hidden', !on);
+}
+function shakeTyped(){ const t=$('#typedBox'); t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake'); }
+
+function choose(i){
+  const q=session.qs[session.idx];
+  const btns=[...$('#options').children];
+  if(btns.some(b=>b.disabled)) return;
+  btns.forEach(b=>b.disabled=true);
+  const isCorrect = i===q.correctIndex;
+  const isMinor = (!isCorrect && i===q.minorIndex);
+  btns.forEach((b,idx)=>{ if(idx===q.correctIndex) b.classList.add('correct'); });
+  if(!isCorrect) btns[i].classList.add('wrong'); else btns[i].classList.add('pick');
+  const fb=$('#feedback');
+  if(isCorrect){ fb.textContent='✓ 答啱喇！好勁呀！'; fb.className='feedback ok'; sndCorrect(); mascotAnim('hop'); say(encourage()); }
+  else { fb.innerHTML='✗ 唔啱呀，正確答案係 '+correctStrOf(q); fb.className='feedback no'; sndWrong(); mascotAnim('sad'); say(warm()); }
+  const chosen = typeof q.options[i]==='string' ? q.options[i] : fracFrom(q.options[i]);
+  afterAnswer(q, isCorrect, isMinor, chosen, false);
+}
+
+function submitTyped(){
+  const q=session.qs[session.idx];
+  if($('#typedOk').disabled) return;
+  const rawW=$('#inWhole').value.trim();
+  const w = rawW==='' ? 0 : parseInt(rawW,10);
+  const num=parseInt($('#inNum').value,10);
+  const den=parseInt($('#inDen').value,10);
+  const fb=$('#feedback');
+  if(isNaN(w)||isNaN(num)||isNaN(den)||den<=0||num<0||w<0||(w===0&&num===0)){
+    fb.textContent='⚠️ 請填好分子同分母（分母要大過 0，答案不能為 0）'; fb.className='feedback no';
+    sndWrong(); shakeTyped(); return;
+  }
+  const n=w*den+num, d=den;
+  const ts=simplify(n,d);
+  const isCorrect=sameF(ts,q.correct);
+  const remind=isCorrect && gcd(n,d)>1;
+  enableTyped(false);
+  if(isCorrect){ fb.textContent = remind ? '✓ 答啱！不過記得約簡到最簡分數呀～' : '✓ 答啱喇！好勁呀！'; fb.className='feedback ok'; sndCorrect(); mascotAnim('hop'); say(encourage()); }
+  else { fb.innerHTML='✗ 唔啱呀，正確答案係 '+correctStrOf(q); fb.className='feedback no'; sndWrong(); mascotAnim('sad'); say(warm()); }
+  afterAnswer(q, isCorrect, false, fracRawHTML(n,d), remind);
+}
+
+function afterAnswer(q, isCorrect, isMinor, chosenStr, remind){
+  session.results.push({q, isCorrect, isMinor, remind, chosenStr, correctStr: correctStrOf(q)});
+  updateDots();
+  recordResult(isCorrect);
+  if(mode==='infinity'){
+    infCount++;
+    if(infCount>=100){ infDone=true; setTimeout(celebrateInfinity, 800); }
+    else { $('#nextrow').classList.remove('hidden'); $('#nextBtn').textContent='下一題 ➜'; }
+    return;
+  }
+  const soFar=session.results.filter(r=>r.isCorrect).length;
+  if(session.idx===1 && soFar===2){ say('連啱兩題！'+mascotName+' 為你打氣！💙', 2600); }
+  $('#nextrow').classList.remove('hidden');
+  $('#nextBtn').textContent = (session.idx<2) ? '下一題 ➜' : '睇回顧 ➜';
+}
+
+function encourage(){ const a=['做得好！','你好叻！','繼續努力！','答得好快！','真係醒目！','叻叻！','好聰明呀！']; return a[rnd(0,a.length-1)]; }
+function warm(){ const a=['唔緊要，下次實得！','慢慢嚟，你一定得！','錯咗先會進步呀！','加油，再試過！']; return a[rnd(0,a.length-1)]; }
+
+$('#nextBtn').addEventListener('click',()=>{
+  if(mode==='review'){
+    $('#nextrow').classList.add('hidden');
+    if(reviewQueue.length>0){ showReviewQuestion(); }
+    else { say('錯題複習完成！繼續加油！🎉', 3000); resetToIdle(); }
+    return;
+  }
+  if(mode==='infinity'){ if(infDone) return; nextInfinityQuestion(); return; }
+  if(session.idx<2){ session.idx++; showQuestion(); }
+  else finishSession();
+});
+
+function finishSession(){
+  const s=getStats(); s.sessions++; setStats(s);
+  $('#qcard').classList.add('hidden');
+  const allCorrect = session.results.every(r=>r.isCorrect);
+  if(allCorrect){ celebrate(); }
+  showReview(session.results);
+  $('#reviewCard').classList.remove('hidden');
+}
+
+/* ============================ Session review ============================ */
+function showReview(results){
+  const list=$('#reviewList'); list.innerHTML='';
+  results.forEach((r,i)=>{
+    const d=document.createElement('div');
+    d.className='review-item '+(r.isCorrect?'ok':(r.isMinor?'minor':'no'));
+    let html='<div class="q">'+(i+1)+'. '+r.q.prompt+'</div>';
+    if(r.isCorrect){
+      html+='<div class="line" style="color:var(--good);font-weight:700;">✓ 正確！答案：'+r.correctStr+'</div>';
+      if(r.remind){ html+='<div class="example">💡 提提你：記得約簡到最簡分數。例如 <span class="frac"><span class="num">4</span><span class="den">6</span></span> = <span class="frac"><span class="num">2</span><span class="den">3</span></span>（分子分母同時 ÷2）。</div>'; }
+    } else if(r.isMinor){
+      html+='<div class="line">你的答案：'+r.chosenStr+'　<span style="color:var(--good);font-weight:700;">✓ 計法啱，只係未約簡！</span></div>';
+      html+='<div class="line">最簡答案：'+r.correctStr+'</div>';
+      html+='<div class="example">💡 記住要約簡到最簡分數。例如：<span class="frac"><span class="num">4</span><span class="den">6</span></span> = <span class="frac"><span class="num">2</span><span class="den">3</span></span>（分子分母同時 ÷2）。</div>';
+    } else {
+      html+='<div class="line">你的答案：'+r.chosenStr+'</div>';
+      html+='<div class="line">正確答案：<b style="color:var(--good);">'+r.correctStr+'</b></div>';
+      html+='<div class="line" style="color:var(--bad);">記住方法，再試一次一定得！</div>';
+      addToBank(r.q);
+    }
+    d.innerHTML=html;
+    list.appendChild(d);
+  });
+}
+
+/* ============================ Wrong bank (1-3-7-14) ============================ */
+function addToBank(q){
+  const bank=getBank();
+  if(bank.some(x=>x.prompt===q.prompt && Date.now()<x.nextReview)) return;
+  let options, correctIndex;
+  if(answerMode(q)==='typed'){
+    const b=buildOpts(q.correct, null); options=b.options; correctIndex=b.correctIndex;
+  } else { options=q.options; correctIndex=q.correctIndex; }
+  bank.push({
+    id: Date.now()+''+Math.floor(Math.random()*1000),
+    prompt: q.prompt, type:q.type, correct:q.correct, options, correctIndex,
+    stage:0, nextReview: Date.now()+SCHEDULE[0]*DAY
+  });
+  setBank(bank); updateHUD();
+}
+
+$('#reviewBtn').addEventListener('click', startReview);
+
+function startReview(){
+  reviewQueue = dueItems();
+  if(reviewQueue.length===0){ say('暫時冇到期嘅錯題，好嘢！🎉'); return; }
+  mode='review';
+  $('#startCard').classList.add('hidden');
+  $('#reviewCard').classList.add('hidden');
+  $('#qcard').classList.remove('hidden');
+  showReviewQuestion();
+}
+
+function showReviewQuestion(){
+  const item=reviewQueue[0];
+  $('#qnum').textContent='錯題複習 · 剩 '+reviewQueue.length+' 題';
+  $('#qdots').classList.add('hidden');
+  $('#exitBtn').classList.remove('hidden');
+  const b=$('#qbadge'); b.textContent='複習'; b.className='badge med';
+  $('#prompt').innerHTML=item.prompt;
+  const box=$('#options'); box.innerHTML='';
+  $('#typedBox').classList.add('hidden'); box.classList.remove('hidden');
+  $('#feedback').textContent=''; $('#feedback').className='feedback';
+  $('#nextrow').classList.add('hidden');
+  item.options.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='option';
+    btn.innerHTML=(typeof opt==='string')?opt:fracFrom(opt);
+    btn.addEventListener('click',()=>chooseReview(i));
+    box.appendChild(btn);
+  });
+}
+
+function chooseReview(i){
+  const item=reviewQueue[0];
+  const btns=[...$('#options').children];
+  if(btns.some(b=>b.disabled)) return;
+  btns.forEach(b=>b.disabled=true);
+  const ok = i===item.correctIndex;
+  btns.forEach((b,idx)=>{ if(idx===item.correctIndex) b.classList.add('correct'); });
+  if(!ok) btns[i].classList.add('wrong'); else btns[i].classList.add('pick');
+  const fb=$('#feedback');
+  if(ok){ fb.textContent='✓ 記得返，好嘢！'; fb.className='feedback ok'; sndCorrect(); mascotAnim('hop'); say('記得返晒，叻！💙'); }
+  else { fb.innerHTML='✗ 要再記多一次呀！正確答案係 '+(typeof item.correct==='string'?item.correct:fracFrom(item.correct)); fb.className='feedback no'; sndWrong(); mascotAnim('sad'); say('再睇多次正確答案～'); }
+  const bank=getBank();
+  const idx=bank.findIndex(x=>x.id===item.id);
+  if(idx>=0){
+    if(ok){
+      bank[idx].stage++;
+      if(bank[idx].stage>=SCHEDULE.length){ bank.splice(idx,1); }
+      else { bank[idx].nextReview=Date.now()+SCHEDULE[bank[idx].stage]*DAY; }
+    } else {
+      bank[idx].stage=0; bank[idx].nextReview=Date.now()+SCHEDULE[0]*DAY;
+    }
+    setBank(bank);
+  }
+  reviewQueue.shift();
+  $('#nextrow').classList.remove('hidden');
+  $('#nextBtn').textContent = reviewQueue.length>0 ? '下一題 ➜' : '完成複習 ✔';
+  updateHUD();
+}
+
+/* ============================ Celebration animation ============================ */
+function celebrate(opts){
+  opts=opts||{};
+  celebKind=opts.kind||'session';
+  $('#celebTitle').textContent=opts.title||'三題全對！';
+  $('#celebSub').textContent=opts.sub||'你係分數小天才！';
+  $('#celebAgain').textContent=opts.btn||'太棒了！';
+  sndCelebrate();
+  const c=$('#celebrate'); c.classList.add('show');
+  const sb=$('#starsBox'); sb.innerHTML='';
+  for(let i=0;i<26;i++){
+    const s=document.createElement('div'); s.className='star';
+    s.textContent='✦'; s.style.left=rnd(2,96)+'%'; s.style.top=rnd(2,70)+'%';
+    s.style.fontSize=rnd(10,26)+'px'; s.style.animationDelay=(Math.random()*1.2)+'s';
+    sb.appendChild(s);
+  }
+  const f=$('#flyer'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+  const impact=$('#impact'); impact.classList.remove('show'); impact.innerHTML='';
+  $('#pops').querySelectorAll('.popstar').forEach(p=>p.classList.remove('show'));
+  const msg=$('#celebMsg'); msg.classList.remove('show');
+
+  setTimeout(()=>{ buildImpact(impact); impact.classList.add('show'); }, 1080);
+  setTimeout(popStars, 1400);
+  setTimeout(()=>{ msg.classList.add('show'); }, 2100);
+}
+
+function celebrateInfinity(){
+  celebrate({kind:'infinity', title:'🎁 彩蛋解鎖！', sub:'你竟然答咗 100 題！♾️ 其實係 100 題！', btn:'太強啦！返回開始 ➜'});
+}
+
+function buildImpact(impact){
+  const sh=document.createElement('div'); sh.className='shock'; impact.appendChild(sh);
+  for(let i=0;i<10;i++){
+    const d=document.createElement('div'); d.className='dust';
+    const a=rnd(0,360)*Math.PI/180, dist=rnd(40,130);
+    d.style.setProperty('--dx', Math.cos(a)*dist+'px');
+    d.style.setProperty('--dy', Math.sin(a)*dist*0.6+'px');
+    const sz=rnd(24,60); d.style.width=sz+'px'; d.style.height=sz+'px';
+    d.style.animationDelay=(Math.random()*0.1)+'s';
+    impact.appendChild(d);
+  }
+  for(let i=0;i<12;i++){
+    const r=document.createElement('div'); r.className='rock';
+    const a=rnd(0,360)*Math.PI/180, dist=rnd(60,180);
+    r.style.setProperty('--dx', Math.cos(a)*dist+'px');
+    r.style.setProperty('--dy', (-Math.abs(Math.sin(a))*dist*0.8 - rnd(30,100))+'px');
+    r.style.setProperty('--rot', rnd(-180,180)+'deg');
+    r.style.width=rnd(8,18)+'px'; r.style.height=rnd(8,16)+'px';
+    r.style.animationDelay=(Math.random()*0.08)+'s';
+    impact.appendChild(r);
+  }
+}
+
+function popStars(){
+  const ps=$('#pops').querySelectorAll('.popstar');
+  ps.forEach((p,i)=>setTimeout(()=>p.classList.add('show'), i*260));
+}
+
+$('#celebAgain').addEventListener('click',()=>{
+  $('#celebrate').classList.remove('show');
+  if(celebKind==='infinity'){ resetToIdle(); }
+});
+
+/* ============================ Init ============================ */
+$('#tabLearn').addEventListener('click',()=>{
+  $('#tabLearn').classList.add('active'); $('#tabPractice').classList.remove('active');
+  $('#learnSec').classList.remove('hidden'); $('#pracSec').classList.add('hidden');
+});
+$('#tabPractice').addEventListener('click',()=>{
+  $('#tabPractice').classList.add('active'); $('#tabLearn').classList.remove('active');
+  $('#pracSec').classList.remove('hidden'); $('#learnSec').classList.add('hidden');
+});
+$('#startBtn').addEventListener('click',()=>{ ctx(); startSession(); });
+$('#infBtn').addEventListener('click',()=>{ ctx(); startInfinity(); });
+$('#playAgainBtn').addEventListener('click',()=>{ ctx(); startSession(); });
+$('#againBtn').addEventListener('click',()=>{ resetToIdle(); });
+$('#exitBtn').addEventListener('click',()=>{ resetToIdle(); });
+$('#typedOk').addEventListener('click', submitTyped);
+['inWhole','inNum','inDen'].forEach(id=>{
+  $('#'+id).addEventListener('keydown', e=>{ if(e.key==='Enter') submitTyped(); });
+});
+updateHUD();
+</script>
+</body>
+</html>
