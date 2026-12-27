@@ -90,7 +90,7 @@
   /* Cards */
   .card{background:var(--card); border-radius:24px; border:1px solid #e3edfb;
     box-shadow:0 8px 24px rgba(30,60,120,.08); padding:22px; margin-bottom:18px;
-    animation:cardIn .3s ease;}
+    animation:cardIn .35s cubic-bezier(.2,.8,.3,1);}
 
   /* Learn */
   .learn h2{font-size:20px; margin:4px 0 14px;}
@@ -119,15 +119,16 @@
   /* Practice */
   .qcard{background:var(--card); border-radius:24px; border:1px solid #e3edfb;
     box-shadow:0 8px 24px rgba(30,60,120,.08); padding:24px; margin-bottom:18px; position:relative; overflow:hidden;
-    animation:cardIn .3s ease;}
+    animation:cardIn .35s cubic-bezier(.2,.8,.3,1);}
   .qmeta{display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap;}
   .qdots{display:inline-flex; gap:6px; align-items:center; margin-left:4px;}
   .qdot{width:10px; height:10px; border-radius:50%; background:#dce6f5; transition:background .25s ease, transform .25s ease;}
   .qdot.cur{background:var(--blue); transform:scale(1.2);}
   .qdot.ok{background:var(--good);}
   .qdot.no{background:var(--bad);}
+  .qdot.partial{background:var(--gold);}
   .exitbtn{margin-left:auto; border:1px solid #d6e2f2; background:#fff; color:var(--muted);
-    font-family:inherit; font-weight:700; font-size:14px; padding:7px 15px; border-radius:999px; cursor:pointer;
+    font-family:inherit; font-weight:700; font-size:15px; padding:9px 18px; border-radius:999px; cursor:pointer;
     transition:transform .12s ease, border-color .2s ease, color .2s ease;}
   .exitbtn:active{transform:scale(.94);}
   .exitbtn:hover{border-color:var(--bad); color:var(--bad);}
@@ -153,7 +154,14 @@
   .option.wrong{border-color:var(--bad); background:#fbeef1; color:#b04a63;
     box-shadow:0 0 6px rgba(208,106,128,.28);}
   .option:disabled{cursor:default; opacity:.92;}
-  @keyframes pop{0%{transform:scale(1);}40%{transform:scale(1.08);}100%{transform:scale(1);}}
+  @keyframes pop{0%{transform:scale(1);}35%{transform:scale(1.1);}60%{transform:scale(.97);}100%{transform:scale(1);}}
+
+  .prompt.stepmode{flex-direction:column; gap:10px;}
+  .step-title{font-size:14px; font-weight:800; color:var(--blue); letter-spacing:1px;}
+  .step-expr{font-size:30px; font-weight:800; display:inline-flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px;}
+  .options.stepgrid{grid-template-columns:1fr;}
+  .option.stepopt{font-size:17px; font-weight:700; text-align:left; padding:14px 18px; line-height:1.7;}
+  .option.stepopt .frac .num,.option.stepopt .frac .den{padding:0 6px;}
 
   .typed{text-align:center; margin-top:6px;}
   .typed-hint{font-size:13px; color:var(--muted); margin:0 0 12px;}
@@ -175,23 +183,43 @@
   .feedback{margin-top:16px; font-size:17px; font-weight:700; min-height:28px; text-align:center;}
   .feedback.ok{color:var(--good);}
   .feedback.no{color:var(--bad);}
+  .feedback.minor{color:var(--gold);}
+  .feedback.ok,.feedback.no,.feedback.minor{animation:fbIn .28s ease;}
+  @keyframes fbIn{from{opacity:0; transform:translateY(6px);}to{opacity:1; transform:translateY(0);}}
   .nextrow{text-align:center; margin-top:14px;}
   .hidden{display:none !important;}
 
   /* Mascot */
-  .mascot{position:fixed; right:16px; bottom:16px; width:108px; height:108px; z-index:40; pointer-events:none;}
+  .mascot{position:fixed; right:16px; bottom:16px; width:120px; height:120px; z-index:40; pointer-events:none;}
   .mascot svg{width:100%; height:100%; filter:drop-shadow(0 6px 12px rgba(30,60,120,.25));}
-  .mascot .bub{position:absolute; bottom:108px; right:-4px; background:#fff; border:2px solid #cfe0ff;
+  #mascotSvg{position:relative;}
+  .eyestars{position:absolute; inset:0; pointer-events:none;}
+  .eyestars span{position:absolute; left:43.75%; top:42%; font-size:16px; line-height:1; color:#ffd43b;
+    text-shadow:0 0 3px rgba(255,224,122,.6); opacity:0; transform:translate(-50%,-50%) scale(.2);}
+  .eyestars span:nth-child(2){left:56.25%;}
+  #mascotSvg.eye-pop .eyestars span, #uxieBig.eye-pop .eyestars span{animation:eyeStarPop .75s cubic-bezier(.2,1.6,.4,1) forwards;}
+  #mascotSvg.eye-pop .eyestars span:nth-child(2), #uxieBig.eye-pop .eyestars span:nth-child(2){animation-delay:.08s;}
+  @keyframes eyeStarPop{0%{opacity:0; transform:translate(-50%,-50%) scale(.2);}
+    30%{opacity:1; transform:translate(-50%,-62%) scale(1.7);}
+    65%{opacity:1; transform:translate(-50%,-92%) scale(1.25);}
+    100%{opacity:0; transform:translate(-50%,-135%) scale(.9);}}
+  .statebadge{position:absolute; left:0; top:-2px; z-index:2; font-size:22px;
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,.25)); animation:badgeFloat 2s ease-in-out infinite;}
+  @keyframes badgeFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}
+  #mascotSvg.uxie-dry svg{filter:drop-shadow(0 6px 12px rgba(30,60,120,.25)) saturate(.55) brightness(1.03);}
+  #mascotSvg.uxie-hungry svg{filter:drop-shadow(0 6px 12px rgba(30,60,120,.25)) saturate(.72) brightness(.98);}
+  #mascotSvg.uxie-sad svg{filter:drop-shadow(0 6px 12px rgba(30,60,120,.25)) saturate(.62) brightness(.95);}
+  .mascot .bub{position:absolute; bottom:120px; right:-4px; background:#fff; border:2px solid #cfe0ff;
     border-radius:16px; padding:8px 12px; font-size:13px; font-weight:700; color:var(--ink);
     box-shadow:0 4px 14px rgba(30,60,120,.15); animation:bubIn .3s ease; max-width:190px; white-space:normal;}
   .mascot .bub:after{content:""; position:absolute; bottom:-8px; right:26px; width:14px; height:14px;
     background:#fff; border-right:2px solid #cfe0ff; border-bottom:2px solid #cfe0ff; transform:rotate(45deg);}
   @keyframes bubIn{from{opacity:0; transform:translateY(8px) scale(.9);}to{opacity:1; transform:none;}}
   .float{animation:floaty 3.4s ease-in-out infinite;}
-  @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-9px);}}
-  .hop{animation:hop .7s ease;}
-  @keyframes hop{0%{transform:translateY(0) scale(1);}30%{transform:translateY(-22px) scale(1.08);}
-    55%{transform:translateY(0) scale(.96);}75%{transform:translateY(-8px) scale(1.02);}100%{transform:translateY(0) scale(1);}}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg) scale(1);}50%{transform:translateY(-9px) rotate(2deg) scale(1.03);}}
+  .hop{animation:hop .75s cubic-bezier(.3,1.4,.5,1);}
+  @keyframes hop{0%{transform:translateY(0) scale(1) rotate(0);}25%{transform:translateY(-26px) scale(1.1) rotate(-6deg);}
+    50%{transform:translateY(0) scale(.94) rotate(0);}70%{transform:translateY(-12px) scale(1.04) rotate(5deg);}100%{transform:translateY(0) scale(1) rotate(0);}}
   .sad{animation:sad .8s ease;}
   @keyframes sad{0%{transform:translateY(0) rotate(0);}30%{transform:translateY(4px) rotate(-6deg);}
     60%{transform:translateY(0) rotate(5deg);}100%{transform:translateY(0) rotate(0);}}
@@ -210,7 +238,7 @@
     background:radial-gradient(circle at 50% 20%, #141a3a 0%, #050818 70%);}
   #celebrate.show{display:block;}
   .stars{position:absolute; inset:0;}
-  .star{position:absolute; font-size:34px; color:#fff; text-shadow:0 0 14px #fff, 0 0 30px var(--cyan);
+  .star{position:absolute; font-size:34px; color:#fff; text-shadow:0 0 5px rgba(255,255,255,.7);
     animation:twinkle 1.2s ease-in-out infinite;}
   @keyframes twinkle{0%,100%{opacity:.5; transform:scale(.8);}50%{opacity:1; transform:scale(1.2);}}
   .earth{position:absolute; left:50%; bottom:-120px; transform:translateX(-50%); width:520px; height:520px;
@@ -242,15 +270,27 @@
   @keyframes rockFly{0%{transform:translate(0,0) rotate(0); opacity:1;}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot)); opacity:0;}}
   @keyframes dustOut{0%{transform:translate(0,0) scale(.4); opacity:.9;}100%{transform:translate(var(--dx),var(--dy)) scale(2.4); opacity:0;}}
   @keyframes ringOut2{0%{width:20px; height:20px; opacity:1;}100%{width:320px; height:320px; opacity:0;}}
-  .pops{position:absolute; left:50%; top:68%; z-index:7; transform:translateX(-50%);}
-  .popstar{position:absolute; top:0; font-size:40px; color:#f0c95c; text-shadow:0 0 14px rgba(240,201,92,.9);
-    opacity:0; transform:scale(.2);}
-  .popstar[data-i="0"]{margin-left:-70px;}
-  .popstar[data-i="1"]{margin-left:-20px;}
-  .popstar[data-i="2"]{margin-left:30px;}
-  .popstar.show{animation:popStar .6s cubic-bezier(.2,1.4,.4,1) forwards;}
-  @keyframes popStar{0%{opacity:0; transform:scale(.2) translateY(30px);}60%{opacity:1; transform:scale(1.3) translateY(-8px);}
-    100%{opacity:1; transform:scale(1) translateY(-26px);}}
+  .starwrap{position:absolute; left:50%; top:40%; transform:translate(-50%,-50%); z-index:8;
+    display:flex; flex-direction:column; align-items:center; gap:12px; pointer-events:none;}
+  .starrow{display:flex; gap:20px; align-items:center;}
+  .st{position:relative; width:84px; height:84px; opacity:0; transform:scale(.3);}
+  .st.show{animation:stPop .6s cubic-bezier(.2,1.6,.4,1) forwards;}
+  .st svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible;}
+  .st .stbase{fill:none; stroke:rgba(255,228,150,.4); stroke-width:2.5; stroke-linejoin:round;}
+  .st .stfill{fill:#ffd43b; stroke:#fff2b0; stroke-width:1.5; stroke-linejoin:round;
+    filter:drop-shadow(0 0 1.5px rgba(255,215,90,.45));}
+  .st.glow .stfill{animation:starGlow 1.4s ease-in-out infinite alternate;}
+  @keyframes stPop{0%{opacity:0; transform:scale(.3) rotate(-20deg);}60%{opacity:1; transform:scale(1.16) rotate(6deg);}
+    100%{opacity:1; transform:scale(1) rotate(0);}}
+  @keyframes starGlow{from{filter:drop-shadow(0 0 1px rgba(255,215,90,.35));}
+    to{filter:drop-shadow(0 0 3px rgba(255,215,90,.6));}}
+  .starpct{color:#ffe08a; font-size:23px; font-weight:800; letter-spacing:1px;
+    text-shadow:0 1px 3px rgba(0,0,0,.45); opacity:0;}
+  .starpct.show{animation:msgIn .5s ease forwards;}
+  .spark{position:absolute; left:50%; top:40%; font-size:14px; color:#ffe08a; text-shadow:0 0 2px rgba(255,215,106,.4);
+    pointer-events:none; z-index:9; animation:sparkOut .9s ease-out forwards;}
+  @keyframes sparkOut{0%{opacity:1; transform:translate(-50%,-50%) scale(.4);}
+    100%{opacity:0; transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2);}}
   .msg{position:absolute; left:50%; bottom:16%; transform:translateX(-50%); z-index:8; text-align:center;
     color:#fff; font-size:26px; font-weight:800; text-shadow:0 2px 10px rgba(0,0,0,.5); opacity:0;}
   .msg.show{animation:msgIn .5s ease forwards;}
@@ -280,50 +320,123 @@
   .section-title .dot{width:10px; height:10px; border-radius:50%; background:var(--cyan); box-shadow:0 0 6px rgba(90,184,214,.5);}
   .intro{color:var(--muted); font-size:15px; line-height:1.7; margin:0 0 14px;}
 
-  @keyframes cardIn{from{opacity:0; transform:translateY(10px);}to{opacity:1; transform:translateY(0);}}
+  @keyframes cardIn{from{opacity:0; transform:translateY(12px) scale(.98);}to{opacity:1; transform:translateY(0) scale(1);}}
+  .flash{position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; z-index:9;}
+  .flash.show{animation:flashOut .45s ease-out;}
+  @keyframes flashOut{0%{opacity:.85;}100%{opacity:0;}}
+  #celebrate.shakeScreen{animation:screenShake .4s ease;}
+  @keyframes screenShake{0%,100%{transform:translate(0,0);}20%{transform:translate(-7px,5px);}40%{transform:translate(7px,-5px);}60%{transform:translate(-5px,-3px);}80%{transform:translate(5px,3px);}}
+
+  /* Uxie care system */
+  .coin{display:inline-block;}
+  .coin.bump{animation:coinBump .5s ease;}
+  @keyframes coinBump{0%{transform:scale(1);}35%{transform:scale(1.4) rotate(-12deg);}70%{transform:scale(.95) rotate(8deg);}100%{transform:scale(1);}}
+  .uxie-top{display:flex; gap:22px; align-items:center; flex-wrap:wrap; justify-content:center;}
+  .uxie-big{position:relative; width:170px; height:170px; flex:0 0 auto;}
+  .uxie-big svg{width:100%; height:100%; filter:drop-shadow(0 6px 12px rgba(30,60,120,.25));}
+  .uxie-big .eyestars span{font-size:23px;}
+  .uxie-big .statebadge{font-size:30px; left:0; top:-4px;}
+  .uxie-big.uxie-dry svg{filter:drop-shadow(0 6px 12px rgba(30,60,120,.25)) saturate(.55) brightness(1.03);}
+  .uxie-big.uxie-hungry svg{filter:drop-shadow(0 6px 12px rgba(30,60,120,.25)) saturate(.72) brightness(.98);}
+  .uxie-big.uxie-sad svg{filter:drop-shadow(0 6px 12px rgba(30,60,120,.25)) saturate(.62) brightness(.95);}
+  .uxie-meta{flex:1 1 300px; min-width:240px;}
+  .uxie-msg{font-size:16px; font-weight:800; color:var(--ink); margin-bottom:12px;}
+  .statrow{display:flex; align-items:center; gap:10px; margin-bottom:10px;}
+  .statlabel{width:86px; font-size:14px; font-weight:700; color:var(--ink);}
+  .bar{flex:1; height:16px; background:#e8eef8; border-radius:999px; overflow:hidden;}
+  .bar .fill{height:100%; width:0%; border-radius:999px; transition:width .4s ease;}
+  .bar .hyd{background:linear-gradient(90deg,#7cc4f0,#3a9be0);}
+  .bar .food{background:linear-gradient(90deg,#f6c66a,#e79a35);}
+  .bar .mood{background:linear-gradient(90deg,#f3a6c0,#e06d9b);}
+  .statrow b{width:34px; text-align:right; color:var(--blue);}
+  .coinline{margin-top:10px; font-size:15px; font-weight:700;}
+  .coinline b{color:var(--blue);}
+  .tickrow{margin-top:16px; display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;}
+  .tickhint{font-size:13px; color:var(--muted);}
+  .tickrow .btn:disabled{background:#c7d2e2; box-shadow:none; cursor:default;}
+  .shop{display:grid; grid-template-columns:repeat(auto-fit,minmax(176px,1fr)); gap:12px;}
+  .shopitem{background:#f7fbff; border:1px solid #e3edfb; border-radius:16px; padding:14px; text-align:center;}
+  .shopitem .emoji{font-size:30px;}
+  .shopitem .name{font-weight:800; margin:4px 0 2px;}
+  .shopitem .effect{font-size:13px; color:var(--muted); margin-bottom:8px;}
+  .shopitem .price{font-size:13px; font-weight:800; color:var(--blue); margin-bottom:8px;}
+  .shopitem button{border:none; border-radius:999px; padding:8px 18px; font-family:inherit; font-weight:800; font-size:14px; cursor:pointer;
+    background:linear-gradient(90deg,var(--blue),var(--cyan)); color:#fff; box-shadow:0 3px 10px rgba(74,125,212,.25);}
+  .shopitem button:active{transform:scale(.94);}
+  .shopitem button:disabled{background:#c7d2e2; box-shadow:none; cursor:default;}
+  .inventory{display:flex; flex-direction:column; gap:8px;}
+  .invitem{display:flex; align-items:center; gap:10px; background:#f7fbff; border:1px solid #e3edfb; border-radius:12px; padding:8px 12px;}
+  .inv-emoji{font-size:22px;}
+  .inv-name{font-weight:800;}
+  .inv-count{color:var(--muted); font-size:14px;}
+  .inv-count b{color:var(--ink);}
+  .invitem button{margin-left:auto; border:none; border-radius:999px; padding:6px 16px; font-family:inherit; font-weight:800; font-size:13px; cursor:pointer; background:linear-gradient(90deg,var(--blue),var(--cyan)); color:#fff; box-shadow:0 2px 8px rgba(74,125,212,.22);}
+  .invitem button:active{transform:scale(.94);}
+  .invitem button:disabled{background:#c7d2e2; box-shadow:none; cursor:default;}
 </style>
 </head>
 <body>
 
 <!-- ===== Uxie symbol (drawn once, reused) ===== -->
 <svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="starGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff7c2"/>
+      <stop offset="45%" stop-color="#ffd54a"/>
+      <stop offset="100%" stop-color="#f5a623"/>
+    </linearGradient>
+  </defs>
   <symbol id="uxieSymbol" viewBox="0 0 240 240">
     <!-- tails (behind) -->
     <g>
-      <path d="M112 188 C 100 200 90 208 84 214" stroke="#cdd7e4" stroke-width="7" fill="none" stroke-linecap="round"/>
-      <path d="M128 188 C 140 200 150 208 156 214" stroke="#cdd7e4" stroke-width="7" fill="none" stroke-linecap="round"/>
-      <path d="M84 212 C 72 220 68 232 74 238 C 78 234 82 234 84 230 C 86 234 90 234 94 238 C 100 232 96 220 84 212 Z" fill="#cdd7e4"/>
-      <circle cx="84" cy="224" r="5" fill="#e8485a"/>
-      <path d="M156 212 C 144 220 140 232 146 238 C 150 234 154 234 156 230 C 158 234 162 234 166 238 C 172 232 168 220 156 212 Z" fill="#cdd7e4"/>
-      <circle cx="156" cy="224" r="5" fill="#e8485a"/>
+      <path d="M112 190 C 100 202 90 210 84 216" stroke="#cdd7e4" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M128 190 C 140 202 150 210 156 216" stroke="#cdd7e4" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M84 214 C 72 222 68 234 74 240 C 78 236 82 236 84 232 C 86 236 90 236 94 240 C 100 234 96 222 84 214 Z" fill="#cdd7e4"/>
+      <circle cx="84" cy="226" r="5" fill="#e8485a"/>
+      <path d="M156 214 C 144 222 140 234 146 240 C 150 236 154 236 156 232 C 158 236 162 236 166 240 C 172 234 168 222 156 214 Z" fill="#cdd7e4"/>
+      <circle cx="156" cy="226" r="5" fill="#e8485a"/>
     </g>
     <!-- body -->
-    <path d="M120 48 C 88 48 62 74 62 112 C 62 154 88 186 120 198 C 152 186 178 154 178 112 C 178 74 152 48 120 48 Z" fill="#cdd7e4"/>
+    <path d="M120 44 C 88 44 60 72 60 112 C 60 156 88 188 120 200 C 152 188 180 156 180 112 C 180 72 152 44 120 44 Z" fill="#cdd7e4"/>
+    <!-- soft shade under chin -->
+    <ellipse cx="120" cy="150" rx="34" ry="30" fill="#bfcbdc" opacity=".25"/>
     <!-- arms -->
-    <path d="M74 132 C 64 130 56 124 50 118" stroke="#cdd7e4" stroke-width="12" fill="none" stroke-linecap="round"/>
-    <path d="M166 132 C 176 130 184 124 190 118" stroke="#cdd7e4" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M72 132 C 62 129 54 123 48 116" stroke="#cdd7e4" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M168 132 C 178 129 186 123 192 116" stroke="#cdd7e4" stroke-width="12" fill="none" stroke-linecap="round"/>
     <!-- feet -->
-    <path d="M104 192 L110 208 L116 192 Z" fill="#cdd7e4"/>
-    <path d="M124 192 L130 208 L136 192 Z" fill="#cdd7e4"/>
+    <path d="M104 194 L110 210 L116 194 Z" fill="#cdd7e4"/>
+    <path d="M124 194 L130 210 L136 194 Z" fill="#cdd7e4"/>
     <!-- helmet (crown with 4 rounded bumps) -->
-    <rect x="66" y="42" width="108" height="30" rx="15" fill="#f6c944"/>
-    <circle cx="88" cy="42" r="13" fill="#f6c944"/>
-    <circle cx="109" cy="39" r="13" fill="#f6c944"/>
-    <circle cx="131" cy="39" r="13" fill="#f6c944"/>
-    <circle cx="152" cy="42" r="13" fill="#f6c944"/>
+    <rect x="64" y="42" width="112" height="30" rx="15" fill="#f6c944"/>
+    <circle cx="86" cy="42" r="13" fill="#f6c944"/>
+    <circle cx="108" cy="38" r="13" fill="#f6c944"/>
+    <circle cx="132" cy="38" r="13" fill="#f6c944"/>
+    <circle cx="154" cy="42" r="13" fill="#f6c944"/>
     <!-- face -->
-    <ellipse cx="120" cy="102" rx="36" ry="31" fill="#f6c944"/>
+    <ellipse cx="120" cy="106" rx="41" ry="35" fill="#f6c944"/>
     <!-- forehead gem -->
-    <rect x="113" y="67" width="14" height="14" rx="2" transform="rotate(45 120 74)" fill="#e8485a"/>
-    <circle cx="117" cy="71" r="2" fill="#ffb3bd" opacity=".8"/>
-    <!-- closed eyes -->
-    <path d="M98 100 Q106 107 114 100" stroke="#d9a21f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-    <path d="M126 100 Q134 107 142 100" stroke="#d9a21f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-    <!-- cheeks -->
-    <ellipse cx="90" cy="108" rx="7" ry="4.5" fill="#e9eef5" opacity=".75"/>
-    <ellipse cx="150" cy="108" rx="7" ry="4.5" fill="#e9eef5" opacity=".75"/>
+    <rect x="112" y="67" width="16" height="16" rx="2" transform="rotate(45 120 75)" fill="#e8485a"/>
+    <circle cx="116" cy="71" r="2.2" fill="#ffb3bd" opacity=".85"/>
+    <!-- visible open eyes (bigger, brighter) -->
+    <ellipse cx="105" cy="101" rx="7.2" ry="7.4" fill="#ffffff"/>
+    <circle cx="105.5" cy="102" r="4" fill="#2f2a3a"/>
+    <circle cx="107" cy="100.2" r="1.7" fill="#ffffff"/>
+    <ellipse cx="135" cy="101" rx="7.2" ry="7.4" fill="#ffffff"/>
+    <circle cx="135.5" cy="102" r="4" fill="#2f2a3a"/>
+    <circle cx="137" cy="100.2" r="1.7" fill="#ffffff"/>
+    <!-- smart rectangular black glasses (thick frames) -->
+    <rect x="92" y="90" width="26" height="21" rx="4" fill="rgba(255,255,255,.12)" stroke="#141414" stroke-width="4.5"/>
+    <rect x="122" y="90" width="26" height="21" rx="4" fill="rgba(255,255,255,.12)" stroke="#141414" stroke-width="4.5"/>
+    <path d="M118 100 L122 100" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M92 98 L82 95" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M148 98 L158 95" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- cute blush -->
+    <ellipse cx="86" cy="120" rx="8" ry="5" fill="#ffc6cc" opacity=".85"/>
+    <ellipse cx="154" cy="120" rx="8" ry="5" fill="#ffc6cc" opacity=".85"/>
     <!-- mouth -->
-    <path d="M113 116 Q120 122 127 116" stroke="#5a6470" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M113 128 Q120 135 127 128" stroke="#5a6470" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <!-- idea sparkle -->
+    <path d="M183 38 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6 Z" fill="#f6c944"/>
   </symbol>
 </svg>
 
@@ -333,6 +446,7 @@
     <div class="hud">
       <div class="chip" title="連對次數"><span class="fire" id="fire">🔥</span> <b id="streak">0</b></div>
       <div class="chip" title="總準確率">🎯 <b id="acc">–</b></div>
+      <div class="chip" title="金幣"><span class="coin" id="coinIcon">🪙</span> <b id="coins">0</b></div>
       <button class="mute" id="muteBtn" aria-label="聲音開關" title="聲音開關">🔊</button>
     </div>
   </header>
@@ -340,6 +454,7 @@
   <div class="tabs">
     <button class="tab active" id="tabLearn">📖 學習</button>
     <button class="tab" id="tabPractice">🎮 練習</button>
+    <button class="tab" id="tabUxie">🐣 Uxie</button>
   </div>
 
   <!-- ============ LEARN ============ -->
@@ -390,10 +505,11 @@
   <!-- ============ PRACTICE ============ -->
   <section class="practice hidden" id="pracSec">
     <div class="card" id="startCard" style="text-align:center;">
-      <p class="intro">每局 3 題：<span class="badge easy">簡單</span> <span class="badge med">中等</span> <span class="badge hard">困難</span>。答完會話你知邊度啱、邊度錯，等你學得又開心又記得牢！</p>
+      <p class="intro">🚀 開始練習：每局 3 題。<br>✍️ 動手練習：每局 5 題，先在紙上寫步驟再作答，仲有「揀正確步驟」題！<br>♾️ 無限模式：無限咁練落去！</p>
       <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:4px;">
-        <button class="btn" id="startBtn" style="font-size:19px; padding:17px 34px;">🚀 開始練習</button>
-        <button class="btn ghost" id="infBtn" style="font-size:19px; padding:17px 34px;">♾️ 無限模式</button>
+        <button class="btn" id="startBtn" style="font-size:19px; padding:17px 30px;">🚀 開始練習</button>
+        <button class="btn ghost" id="handsonBtn" style="font-size:19px; padding:17px 30px;">✍️ 動手練習</button>
+        <button class="btn ghost" id="infBtn" style="font-size:19px; padding:17px 30px;">♾️ 無限模式</button>
       </div>
       <div style="margin-top:14px;">
         <button class="btn ghost revbtn" id="reviewBtn">📚 錯題複習 <span class="revbadge hidden" id="revBadge">0</span></button>
@@ -404,18 +520,14 @@
     <div class="qcard hidden" id="qcard">
       <div class="qmeta">
         <span class="qnum" id="qnum"></span>
-        <span class="qdots hidden" id="qdots">
-          <span class="qdot"></span>
-          <span class="qdot"></span>
-          <span class="qdot"></span>
-        </span>
+        <span class="qdots hidden" id="qdots"></span>
         <span class="badge" id="qbadge"></span>
         <button class="exitbtn hidden" id="exitBtn">✖ 退出</button>
       </div>
       <div class="prompt" id="prompt"></div>
       <div class="options" id="options"></div>
       <div class="typed hidden" id="typedBox">
-        <p class="typed-hint">整數可留空；按 Enter 鍵可直接確認</p>
+        <p class="typed-hint" id="typedHint">整數可留空；按 Enter 鍵可直接確認</p>
         <div class="typed-row">
           <input id="inWhole" class="wholein" type="number" min="0" inputmode="numeric" aria-label="整數" placeholder="整數">
           <div class="frac-stack">
@@ -440,12 +552,50 @@
       </div>
     </div>
   </section>
+
+  <!-- ============ UXIE CARE ============ -->
+  <section class="uxie hidden" id="uxieSec">
+    <div class="card">
+      <div class="section-title"><span class="dot"></span>Uxie 狀態</div>
+      <div class="uxie-top">
+        <div class="uxie-big" id="uxieBig">
+          <svg><use href="#uxieSymbol" xlink:href="#uxieSymbol" width="100%" height="100%"/></svg>
+          <div class="eyestars" aria-hidden="true"><span>★</span><span>★</span></div>
+          <div class="statebadge hidden" id="uxieBigState"></div>
+        </div>
+        <div class="uxie-meta">
+          <div class="uxie-msg" id="uxieMsg">Uxie 而家好開心！</div>
+          <div class="statrow"><span class="statlabel">💧 水分</span><div class="bar"><div class="fill hyd" id="barHyd"></div></div><b id="numHyd">0</b></div>
+          <div class="statrow"><span class="statlabel">🍽️ 飽足</span><div class="bar"><div class="fill food" id="barFood"></div></div><b id="numFood">0</b></div>
+          <div class="statrow"><span class="statlabel">😊 心情</span><div class="bar"><div class="fill mood" id="barMood"></div></div><b id="numMood">0</b></div>
+          <div class="coinline">🪙 金幣：<b id="coinBig">0</b></div>
+        </div>
+      </div>
+      <div class="tickrow">
+        <button class="btn" id="tickBtn">✓ 今日簽到</button>
+        <span class="tickhint">每日簽到：水分／飽足／心情各 +8</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title"><span class="dot"></span>🛒 商店（買嘢放入背包）</div>
+      <p class="intro">完成練習（準確率 60% 以上）、完成錯題複習、或無限模式答啱，都可以賺金幣買水／嘢食。買咗會先存入背包，之後再餵 Uxie！</p>
+      <div class="shop" id="shop"></div>
+    </div>
+    <div class="card">
+      <div class="section-title"><span class="dot"></span>🎒 背包（餵 Uxie）</div>
+      <div class="inventory" id="inventory"></div>
+    </div>
+  </section>
 </div>
 
 <!-- Mascot (persistent) -->
 <div class="mascot" id="mascot">
   <div class="bub hidden" id="bub"></div>
-  <div id="mascotSvg"><svg><use href="#uxieSymbol" xlink:href="#uxieSymbol" width="100%" height="100%"/></svg></div>
+  <div class="statebadge hidden" id="mascotState"></div>
+  <div id="mascotSvg">
+    <svg><use href="#uxieSymbol" xlink:href="#uxieSymbol" width="100%" height="100%"/></svg>
+    <div class="eyestars" aria-hidden="true"><span>★</span><span>★</span></div>
+  </div>
 </div>
 
 <!-- Celebration overlay -->
@@ -459,11 +609,11 @@
     <span class="fstar" data-i="2">★</span>
   </div>
   <div class="impact" id="impact"></div>
-  <div class="pops" id="pops">
-    <span class="popstar" data-i="0">★</span>
-    <span class="popstar" data-i="1">★</span>
-    <span class="popstar" data-i="2">★</span>
+  <div class="starwrap" id="starWrap">
+    <div class="starrow" id="starRow"></div>
+    <div class="starpct" id="starPct"></div>
   </div>
+  <div class="flash" id="flash"></div>
   <div class="msg" id="celebMsg">
     <div id="celebTitle">三題全對！</div>
     <div class="sub" id="celebSub">你係分數小天才！</div>
@@ -501,11 +651,19 @@ function fracRawHTML(n,d){
   const an=Math.abs(n);
   if(an>d){
     const w=Math.floor(an/d), r=an%d;
-    if(r===0) return (n<0?'−':'')+w;
+    if(r===0){
+      // exact whole but unsimplified — show the raw improper fraction so it never matches the whole-number answer
+      return (n<0?'−':'')+'<span class="frac"><span class="num">'+an+'</span><span class="den">'+d+'</span></span>';
+    }
     out=(n<0?'−':'')+w; n=r;
   } else if(n<0){ out='−'; n=an; }
   out+='<span class="frac"><span class="num">'+n+'</span><span class="den">'+d+'</span></span>';
   return out;
+}
+// Exact (un-simplified) stacked fraction — used inside worked steps
+function fracExact(n,d){
+  if(d===1) return String(n);
+  return '<span class="frac"><span class="num">'+n+'</span><span class="den">'+d+'</span></span>';
 }
 
 /* ============================ Sound (Web Audio) ============================ */
@@ -581,13 +739,19 @@ function buildOpts(cs, un){
   return { options:arr, correctIndex:arr.indexOf(cs), minorIndex: arr.findIndex(o=>o.raw===true) };
 }
 
-function makeQuestion(diff){
-  const types=['add','sub','mul','div','compare'];
-  const type=types[rnd(0,4)];
+function makeQuestion(diff, excludeCompare){
+  const types=excludeCompare ? ['add','sub','mul','div'] : ['add','sub','mul','div','compare'];
+  const type=types[rnd(0,types.length-1)];
   if(type==='compare') return makeCompare(diff);
-  let a=randOperand(diff), b=randOperand(diff);
+  let a,b;
   if(diff==='easy' && (type==='add'||type==='sub')){
-    b={n:rnd(1,a.d-1), d:a.d};
+    const d=[3,5,7,11][rnd(0,3)];
+    a={n:rnd(1,d-1), d};
+    b={n:rnd(1,d-1), d};
+  } else {
+    const ra=randOperand(diff), rb=randOperand(diff);
+    a=simplify(ra.n, ra.d);
+    b=simplify(rb.n, rb.d);
   }
   let resN, resD;
   if(type==='add'){ resN=a.n*b.d + b.n*a.d; resD=a.d*b.d; }
@@ -598,12 +762,12 @@ function makeQuestion(diff){
   }
   else if(type==='mul'){ resN=a.n*b.n; resD=a.d*b.d; }
   else { resN=a.n*b.d; resD=a.d*b.n; }
-  if(resN<=0||resD<=0) return makeQuestion(diff);
+  if(resN<=0||resD<=0) return makeQuestion(diff, excludeCompare);
   const un={n:resN,d:resD};
   const cs=simplify(resN,resD);
   const built=buildOpts(cs, sameF(cs,un)?null:un);
-  if(cs.n<=0||cs.d<=0||a.n<=0||a.d<=0||b.n<=0||b.d<=0) return makeQuestion(diff);
-  if(built.options.some(o=> typeof o!=='string' && (o.n<=0||o.d<=0))) return makeQuestion(diff);
+  if(cs.n<=0||cs.d<=0||a.n<=0||a.d<=0||b.n<=0||b.d<=0) return makeQuestion(diff, excludeCompare);
+  if(built.options.some(o=> typeof o!=='string' && (o.n<=0||o.d<=0))) return makeQuestion(diff, excludeCompare);
   const syms={add:'+',sub:'−',mul:'×',div:'÷'};
   return {
     type, diff,
@@ -628,22 +792,71 @@ function randOperand(diff){
 }
 function randProper(){ const d=rnd(2,12), n=rnd(1,d-1); return {n,d}; }
 
+function closeEnough(a,b,thr){
+  const va=a.n/a.d, vb=b.n/b.d;
+  const mx=Math.max(va,vb), mn=Math.min(va,vb);
+  return mx>0 && (mx-mn)/mx <= thr;
+}
+
 function makeCompare(diff){
   let a,b;
   if(diff==='easy'){
-    const d=rnd(3,12);
-    const n1=rnd(1,d-1);
-    let n2=rnd(1,d-1);
-    while(n2===n1){ n2=rnd(1,d-1); }
-    a={n:n1,d}; b={n:n2,d};
+    // same denominator (prime d so already simplest) or same numerator (coprime d)
+    if(Math.random()<0.5){
+      const d=[3,5,7,11][rnd(0,3)];
+      let n1=rnd(1,d-1), n2=rnd(1,d-1);
+      while(n2===n1){ n2=rnd(1,d-1); }
+      a={n:n1,d}; b={n:n2,d};
+    } else {
+      let n=1,d1=2,d2=3,guard=0;
+      do{
+        n=rnd(1,5);
+        d1=rnd(n+1,12); d2=rnd(n+1,12);
+        guard++;
+      } while(guard<100 && (d1===d2 || gcd(n,d1)>1 || gcd(n,d2)>1));
+      a={n,d:d1}; b={n,d:d2};
+    }
   } else if(diff==='medium'){
-    a=randProper(); b=randProper();
-    let guard=0;
-    while(a.d===b.d && guard++<10){ b={n:b.n,d:rnd(2,12)}; }
+    // different denominators, close values; occasional equivalent-fraction tie (shown unsimplified)
+    const ad=rnd(4,12);
+    a=simplify(rnd(Math.max(1,Math.round(ad*0.3)), ad-1), ad);
+    if(Math.random()<0.12){
+      const k=rnd(2,3);
+      b={n:a.n*k, d:a.d*k, raw:true};
+    } else {
+      let guard=0;
+      do{
+        const va=a.n/a.d;
+        let bd=rnd(3,16);
+        if(bd===a.d) bd = (bd>=16? bd-1 : bd+1);
+        const delta=[-1,0,1][rnd(0,2)];
+        let bn=Math.round(va*bd)+delta;
+        if(bn<1) bn=1;
+        if(bn>=bd) bn=bd-1;
+        b=simplify(bn,bd);
+        guard++;
+      } while(guard<120 && (a.d===b.d || a.n*b.d===b.n*a.d || !closeEnough(a,b,0.12)));
+    }
   } else {
-    a={n:rnd(5,18),d:rnd(2,7)}; b={n:rnd(5,18),d:rnd(2,7)};
-    let guard=0;
-    while(a.n*b.d===b.n*a.d && guard++<10){ b={n:rnd(5,18),d:rnd(2,7)}; }
+    // hard: mixed / improper fractions, larger denominators, close values, occasional tie
+    const ad=rnd(3,10);
+    a=simplify(rnd(ad, ad*3), ad);
+    if(Math.random()<0.15){
+      const k=rnd(2,3);
+      b={n:a.n*k, d:a.d*k, raw:true};
+    } else {
+      let guard=0;
+      do{
+        const va=a.n/a.d;
+        let bd=rnd(3,14);
+        if(bd===a.d) bd = (bd>=14? bd-1 : bd+1);
+        const delta=[-1,1,-2,2][rnd(0,3)];
+        let bn=Math.round(va*bd)+delta;
+        if(bn<1) bn=1;
+        b=simplify(bn,bd);
+        guard++;
+      } while(guard<140 && (a.d===b.d || a.n*b.d===b.n*a.d || !closeEnough(a,b,0.10)));
+    }
   }
   const cmp=a.n*b.d - b.n*a.d;
   const correct = cmp>0?'&gt;':(cmp<0?'&lt;':'=');
@@ -653,6 +866,157 @@ function makeCompare(diff){
     prompt: fracFrom(a)+'<span class="op">?</span>'+fracFrom(b),
     a,b, options:opts, correctIndex:opts.indexOf(correct), minorIndex:-1, correct
   };
+}
+
+/* ---------- Step-choice MC questions (hands-on mode) ---------- */
+function stepPair(type,diff){
+  let last=null;
+  for(let t=0;t<250;t++){
+    let a=randOperand(diff), b=randOperand(diff);
+    a=simplify(a.n,a.d); b=simplify(b.n,b.d);
+    if(type==='sub'){
+      const na=a.n*b.d, nb=b.n*a.d;
+      if(na<nb){ const tmp=a; a=b; b=tmp; }
+    }
+    if((type==='add'||type==='sub') && (a.d===b.d || a.n*b.d===b.n*a.d)) continue;
+    let resN,resD,L=0,n1=0,n2=0;
+    if(type==='add'||type==='sub'){
+      L=a.d/gcd(a.d,b.d)*b.d;
+      n1=a.n*(L/a.d); n2=b.n*(L/b.d);
+      resN = type==='add' ? n1+n2 : n1-n2; resD=L;
+    } else if(type==='mul'){ resN=a.n*b.n; resD=a.d*b.d; }
+    else { resN=a.n*b.d; resD=a.d*b.n; }
+    if(resN<=0||resD<=0) continue;
+    const cand={a,b,resN,resD,L,n1,n2,type,cs:simplify(resN,resD)};
+    last=cand;
+    if(gcd(resN,resD)>1) return cand;
+  }
+  return last;
+}
+
+function cancelPair(a,b){
+  const g1=gcd(a.n,b.d), g2=gcd(a.d,b.n);
+  const A={n:a.n/g1, d:a.d/g2};
+  const B={n:b.n/g2, d:b.d/g1};
+  return {g1,g2,A,B};
+}
+
+function makeStepNext(diff){
+  const type=['add','sub','mul','div'][rnd(0,3)];
+  const p=stepPair(type,diff);
+  const a=p.a,b=p.b,resN=p.resN,resD=p.resD,cs=p.cs;
+  const F=fracFrom;
+  const syms={add:'+',sub:'−',mul:'×',div:'÷'};
+  let correctOpt, simpOpt, wrongOpt, expr;
+  if(type==='mul'||type==='div'){
+    const R = type==='div' ? {n:b.d, d:b.n} : b;
+    const c=cancelPair(a,R);
+    const A=c.A, B=c.B;
+    correctOpt='先交叉約簡：'+fracExact(A.n,A.d)+'<span class="op">×</span>'+fracExact(B.n,B.d);
+    simpOpt='直接相乘：'+fracExact(resN,resD);
+    if(type==='mul'){
+      wrongOpt='分子相加：'+fracExact(a.n+b.n, a.d+b.d);
+      expr=fracExact(a.n,a.d)+'<span class="op">×</span>'+fracExact(b.n,b.d);
+    } else {
+      wrongOpt='乘原數（冇倒轉）：'+fracExact(a.n*b.n, a.d*b.d);
+      expr=fracExact(a.n,a.d)+'<span class="op">÷</span>'+fracExact(b.n,b.d)+' = '+fracExact(a.n,a.d)+'<span class="op">×</span>'+fracExact(R.n,R.d);
+    }
+    const used=[correctOpt,simpOpt];
+    let guard=0;
+    while(guard++<20 && used.includes(wrongOpt)){
+      wrongOpt='分子相加：'+fracExact(a.n+b.n+guard, a.d+b.d);
+    }
+  } else {
+    correctOpt='= '+fracExact(resN,resD)+' = '+F(cs);
+    simpOpt='= '+fracExact(resN,resD);
+    let wN,wD;
+    if(type==='add'){ wN=a.n+b.n; wD=a.d+b.d; }
+    else { wN=Math.max(1,Math.abs(a.n-b.n)); wD=Math.abs(a.d-b.d)+1; }
+    if(wN<=0) wN=1; if(wD<=0) wD=1;
+    const used=[correctOpt,simpOpt];
+    wrongOpt='= '+fracExact(wN,wD);
+    let guard=0;
+    while(guard++<30 && (used.includes(wrongOpt) || wN*cs.d===cs.n*wD)){
+      wN++; if(wN===resN) wN++;
+      wrongOpt='= '+fracExact(wN,wD);
+    }
+    if(used.includes(wrongOpt)) wrongOpt='= '+fracExact(wN+3,wD+1);
+    expr=fracExact(a.n,a.d)+'<span class="op">'+syms[type]+'</span>'+fracExact(b.n,b.d)+' = '+fracExact(p.n1,p.L)+'<span class="op">'+syms[type]+'</span>'+fracExact(p.n2,p.L);
+  }
+  const items=[
+    {tag:'correct', html:correctOpt},
+    {tag:'simplify', html:simpOpt},
+    {tag:'wrong', html:wrongOpt}
+  ];
+  shuffle(items);
+  return {
+    type:'step', stepKind:'next', diff,
+    prompt:'<div class="step-title">選出正確的下一步</div><div class="step-expr">'+expr+'</div>',
+    options:items.map(o=>o.html),
+    correctIndex:items.findIndex(o=>o.tag==='correct'),
+    minorIndex:items.findIndex(o=>o.tag==='simplify'),
+    minorLastIndex:-1,
+    correct:correctOpt,
+    a,b
+  };
+}
+
+function makeStepSpot(diff){
+  const type=['add','sub','mul','div'][rnd(0,3)];
+  const p=stepPair(type,diff);
+  const a=p.a,b=p.b,resN=p.resN,resD=p.resD,cs=p.cs;
+  const F=fracFrom;
+  let lines;
+  if(type==='mul'||type==='div'){
+    // teach simplifying / cross-cancelling BEFORE multiplying — only the crucial steps
+    const R = type==='div' ? {n:b.d, d:b.n} : b;
+    const c=cancelPair(a,R);
+    const A=c.A, B=c.B;
+    const finalN=A.n*B.n, finalD=A.d*B.d;
+    if(type==='mul'){
+      lines=[
+        {ok:'先交叉約簡：'+fracExact(a.n,a.d)+' × '+fracExact(b.n,b.d)+' = '+fracExact(A.n,A.d)+' × '+fracExact(B.n,B.d), bad:null},
+        {ok:'分子相乘：'+A.n+' × '+B.n+' = '+finalN, bad:'分子相乘：'+A.n+' × '+B.n+' = '+(finalN+1)},
+        {ok:'分母相乘：'+A.d+' × '+B.d+' = '+finalD, bad:'分母相乘：'+A.d+' × '+B.d+' = '+(finalD+1)}
+      ];
+    } else {
+      lines=[
+        {ok:'除以一個數 = 乘它的倒數：'+fracExact(a.n,a.d)+' ÷ '+fracExact(b.n,b.d)+' = '+fracExact(a.n,a.d)+' × '+fracExact(R.n,R.d), bad:null},
+        {ok:'先交叉約簡：'+fracExact(a.n,a.d)+' × '+fracExact(R.n,R.d)+' = '+fracExact(A.n,A.d)+' × '+fracExact(B.n,B.d), bad:'先交叉約簡：'+fracExact(a.n,a.d)+' × '+fracExact(R.n,R.d)+' = '+fracExact(A.n+1,A.d)+' × '+fracExact(B.n,B.d)},
+        {ok:'分子、分母相乘：'+fracExact(A.n,A.d)+' × '+fracExact(B.n,B.d)+' = '+fracExact(finalN,finalD), bad:'分子、分母相乘：'+fracExact(A.n,A.d)+' × '+fracExact(B.n,B.d)+' = '+fracExact(finalN+1,finalD)}
+      ];
+    }
+  } else {
+    const sym = type==='add' ? ' + ' : ' − ';
+    const word = type==='add' ? '相加' : '相減';
+    const common = fracExact(p.n1,p.L)+sym+fracExact(p.n2,p.L);
+    lines=[
+      {ok:'通分：'+fracExact(a.n,a.d)+' = '+fracExact(p.n1,p.L)+'，'+fracExact(b.n,b.d)+' = '+fracExact(p.n2,p.L),
+       bad:'通分：'+fracExact(a.n,a.d)+' = '+fracExact(p.n1+1,p.L)+'，'+fracExact(b.n,b.d)+' = '+fracExact(p.n2,p.L)},
+      {ok:word+'：'+common+' = '+fracExact(resN,p.L), bad:word+'：'+common+' = '+fracExact(resN+1,p.L)},
+      {ok:'約簡：'+fracExact(resN,p.L)+' = '+F(cs), bad:'約簡：'+fracExact(resN,p.L)+' = '+fracExact(cs.n+1,cs.d)}
+    ];
+  }
+  const idxs=[];
+  lines.forEach((l,i)=>{ if(l.bad && l.bad!==l.ok) idxs.push(i); });
+  const ci=idxs[rnd(0,idxs.length-1)];
+  const options=lines.map((l,i)=> i===ci ? l.bad : l.ok);
+  const syms={add:'+',sub:'−',mul:'×',div:'÷'};
+  const expr=fracExact(a.n,a.d)+'<span class="op">'+syms[type]+'</span>'+fracExact(b.n,b.d);
+  return {
+    type:'step', stepKind:'spot', diff,
+    prompt:'<div class="step-title">找出錯的步驟</div><div class="step-expr">'+expr+'</div>',
+    options, correctIndex:ci, minorIndex:-1, minorLastIndex:-1,
+    correct:options[ci],
+    a,b
+  };
+}
+
+function makeHandsonMC(diff){
+  const r=Math.random();
+  if(r<0.30) return makeCompare(diff);
+  if(r<0.65) return makeStepNext(diff);
+  return makeStepSpot(diff);
 }
 
 /* ============================ Storage ============================ */
@@ -687,20 +1051,197 @@ function updateHUD(){
   $('#revBadge').classList.toggle('hidden', due===0);
 }
 
+/* ============================ Uxie care system ============================ */
+const UXIE_LOW=30;
+const UXIE_DECAY={hydration:1.2, food:1.2, mood:1.0}; // per hour
+const UXIE_ITEMS=[
+  {key:'water', emoji:'💧', name:'水', effect:'水分 +30', price:6, hy:30, fo:0, mo:0},
+  {key:'bread', emoji:'🍞', name:'麵包', effect:'飽足 +30', price:7, hy:0, fo:30, mo:0},
+  {key:'apple', emoji:'🍎', name:'蘋果', effect:'飽足 +20・心情 +6', price:6, hy:0, fo:20, mo:6},
+  {key:'bento', emoji:'🍱', name:'便當', effect:'飽足 +50・心情 +12', price:13, hy:0, fo:50, mo:12},
+  {key:'cake', emoji:'🍰', name:'蛋糕', effect:'飽足 +30・心情 +22', price:13, hy:0, fo:30, mo:22}
+];
+function todayKey(){ const d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function getUxie(){
+  let u=load('frieze_uxie', null);
+  if(!u){ u={hydration:80, food:80, mood:80, coins:0, lastTick:null, lastDecay:Date.now()}; }
+  u.hydration=(typeof u.hydration==='number')?u.hydration:80;
+  u.food=(typeof u.food==='number')?u.food:80;
+  u.mood=(typeof u.mood==='number')?u.mood:80;
+  u.coins=(typeof u.coins==='number')?u.coins:0;
+  u.inventory=(u.inventory && typeof u.inventory==='object') ? u.inventory : {};
+  u.lastDecay=u.lastDecay||Date.now();
+  return u;
+}
+function saveUxie(u){ save('frieze_uxie', u); }
+function clamp100(v){ return Math.max(0, Math.min(100, v)); }
+function decayUxie(noSave){
+  const u=getUxie();
+  const now=Date.now();
+  const hrs=Math.max(0,(now-(u.lastDecay||now))/3600000);
+  if(hrs>0){
+    u.hydration=clamp100(u.hydration - hrs*UXIE_DECAY.hydration);
+    u.food=clamp100(u.food - hrs*UXIE_DECAY.food);
+    u.mood=clamp100(u.mood - hrs*UXIE_DECAY.mood);
+    u.lastDecay=now;
+    if(!noSave) saveUxie(u);
+  }
+  return u;
+}
+function uxieState(u){
+  const lowest=Math.min(u.hydration,u.food,u.mood);
+  if(lowest>=UXIE_LOW) return {key:'normal', emoji:'', label:'Uxie 而家好開心！'};
+  if(u.hydration<=u.food && u.hydration<=u.mood) return {key:'dry', emoji:'💧', label:'Uxie 有啲口渴（水分低）…'};
+  if(u.food<=u.mood) return {key:'hungry', emoji:'🍽️', label:'Uxie 肚餓喇（飽足低）…'};
+  return {key:'sad', emoji:'😢', label:'Uxie 心情低落…'};
+}
+function applyUxie(dh,df,dm,coins){
+  const u=decayUxie();
+  u.hydration=clamp100(u.hydration+dh);
+  u.food=clamp100(u.food+df);
+  u.mood=clamp100(u.mood+dm);
+  u.coins=Math.max(0,(u.coins||0)+(coins||0));
+  saveUxie(u);
+  renderUxieUI();
+  return u;
+}
+function addCoins(n){
+  if(!n) return;
+  const u=decayUxie();
+  u.coins=(u.coins||0)+n;
+  saveUxie(u); renderUxieUI();
+  const ci=$('#coinIcon');
+  if(ci){ ci.classList.remove('bump'); void ci.offsetWidth; ci.classList.add('bump'); }
+}
+function renderUxieUI(){
+  const u=decayUxie();
+  const st=uxieState(u);
+  $('#coins').textContent=u.coins;
+  $('#coinBig').textContent=u.coins;
+  $('#barHyd').style.width=u.hydration+'%'; $('#numHyd').textContent=Math.round(u.hydration);
+  $('#barFood').style.width=u.food+'%'; $('#numFood').textContent=Math.round(u.food);
+  $('#barMood').style.width=u.mood+'%'; $('#numMood').textContent=Math.round(u.mood);
+  $('#uxieMsg').textContent=st.label;
+  ['#mascotSvg','#uxieBig'].forEach(sel=>{
+    const el=$(sel); if(!el) return;
+    el.classList.remove('uxie-dry','uxie-hungry','uxie-sad');
+    if(st.key!=='normal') el.classList.add('uxie-'+st.key);
+  });
+  const ms=$('#mascotState');
+  if(ms){ ms.textContent=st.emoji; ms.classList.toggle('hidden', !st.emoji); }
+  const bs=$('#uxieBigState');
+  if(bs){ bs.textContent=st.emoji; bs.classList.toggle('hidden', !st.emoji); }
+  const ticked = u.lastTick===todayKey();
+  const tb=$('#tickBtn');
+  if(tb){ tb.disabled=ticked; tb.textContent = ticked ? '✓ 今日已簽到' : '✓ 今日簽到'; }
+  const shop=$('#shop');
+  if(shop && !shop.dataset.built){
+    shop.innerHTML=UXIE_ITEMS.map(it=>
+      '<div class="shopitem" data-key="'+it.key+'">'+
+        '<div class="emoji">'+it.emoji+'</div>'+
+        '<div class="name">'+it.name+'</div>'+
+        '<div class="effect">'+it.effect+'</div>'+
+        '<div class="price">🪙 '+it.price+' 金幣</div>'+
+        '<button data-buy="'+it.key+'">買</button>'+
+      '</div>').join('');
+    shop.dataset.built='1';
+    shop.querySelectorAll('[data-buy]').forEach(btn=>{
+      btn.addEventListener('click',()=>buyItem(btn.getAttribute('data-buy')));
+    });
+  }
+  if(shop){
+    shop.querySelectorAll('[data-buy]').forEach(btn=>{
+      const it=UXIE_ITEMS.find(x=>x.key===btn.getAttribute('data-buy'));
+      btn.disabled = u.coins < it.price;
+    });
+  }
+  const inv=$('#inventory');
+  if(inv && !inv.dataset.built){
+    inv.innerHTML=UXIE_ITEMS.map(it=>
+      '<div class="invitem" data-key="'+it.key+'">'+
+        '<span class="inv-emoji">'+it.emoji+'</span>'+
+        '<span class="inv-name">'+it.name+'</span>'+
+        '<span class="inv-count">×<b data-count="'+it.key+'">0</b></span>'+
+        '<button data-use="'+it.key+'">餵</button>'+
+      '</div>').join('');
+    inv.dataset.built='1';
+    inv.querySelectorAll('[data-use]').forEach(btn=>{
+      btn.addEventListener('click',()=>useItem(btn.getAttribute('data-use')));
+    });
+  }
+  if(inv){
+    const invMap=u.inventory||{};
+    inv.querySelectorAll('[data-use]').forEach(btn=>{
+      const key=btn.getAttribute('data-use');
+      const n=invMap[key]||0;
+      const cnt=inv.querySelector('[data-count="'+key+'"]');
+      if(cnt) cnt.textContent=n;
+      btn.disabled = n<=0;
+    });
+  }
+}
+function eyeStarPop(){
+  const m=$('#mascotSvg');
+  if(m){ m.classList.remove('eye-pop'); void m.offsetWidth; m.classList.add('eye-pop'); setTimeout(()=>m.classList.remove('eye-pop'), 900); }
+  const b=$('#uxieBig');
+  if(b){ b.classList.remove('eye-pop'); void b.offsetWidth; b.classList.add('eye-pop'); setTimeout(()=>b.classList.remove('eye-pop'), 900); }
+}
+function dailyTick(){
+  const u=decayUxie();
+  if(u.lastTick===todayKey()){ say('今日已經簽到咗喇！'); return; }
+  u.lastTick=todayKey();
+  saveUxie(u);
+  applyUxie(8,8,8,0);
+  say('簽到成功！Uxie 精神咗！✓', 2200);
+  eyeStarPop();
+}
+function buyItem(key){
+  const u=decayUxie();
+  const it=UXIE_ITEMS.find(x=>x.key===key);
+  if(!it) return;
+  if(u.coins < it.price){ say('金幣唔夠呀，做多啲練習賺金幣啦！'); return; }
+  u.coins-=it.price;
+  u.inventory=u.inventory||{};
+  u.inventory[it.key]=(u.inventory[it.key]||0)+1;
+  saveUxie(u);
+  renderUxieUI();
+  say('買咗'+it.emoji+'，已放入背包！', 1900);
+}
+function useItem(key){
+  const u=decayUxie();
+  const it=UXIE_ITEMS.find(x=>x.key===key);
+  if(!it) return;
+  const have=(u.inventory && u.inventory[key])||0;
+  if(have<=0){ say('背包冇呢樣嘢，去商店買啦！'); return; }
+  u.inventory[key]=have-1;
+  saveUxie(u);
+  applyUxie(it.hy,it.fo,it.mo,0);
+  say('Uxie 食咗'+it.emoji+'，好開心！', 2200);
+  eyeStarPop();
+}
+
 /* ============================ Session state ============================ */
-let session=null, mode='normal'; // normal | review | infinity
+let session=null, mode='normal'; // normal | review | infinity | handson
 let reviewQueue=[];
-let infCount=0, infDone=false, celebKind='session';
+let infCount=0, infDone=false, infScore=0, celebKind='session', lastSessionMode='normal';
 
 function updateDots(){
   const dotsWrap=$('#qdots');
-  if(mode!=='normal'){ dotsWrap.classList.add('hidden'); return; }
+  if(mode!=='normal' && mode!=='handson'){ dotsWrap.classList.add('hidden'); return; }
   dotsWrap.classList.remove('hidden');
+  const need=session ? session.qs.length : 0;
+  if(dotsWrap.children.length!==need){
+    dotsWrap.innerHTML='';
+    for(let i=0;i<need;i++){ const d=document.createElement('span'); d.className='qdot'; dotsWrap.appendChild(d); }
+  }
   const dots=[...dotsWrap.children];
   dots.forEach((d,i)=>{
     d.className='qdot';
-    if(session && session.results[i]){
-      d.classList.add(session.results[i].isCorrect ? 'ok' : 'no');
+    const r=session && session.results[i];
+    if(r){
+      if(r.isCorrect && !r.remind) d.classList.add('ok');
+      else if((r.score||0)>0) d.classList.add('partial');
+      else d.classList.add('no');
     } else if(session && i===session.idx){
       d.classList.add('cur');
     }
@@ -716,8 +1257,29 @@ function startSession(){
   showQuestion();
 }
 
+function startHandsOn(){
+  mode='handson';
+  const diffs=shuffle(['easy','easy','medium','medium','hard']);
+  let kinds=diffs.map(()=> Math.random()<0.65 ? 'input' : 'mc');
+  if(!kinds.includes('mc')) kinds[rnd(0,4)]='mc';
+  if(!kinds.includes('input')) kinds[rnd(0,4)]='input';
+  const qs=diffs.map((diff,i)=>{
+    if(kinds[i]==='input'){
+      const q=makeQuestion(diff, true);
+      q.forceAnswer='typed';
+      return q;
+    }
+    return makeHandsonMC(diff);
+  });
+  session={ qs, idx:0, results:[] };
+  $('#startCard').classList.add('hidden');
+  $('#reviewCard').classList.add('hidden');
+  $('#qcard').classList.remove('hidden');
+  showQuestion();
+}
+
 function startInfinity(){
-  mode='infinity'; infCount=0; infDone=false;
+  mode='infinity'; infCount=0; infDone=false; infScore=0;
   $('#startCard').classList.add('hidden');
   $('#reviewCard').classList.add('hidden');
   $('#qcard').classList.remove('hidden');
@@ -742,24 +1304,31 @@ function resetToIdle(){
 }
 
 function answerMode(q){
+  if(q.type==='step') return 'mc';
+  if(q.forceAnswer) return q.forceAnswer;
   if(q.type==='compare') return 'compare';
   return q.diff==='easy' ? 'mc' : 'typed';
 }
-function correctStrOf(q){ return q.type==='compare' ? q.correct : fracFrom(q.correct); }
+function correctStrOf(q){ return (q.type==='compare' || q.type==='step') ? q.correct : fracFrom(q.correct); }
 
 function showQuestion(){
   const q=session.qs[session.idx];
-  $('#qnum').textContent = (mode==='infinity') ? ('♾️ 無限模式 · 第 '+(infCount+1)+' 題') : ('第 '+(session.idx+1)+' / 3 題');
+  $('#qnum').textContent = (mode==='infinity') ? ('♾️ 無限模式 · 第 '+(infCount+1)+' 題') : ('第 '+(session.idx+1)+' / '+session.qs.length+' 題');
   $('#exitBtn').classList.toggle('hidden', mode==='normal');
   const b=$('#qbadge'); b.textContent=DIFF_CN[q.diff]; b.className='badge '+DIFF_BADGE[q.diff];
   updateDots();
   $('#prompt').innerHTML=q.prompt;
+  $('#prompt').classList.toggle('stepmode', q.type==='step');
   $('#feedback').textContent=''; $('#feedback').className='feedback';
   $('#nextrow').classList.add('hidden');
   const box=$('#options'), typedBox=$('#typedBox'); box.innerHTML='';
+  box.classList.toggle('stepgrid', q.type==='step');
   if(answerMode(q)==='typed'){
     box.classList.add('hidden'); typedBox.classList.remove('hidden');
     $('#inWhole').value=''; $('#inNum').value=''; $('#inDen').value='';
+    $('#typedHint').textContent = (mode==='handson')
+      ? '✍️ 先在紙上寫步驟，再把答案填入（整數可留空；按 Enter 確認）'
+      : '整數可留空；按 Enter 鍵可直接確認';
     enableTyped(true);
     setTimeout(()=>$('#inNum').focus(), 80);
     return;
@@ -767,7 +1336,7 @@ function showQuestion(){
   box.classList.remove('hidden'); typedBox.classList.add('hidden');
   q.options.forEach((opt,i)=>{
     const btn=document.createElement('button');
-    btn.className='option';
+    btn.className='option'+(q.type==='step'?' stepopt':'');
     btn.innerHTML = (typeof opt==='string') ? opt : fracFrom(opt);
     btn.addEventListener('click', ()=>choose(i));
     box.appendChild(btn);
@@ -788,13 +1357,18 @@ function choose(i){
   btns.forEach(b=>b.disabled=true);
   const isCorrect = i===q.correctIndex;
   const isMinor = (!isCorrect && i===q.minorIndex);
+  const isMinorLast = (!isCorrect && i===q.minorLastIndex);
+  const score = isCorrect ? 1 : isMinorLast ? 0.8 : isMinor ? 0.9 : 0;
   btns.forEach((b,idx)=>{ if(idx===q.correctIndex) b.classList.add('correct'); });
   if(!isCorrect) btns[i].classList.add('wrong'); else btns[i].classList.add('pick');
   const fb=$('#feedback');
-  if(isCorrect){ fb.textContent='✓ 答啱喇！好勁呀！'; fb.className='feedback ok'; sndCorrect(); mascotAnim('hop'); say(encourage()); }
-  else { fb.innerHTML='✗ 唔啱呀，正確答案係 '+correctStrOf(q); fb.className='feedback no'; sndWrong(); mascotAnim('sad'); say(warm()); }
+  const spot = q.type==='step' && q.stepKind==='spot';
+  if(isCorrect){ fb.textContent='✓ 答啱喇！好勁呀！'; fb.className='feedback ok'; sndCorrect(); mascotAnim('hop'); eyeStarPop(); say(encourage()); }
+  else if(isMinorLast){ fb.innerHTML='△ 差少少！方法啱，最後一步計錯咗～ 正確答案：'+correctStrOf(q); fb.className='feedback minor'; sndCorrect(); mascotAnim('hop'); say('差少少，小心最後一步！'); }
+  else if(isMinor){ fb.innerHTML='△ 計法啱，只係未約簡！最簡答案：'+correctStrOf(q); fb.className='feedback minor'; sndCorrect(); mascotAnim('hop'); say('記得約簡到最簡分數～'); }
+  else { fb.innerHTML='✗ 唔啱呀，'+(spot?'錯嘅係：':'正確答案係 ')+correctStrOf(q); fb.className='feedback no'; sndWrong(); mascotAnim('sad'); say(warm()); }
   const chosen = typeof q.options[i]==='string' ? q.options[i] : fracFrom(q.options[i]);
-  afterAnswer(q, isCorrect, isMinor, chosen, false);
+  afterAnswer(q, {isCorrect, score, isMinor, isMinorLast, chosenStr:chosen, remind:false});
 }
 
 function submitTyped(){
@@ -813,26 +1387,36 @@ function submitTyped(){
   const ts=simplify(n,d);
   const isCorrect=sameF(ts,q.correct);
   const remind=isCorrect && gcd(n,d)>1;
+  const score = isCorrect ? (remind ? 0.9 : 1) : 0;
   enableTyped(false);
-  if(isCorrect){ fb.textContent = remind ? '✓ 答啱！不過記得約簡到最簡分數呀～' : '✓ 答啱喇！好勁呀！'; fb.className='feedback ok'; sndCorrect(); mascotAnim('hop'); say(encourage()); }
+  if(isCorrect){ fb.textContent = remind ? '✓ 答啱！不過記得約簡到最簡分數呀～' : '✓ 答啱喇！好勁呀！'; fb.className='feedback ok'; sndCorrect(); mascotAnim('hop'); eyeStarPop(); say(encourage()); }
   else { fb.innerHTML='✗ 唔啱呀，正確答案係 '+correctStrOf(q); fb.className='feedback no'; sndWrong(); mascotAnim('sad'); say(warm()); }
-  afterAnswer(q, isCorrect, false, fracRawHTML(n,d), remind);
+  afterAnswer(q, {isCorrect, score, isMinor:false, isMinorLast:false, chosenStr:fracRawHTML(n,d), remind});
 }
 
-function afterAnswer(q, isCorrect, isMinor, chosenStr, remind){
-  session.results.push({q, isCorrect, isMinor, remind, chosenStr, correctStr: correctStrOf(q)});
+function afterAnswer(q, o){
+  const r={q, isCorrect:!!o.isCorrect, score:(typeof o.score==='number'?o.score:0),
+    isMinor:!!o.isMinor, isMinorLast:!!o.isMinorLast, remind:!!o.remind,
+    chosenStr:o.chosenStr, correctStr:correctStrOf(q)};
+  session.results.push(r);
   updateDots();
-  recordResult(isCorrect);
+  recordResult(r.isCorrect);
+  const uxCoin = (mode==='infinity' && r.isCorrect) ? 1 : 0;
+  if(r.score>=1) applyUxie(2,2,3,uxCoin);
+  else if(r.score>=0.8) applyUxie(1,1,1,uxCoin);
+  else applyUxie(-1.5,-1.5,-2,0);
   if(mode==='infinity'){
+    infScore += r.score;
     infCount++;
     if(infCount>=100){ infDone=true; setTimeout(celebrateInfinity, 800); }
     else { $('#nextrow').classList.remove('hidden'); $('#nextBtn').textContent='下一題 ➜'; }
     return;
   }
-  const soFar=session.results.filter(r=>r.isCorrect).length;
+  const nq=session.qs.length;
+  const soFar=session.results.filter(x=>x.isCorrect).length;
   if(session.idx===1 && soFar===2){ say('連啱兩題！'+mascotName+' 為你打氣！💙', 2600); }
   $('#nextrow').classList.remove('hidden');
-  $('#nextBtn').textContent = (session.idx<2) ? '下一題 ➜' : '睇回顧 ➜';
+  $('#nextBtn').textContent = (session.idx < nq-1) ? '下一題 ➜' : '睇回顧 ➜';
 }
 
 function encourage(){ const a=['做得好！','你好叻！','繼續努力！','答得好快！','真係醒目！','叻叻！','好聰明呀！']; return a[rnd(0,a.length-1)]; }
@@ -846,15 +1430,34 @@ $('#nextBtn').addEventListener('click',()=>{
     return;
   }
   if(mode==='infinity'){ if(infDone) return; nextInfinityQuestion(); return; }
-  if(session.idx<2){ session.idx++; showQuestion(); }
+  if(session.idx < session.qs.length-1){ session.idx++; showQuestion(); }
   else finishSession();
 });
 
+function accuracyOf(results){
+  const n=results.length||1;
+  const sum=results.reduce((a,r)=>a+(r.score||0),0);
+  const accuracy=sum/n;
+  return {sum, n, accuracy, pct:Math.round(accuracy*100), starFill:accuracy*3};
+}
+function starTier(acc){
+  if(acc>=0.999) return {title:'完美全對！', sub:'三顆星全滿！你係分數小天才！'};
+  if(acc>=0.8) return {title:'好叻呀！', sub:'差少少就滿星，繼續努力！'};
+  if(acc>=0.6) return {title:'做得唔錯！', sub:'再細心啲就更好！'};
+  if(acc>=0.35) return {title:'有進步！', sub:'睇下回顧，下次實得！'};
+  return {title:'加油呀！', sub:'慢慢嚟，做多幾次就會愈來愈叻！'};
+}
 function finishSession(){
   const s=getStats(); s.sessions++; setStats(s);
   $('#qcard').classList.add('hidden');
-  const allCorrect = session.results.every(r=>r.isCorrect);
-  if(allCorrect){ celebrate(); }
+  lastSessionMode = (mode==='handson') ? 'handson' : 'normal';
+  const acc=accuracyOf(session.results);
+  const tier=starTier(acc.accuracy);
+  let gained=0;
+  if(acc.accuracy>=0.6) gained=Math.round(acc.accuracy*15);
+  if(gained>0) addCoins(gained);
+  const sub = tier.sub + (gained>0 ? '　🪙 +'+gained : '');
+  celebrate({kind:'session', starFill:acc.starFill, pct:acc.pct, title:tier.title, sub, btn:'太棒了！'});
   showReview(session.results);
   $('#reviewCard').classList.remove('hidden');
 }
@@ -864,18 +1467,23 @@ function showReview(results){
   const list=$('#reviewList'); list.innerHTML='';
   results.forEach((r,i)=>{
     const d=document.createElement('div');
-    d.className='review-item '+(r.isCorrect?'ok':(r.isMinor?'minor':'no'));
+    d.className='review-item '+(r.isCorrect?'ok':((r.isMinor||r.isMinorLast)?'minor':'no'));
+    const spot = r.q.type==='step' && r.q.stepKind==='spot';
     let html='<div class="q">'+(i+1)+'. '+r.q.prompt+'</div>';
     if(r.isCorrect){
-      html+='<div class="line" style="color:var(--good);font-weight:700;">✓ 正確！答案：'+r.correctStr+'</div>';
+      html+='<div class="line" style="color:var(--good);font-weight:700;">✓ 正確！'+(spot?'錯的步驟：':'答案：')+r.correctStr+'</div>';
       if(r.remind){ html+='<div class="example">💡 提提你：記得約簡到最簡分數。例如 <span class="frac"><span class="num">4</span><span class="den">6</span></span> = <span class="frac"><span class="num">2</span><span class="den">3</span></span>（分子分母同時 ÷2）。</div>'; }
+    } else if(r.isMinorLast){
+      html+='<div class="line">你的答案：'+r.chosenStr+'　<span style="color:var(--gold);font-weight:700;">△ 方法啱，最後一步計錯咗！</span></div>';
+      html+='<div class="line">正確答案：'+r.correctStr+'</div>';
+      html+='<div class="example">💡 小心最後一步的計算／約簡，再檢查一次！</div>';
     } else if(r.isMinor){
       html+='<div class="line">你的答案：'+r.chosenStr+'　<span style="color:var(--good);font-weight:700;">✓ 計法啱，只係未約簡！</span></div>';
       html+='<div class="line">最簡答案：'+r.correctStr+'</div>';
       html+='<div class="example">💡 記住要約簡到最簡分數。例如：<span class="frac"><span class="num">4</span><span class="den">6</span></span> = <span class="frac"><span class="num">2</span><span class="den">3</span></span>（分子分母同時 ÷2）。</div>';
     } else {
       html+='<div class="line">你的答案：'+r.chosenStr+'</div>';
-      html+='<div class="line">正確答案：<b style="color:var(--good);">'+r.correctStr+'</b></div>';
+      html+='<div class="line">'+(spot?'錯的步驟：':'正確答案：')+'<b style="color:var(--good);">'+r.correctStr+'</b></div>';
       html+='<div class="line" style="color:var(--bad);">記住方法，再試一次一定得！</div>';
       addToBank(r.q);
     }
@@ -919,13 +1527,15 @@ function showReviewQuestion(){
   $('#exitBtn').classList.remove('hidden');
   const b=$('#qbadge'); b.textContent='複習'; b.className='badge med';
   $('#prompt').innerHTML=item.prompt;
+  $('#prompt').classList.toggle('stepmode', item.type==='step');
   const box=$('#options'); box.innerHTML='';
+  box.classList.toggle('stepgrid', item.type==='step');
   $('#typedBox').classList.add('hidden'); box.classList.remove('hidden');
   $('#feedback').textContent=''; $('#feedback').className='feedback';
   $('#nextrow').classList.add('hidden');
   item.options.forEach((opt,i)=>{
     const btn=document.createElement('button');
-    btn.className='option';
+    btn.className='option'+(item.type==='step'?' stepopt':'');
     btn.innerHTML=(typeof opt==='string')?opt:fracFrom(opt);
     btn.addEventListener('click',()=>chooseReview(i));
     box.appendChild(btn);
@@ -941,7 +1551,7 @@ function chooseReview(i){
   btns.forEach((b,idx)=>{ if(idx===item.correctIndex) b.classList.add('correct'); });
   if(!ok) btns[i].classList.add('wrong'); else btns[i].classList.add('pick');
   const fb=$('#feedback');
-  if(ok){ fb.textContent='✓ 記得返，好嘢！'; fb.className='feedback ok'; sndCorrect(); mascotAnim('hop'); say('記得返晒，叻！💙'); }
+  if(ok){ fb.textContent='✓ 記得返，好嘢！'; fb.className='feedback ok'; sndCorrect(); mascotAnim('hop'); eyeStarPop(); say('記得返晒，叻！💙'); }
   else { fb.innerHTML='✗ 要再記多一次呀！正確答案係 '+(typeof item.correct==='string'?item.correct:fracFrom(item.correct)); fb.className='feedback no'; sndWrong(); mascotAnim('sad'); say('再睇多次正確答案～'); }
   const bank=getBank();
   const idx=bank.findIndex(x=>x.id===item.id);
@@ -956,15 +1566,73 @@ function chooseReview(i){
     setBank(bank);
   }
   reviewQueue.shift();
+  if(ok){ applyUxie(4,4,6,2); } else { applyUxie(-1.5,-1.5,-2,0); }
+  if(reviewQueue.length===0){ applyUxie(6,6,8,5); }
   $('#nextrow').classList.remove('hidden');
   $('#nextBtn').textContent = reviewQueue.length>0 ? '下一題 ➜' : '完成複習 ✔';
   updateHUD();
 }
 
 /* ============================ Celebration animation ============================ */
+const STAR_PATH='M50 4 L61.2 34.6 L93.8 35.8 L68.1 55.9 L77 87.2 L50 69 L23 87.2 L31.9 55.9 L6.2 35.8 L38.8 34.6 Z';
+function buildStarRow(){
+  const row=$('#starRow'); row.innerHTML='';
+  for(let i=0;i<3;i++){
+    const st=document.createElement('div'); st.className='st';
+    st.innerHTML='<svg viewBox="0 0 100 100"><path class="stbase" d="'+STAR_PATH+'"/><path class="stfill" d="'+STAR_PATH+'" style="clip-path:inset(0 100% 0 0)"/></svg>';
+    row.appendChild(st);
+  }
+  const pct=$('#starPct'); pct.classList.remove('show'); pct.textContent='';
+}
+function animateFill(el, f, dur){
+  const t0=performance.now();
+  function tick(now){
+    const t=Math.min(1,(now-t0)/dur);
+    const e=1-Math.pow(1-t,3);
+    const cur=f*e;
+    el.style.clipPath='inset(0 '+((1-cur)*100)+'% 0 0)';
+    if(t<1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+function burstSparkles(){
+  const c=$('#celebrate');
+  for(let i=0;i<8;i++){
+    const s=document.createElement('span'); s.className='spark'; s.textContent='✦';
+    const a=rnd(0,360)*Math.PI/180, dist=rnd(60,170);
+    s.style.setProperty('--dx', Math.round(Math.cos(a)*dist)+'px');
+    s.style.setProperty('--dy', Math.round(Math.sin(a)*dist)+'px');
+    s.style.fontSize=rnd(10,20)+'px';
+    s.style.animationDelay=(Math.random()*0.12)+'s';
+    c.appendChild(s);
+    setTimeout(()=>s.remove(), 1300);
+  }
+}
+function popStars(fill){
+  const target=Math.max(0,Math.min(3, (typeof fill==='number'?fill:3)));
+  const stars=[...document.querySelectorAll('#starRow .st')];
+  stars.forEach((st,i)=>{
+    const f=Math.max(0,Math.min(1,target-i));
+    const fillEl=st.querySelector('.stfill');
+    fillEl.style.clipPath='inset(0 100% 0 0)';
+    setTimeout(()=>st.classList.add('show'), i*240);
+    setTimeout(()=>{
+      if(f<=0) return;
+      st.classList.add('glow');
+      animateFill(fillEl, f, 650);
+    }, i*240+280);
+  });
+  burstSparkles();
+  setTimeout(()=>{
+    const pct=$('#starPct');
+    pct.textContent=Math.round(target/3*100)+'%　★ '+ (Math.round(target*10)/10) +' / 3';
+    pct.classList.add('show');
+  }, 700);
+}
 function celebrate(opts){
   opts=opts||{};
   celebKind=opts.kind||'session';
+  const starFill=(typeof opts.starFill==='number')?Math.max(0,Math.min(3,opts.starFill)):3;
   $('#celebTitle').textContent=opts.title||'三題全對！';
   $('#celebSub').textContent=opts.sub||'你係分數小天才！';
   $('#celebAgain').textContent=opts.btn||'太棒了！';
@@ -977,23 +1645,29 @@ function celebrate(opts){
     s.style.fontSize=rnd(10,26)+'px'; s.style.animationDelay=(Math.random()*1.2)+'s';
     sb.appendChild(s);
   }
+  buildStarRow();
   const f=$('#flyer'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
   const impact=$('#impact'); impact.classList.remove('show'); impact.innerHTML='';
-  $('#pops').querySelectorAll('.popstar').forEach(p=>p.classList.remove('show'));
   const msg=$('#celebMsg'); msg.classList.remove('show');
-
-  setTimeout(()=>{ buildImpact(impact); impact.classList.add('show'); }, 1080);
-  setTimeout(popStars, 1400);
-  setTimeout(()=>{ msg.classList.add('show'); }, 2100);
+  const flash=$('#flash'); flash.classList.remove('show'); c.classList.remove('shakeScreen');
+  setTimeout(()=>{
+    buildImpact(impact); impact.classList.add('show');
+    flash.classList.remove('show'); void flash.offsetWidth; flash.classList.add('show');
+    c.classList.remove('shakeScreen'); void c.offsetWidth; c.classList.add('shakeScreen');
+  }, 1080);
+  setTimeout(()=>{ popStars(starFill); }, 1400);
+  setTimeout(()=>{ msg.classList.add('show'); }, 2200);
 }
 
 function celebrateInfinity(){
-  celebrate({kind:'infinity', title:'🎁 彩蛋解鎖！', sub:'你竟然答咗 100 題！♾️ 其實係 100 題！', btn:'太強啦！返回開始 ➜'});
+  const acc = infCount ? infScore/infCount : 0;
+  addCoins(30);
+  celebrate({kind:'infinity', starFill:acc*3, pct:Math.round(acc*100), title:'🎁 彩蛋解鎖！', sub:'你竟然答咗 100 題！♾️ 其實係 100 題！　🪙 +30', btn:'太強啦！返回開始 ➜'});
 }
 
 function buildImpact(impact){
   const sh=document.createElement('div'); sh.className='shock'; impact.appendChild(sh);
-  for(let i=0;i<10;i++){
+  for(let i=0;i<12;i++){
     const d=document.createElement('div'); d.className='dust';
     const a=rnd(0,360)*Math.PI/180, dist=rnd(40,130);
     d.style.setProperty('--dx', Math.cos(a)*dist+'px');
@@ -1002,7 +1676,7 @@ function buildImpact(impact){
     d.style.animationDelay=(Math.random()*0.1)+'s';
     impact.appendChild(d);
   }
-  for(let i=0;i<12;i++){
+  for(let i=0;i<14;i++){
     const r=document.createElement('div'); r.className='rock';
     const a=rnd(0,360)*Math.PI/180, dist=rnd(60,180);
     r.style.setProperty('--dx', Math.cos(a)*dist+'px');
@@ -1014,34 +1688,37 @@ function buildImpact(impact){
   }
 }
 
-function popStars(){
-  const ps=$('#pops').querySelectorAll('.popstar');
-  ps.forEach((p,i)=>setTimeout(()=>p.classList.add('show'), i*260));
-}
-
 $('#celebAgain').addEventListener('click',()=>{
   $('#celebrate').classList.remove('show');
   if(celebKind==='infinity'){ resetToIdle(); }
 });
 
 /* ============================ Init ============================ */
-$('#tabLearn').addEventListener('click',()=>{
-  $('#tabLearn').classList.add('active'); $('#tabPractice').classList.remove('active');
-  $('#learnSec').classList.remove('hidden'); $('#pracSec').classList.add('hidden');
-});
-$('#tabPractice').addEventListener('click',()=>{
-  $('#tabPractice').classList.add('active'); $('#tabLearn').classList.remove('active');
-  $('#pracSec').classList.remove('hidden'); $('#learnSec').classList.add('hidden');
-});
+function switchTab(name){
+  const map={learn:['#tabLearn','#learnSec'], practice:['#tabPractice','#pracSec'], uxie:['#tabUxie','#uxieSec']};
+  Object.keys(map).forEach(k=>{
+    const [tabSel,secSel]=map[k];
+    $(tabSel).classList.toggle('active', k===name);
+    $(secSel).classList.toggle('hidden', k!==name);
+  });
+  if(name==='uxie'){ renderUxieUI(); }
+}
+$('#tabLearn').addEventListener('click',()=>switchTab('learn'));
+$('#tabPractice').addEventListener('click',()=>switchTab('practice'));
+$('#tabUxie').addEventListener('click',()=>switchTab('uxie'));
+$('#tickBtn').addEventListener('click', dailyTick);
 $('#startBtn').addEventListener('click',()=>{ ctx(); startSession(); });
+$('#handsonBtn').addEventListener('click',()=>{ ctx(); startHandsOn(); });
 $('#infBtn').addEventListener('click',()=>{ ctx(); startInfinity(); });
-$('#playAgainBtn').addEventListener('click',()=>{ ctx(); startSession(); });
+$('#playAgainBtn').addEventListener('click',()=>{ ctx(); if(lastSessionMode==='handson') startHandsOn(); else startSession(); });
 $('#againBtn').addEventListener('click',()=>{ resetToIdle(); });
 $('#exitBtn').addEventListener('click',()=>{ resetToIdle(); });
 $('#typedOk').addEventListener('click', submitTyped);
 ['inWhole','inNum','inDen'].forEach(id=>{
   $('#'+id).addEventListener('keydown', e=>{ if(e.key==='Enter') submitTyped(); });
 });
+renderUxieUI();
+setInterval(()=>{ decayUxie(); renderUxieUI(); }, 30000);
 updateHUD();
 </script>
 </body>
