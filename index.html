@@ -48,6 +48,7 @@
     box-shadow:0 2px 8px rgba(30,60,120,.06); transition:transform .12s ease, border-color .2s ease;}
   .mute:hover{border-color:#bfd3f5;}
   .mute:active{transform:scale(.92);}
+  .mute.active{border-color:var(--blue); box-shadow:0 0 0 2px rgba(74,125,212,.25);}
 
   .fire{position:relative; display:inline-block; transform-origin:50% 85%;}
   .fire.bump{animation:fireBump .9s cubic-bezier(.2,1.4,.4,1);}
@@ -373,19 +374,67 @@
   .invitem button{margin-left:auto; border:none; border-radius:999px; padding:6px 16px; font-family:inherit; font-weight:800; font-size:13px; cursor:pointer; background:linear-gradient(90deg,var(--blue),var(--cyan)); color:#fff; box-shadow:0 2px 8px rgba(74,125,212,.22);}
   .invitem button:active{transform:scale(.94);}
   .invitem button:disabled{background:#c7d2e2; box-shadow:none; cursor:default;}
+
+  /* Developer mode */
+  .devtoolbar{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;}
+  .devbtn{font-size:13px; padding:8px 14px; border-radius:12px;}
+  .devtopbar{display:flex; align-items:center; gap:10px; justify-content:space-between; flex-wrap:wrap;
+    background:#fff0f3; border:2px solid var(--bad); border-radius:16px; padding:10px 14px; margin-bottom:14px;}
+  .devtag{font-weight:800; color:#b04a63; font-size:15px;}
+  .devexit{border:none; background:var(--bad); color:#fff; font-family:inherit; font-weight:800; font-size:15px;
+    padding:10px 20px; border-radius:999px; cursor:pointer; box-shadow:0 3px 10px rgba(208,106,128,.35);}
+  .devexit:active{transform:scale(.94);}
+  .devselect{padding:8px 10px; border:2px solid #d6e2f2; border-radius:12px; font-family:inherit; font-size:13px; background:#fff; color:var(--ink);}
+  .devlist{max-height:420px; overflow:auto; display:flex; flex-direction:column; gap:8px;}
+  .devitem{border:1px solid #e3edfb; border-radius:12px; padding:10px 12px; background:#fbfdff; font-size:13px; line-height:1.55;}
+  .devitem .meta{color:var(--muted); font-size:12px; margin-bottom:2px;}
+  .devitem .q{font-weight:700;}
+  .devitem .ans{display:flex; gap:14px; flex-wrap:wrap;}
+  .devitem .bad{color:var(--bad); font-weight:700;}
+  .devitem .good{color:var(--good); font-weight:700;}
+  .devempty{color:var(--muted); font-size:14px;}
+  .devpre{white-space:pre-wrap; font-size:12px; color:var(--muted); background:#f7fbff; border:1px solid #e3edfb; border-radius:12px; padding:12px; max-height:260px; overflow:auto; margin:0;}
+
+  /* History */
+  .histlist{max-height:560px; overflow:auto; display:flex; flex-direction:column; gap:8px;}
+  .histitem{border:1px solid #e3edfb; border-left:4px solid #cdd9ec; border-radius:12px; padding:10px 12px; background:#fbfdff; font-size:13px; line-height:1.55;}
+  .histitem.correct{border-left-color:var(--good);}
+  .histitem.wrong{border-left-color:var(--bad);}
+  .histitem.minor{border-left-color:var(--gold);}
+  .histitem .hmeta{color:var(--muted); font-size:12px; margin-bottom:2px;}
+  .histitem .hq{font-weight:700;}
+  .histitem .hans{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:2px;}
+  .histitem .hbad{color:var(--bad);}
+  .histitem .hgood{color:var(--good);}
+  .histitem .hbadge{font-weight:800; font-size:12px; padding:2px 8px; border-radius:999px; background:#eef3fb; color:var(--muted);}
+  .histitem .hbadge.correct{background:#e7f1ec; color:#3f7a60;}
+  .histitem .hbadge.wrong{background:#fbeef1; color:#b04a63;}
+  .histitem .hbadge.minor{background:#f3ecdf; color:#9a7a3f;}
+
+  /* Rough-work scratch pad */
+  .scratchbtn{position:fixed; left:16px; bottom:16px; z-index:45; width:54px; height:54px; border-radius:50%;
+    border:1px solid #cfe0ff; background:#fff; font-size:24px; cursor:pointer;
+    box-shadow:0 4px 14px rgba(30,60,120,.18); display:inline-flex; align-items:center; justify-content:center;}
+  .scratchbtn:active{transform:scale(.92);}
+  .scratchpad{position:fixed; left:16px; right:16px; bottom:16px; height:min(62vh, 540px); z-index:70;
+    background:#fff; border:1px solid #dbe5f5; border-radius:18px; box-shadow:0 12px 34px rgba(20,40,90,.28);
+    display:flex; flex-direction:column; overflow:hidden; padding:10px;}
+  .scratchhead{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;}
+  .scratchtitle{font-size:13px; font-weight:800; color:var(--ink);}
+  .scratchtools{margin-left:auto; display:flex; gap:6px; flex-wrap:wrap;}
+  .sbtn{border:1px solid #d6e2f2; background:#fbfdff; color:var(--ink); font-family:inherit; font-weight:700; font-size:12px;
+    padding:6px 10px; border-radius:999px; cursor:pointer;}
+  .sbtn.active{background:linear-gradient(90deg,var(--blue),var(--cyan)); color:#fff; border-color:transparent;}
+  .sbtn:active{transform:scale(.94);}
+  #scratchCanvas{flex:1; width:100%; min-height:0; display:block; border:1px solid #e3edfb; border-radius:12px;
+    background-color:#fbfdff; background-image:radial-gradient(#d8e3f5 1px, transparent 1px); background-size:18px 18px;
+    touch-action:none; cursor:crosshair;}
 </style>
 </head>
 <body>
 
 <!-- ===== Uxie symbol (drawn once, reused) ===== -->
 <svg width="0" height="0" style="position:absolute">
-  <defs>
-    <linearGradient id="starGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fff7c2"/>
-      <stop offset="45%" stop-color="#ffd54a"/>
-      <stop offset="100%" stop-color="#f5a623"/>
-    </linearGradient>
-  </defs>
   <symbol id="uxieSymbol" viewBox="0 0 240 240">
     <!-- tails (behind) -->
     <g>
@@ -447,6 +496,7 @@
       <div class="chip" title="連對次數"><span class="fire" id="fire">🔥</span> <b id="streak">0</b></div>
       <div class="chip" title="總準確率">🎯 <b id="acc">–</b></div>
       <div class="chip" title="金幣"><span class="coin" id="coinIcon">🪙</span> <b id="coins">0</b></div>
+      <button class="mute" id="tabHistory" aria-label="歷史" title="歷史">📜</button>
       <button class="mute" id="muteBtn" aria-label="聲音開關" title="聲音開關">🔊</button>
     </div>
   </header>
@@ -455,6 +505,7 @@
     <button class="tab active" id="tabLearn">📖 學習</button>
     <button class="tab" id="tabPractice">🎮 練習</button>
     <button class="tab" id="tabUxie">🐣 Uxie</button>
+    <button class="tab hidden" id="tabDev">🛠 Dev</button>
   </div>
 
   <!-- ============ LEARN ============ -->
@@ -586,6 +637,68 @@
       <div class="inventory" id="inventory"></div>
     </div>
   </section>
+
+  <!-- ============ DEVELOPER MODE ============ -->
+  <section class="dev hidden" id="devSec">
+    <div class="devtopbar">
+      <span class="devtag">🛠 開發模式已開啟</span>
+      <button class="devexit" id="devExitTop" aria-label="退出開發模式" title="退出開發模式">✖ 退出開發模式</button>
+    </div>
+    <div class="card">
+      <div class="section-title"><span class="dot"></span>🛠 本機錯誤紀錄（只計大錯）</div>
+      <div class="devlist" id="devTypeSummary" style="margin-bottom:10px;"></div>
+      <div class="devtoolbar">
+        <select id="devModeFilter" class="devselect">
+          <option value="all">全部模式</option>
+          <option value="normal">練習</option>
+          <option value="handson">動手練習</option>
+          <option value="infinity">無限模式</option>
+          <option value="review">錯題複習</option>
+        </select>
+        <button class="btn ghost devbtn" id="devRefreshLocal">🔄 重新整理</button>
+        <button class="btn ghost devbtn" id="devClearLog">🗑 清空錯誤紀錄</button>
+      </div>
+      <div id="devLocalList" class="devlist"></div>
+    </div>
+    <div class="card">
+      <div class="section-title"><span class="dot"></span>📚 1–3–7–14 錯題銀行</div>
+      <div id="devBankList" class="devlist"></div>
+      <div class="devtoolbar" style="margin-top:10px;">
+        <button class="btn ghost devbtn" id="devClearBank">🗑 清空錯題銀行</button>
+        <button class="btn ghost devbtn" id="devResetAll">⚠️ 重設所有資料</button>
+        <button class="btn ghost devbtn" id="devOff">✖ 退出開發模式</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title"><span class="dot"></span>📊 其他資料</div>
+      <pre id="devExtras" class="devpre"></pre>
+    </div>
+  </section>
+
+  <!-- ============ HISTORY ============ -->
+  <section class="history hidden" id="historySec">
+    <div class="card">
+      <div class="section-title"><span class="dot"></span>📜 歷史紀錄</div>
+      <p class="intro" id="histSummary"></p>
+      <div class="devtoolbar">
+        <select id="histModeFilter" class="devselect">
+          <option value="all">全部模式</option>
+          <option value="normal">練習</option>
+          <option value="handson">動手練習</option>
+          <option value="infinity">無限模式</option>
+          <option value="review">錯題複習</option>
+        </select>
+        <select id="histResultFilter" class="devselect">
+          <option value="all">全部結果</option>
+          <option value="correct">✓ 正確</option>
+          <option value="wrong">✗ 答錯</option>
+          <option value="minor">△ 未約簡／最後一步</option>
+        </select>
+        <button class="btn ghost devbtn" id="histClear">🗑 清空歷史</button>
+      </div>
+      <div id="histList" class="histlist"></div>
+    </div>
+  </section>
 </div>
 
 <!-- Mascot (persistent) -->
@@ -596,6 +709,21 @@
     <svg><use href="#uxieSymbol" xlink:href="#uxieSymbol" width="100%" height="100%"/></svg>
     <div class="eyestars" aria-hidden="true"><span>★</span><span>★</span></div>
   </div>
+</div>
+
+<!-- Rough-work scratch pad -->
+<button class="scratchbtn hidden" id="scratchBtn" aria-label="草稿紙" title="草稿紙">✏️</button>
+<div class="scratchpad hidden" id="scratchPad">
+  <div class="scratchhead">
+    <span class="scratchtitle">✏️ 草稿紙（用手指／Apple Pencil 寫）</span>
+    <div class="scratchtools">
+      <button class="sbtn active" id="scratchPen">✏️ 筆</button>
+      <button class="sbtn" id="scratchErase">🧽 擦膠</button>
+      <button class="sbtn" id="scratchClearBtn">🗑 清空</button>
+      <button class="sbtn" id="scratchClose">✖ 關閉</button>
+    </div>
+  </div>
+  <canvas id="scratchCanvas"></canvas>
 </div>
 
 <!-- Celebration overlay -->
@@ -911,9 +1039,15 @@ function makeStepNext(diff){
   if(type==='mul'||type==='div'){
     const R = type==='div' ? {n:b.d, d:b.n} : b;
     const c=cancelPair(a,R);
-    const A=c.A, B=c.B;
-    correctOpt='先交叉約簡：'+fracExact(A.n,A.d)+'<span class="op">×</span>'+fracExact(B.n,B.d);
-    simpOpt='直接相乘：'+fracExact(resN,resD);
+    if(c.g1===1 && c.g2===1){
+      // Fallback: avoid a meaningless "cross-cancel" option identical to the prompt
+      correctOpt='直接相乘：'+fracExact(resN,resD);
+      simpOpt='約簡結果：'+F(cs);
+    } else {
+      const A=c.A, B=c.B;
+      correctOpt='先交叉約簡：'+fracExact(A.n,A.d)+'<span class="op">×</span>'+fracExact(B.n,B.d);
+      simpOpt='直接相乘：'+fracExact(resN,resD);
+    }
     if(type==='mul'){
       wrongOpt='分子相加：'+fracExact(a.n+b.n, a.d+b.d);
       expr=fracExact(a.n,a.d)+'<span class="op">×</span>'+fracExact(b.n,b.d);
@@ -1030,6 +1164,137 @@ function getStats(){ return load('frieze_stats',{sessions:0,correct:0,total:0,st
 function setStats(s){ save('frieze_stats',s); }
 function dueItems(){ return getBank().filter(x=>Date.now()>=x.nextReview); }
 
+/* ============================ Developer mode & wrong-answer log ============================ */
+function escapeHtml(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function plainText(h){
+  if(h==null) return '';
+  let s=String(h);
+  s=s.replace(/<span class="frac"><span class="num">([^<]*)<\/span><span class="den">([^<]*)<\/span><\/span>/g, ' $1/$2');
+  s=s.replace(/<[^>]+>/g,' ');
+  s=s.replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ');
+  return s.replace(/\s+/g,' ').trim();
+}
+function plainOpt(x){
+  if(x==null) return '';
+  if(typeof x==='object'){
+    if(x.d===1) return String(x.n);
+    const s = x.raw ? {n:x.n, d:x.d} : simplify(x.n, x.d);
+    const neg = s.n < 0, an = Math.abs(s.n), sd = s.d;
+    if(an >= sd){
+      const w = Math.floor(an / sd), r = an % sd;
+      if(r === 0) return (neg ? '−' : '') + w;
+      return (neg ? '−' : '') + w + ' ' + r + '/' + sd;
+    }
+    return (neg ? '−' : '') + an + '/' + sd;
+  }
+  return plainText(x);
+}
+function deviceId(){
+  let id=load('frieze_device', null);
+  if(!id){ id='dev-'+Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4); save('frieze_device', id); }
+  return id;
+}
+function fmtTime(t){
+  if(typeof t==='string') return t;
+  const d=new Date(t); const p=n=>String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+}
+function modeLabel(m){ return ({normal:'練習', handson:'動手練習', infinity:'無限模式', review:'錯題複習'})[m]||m||''; }
+function kindLabel(k){ return ({wrong:'答錯', simplify:'未約簡', remind:'未約簡', laststep:'最後一步'})[k]||k||''; }
+function qTypeLabel(q){
+  if(!q) return '其他';
+  const t=q.type;
+  if(t==='add') return '加法';
+  if(t==='sub') return '減法';
+  if(t==='mul') return '乘法';
+  if(t==='div') return '除法';
+  if(t==='compare') return '比較大小';
+  if(t==='step'){
+    const sk=q.stepKind || ((q.prompt||'').indexOf('找出錯的步驟')>=0 ? 'spot' : 'next');
+    return sk==='spot' ? '步驟・找出錯步驟' : '步驟・選正確下一步';
+  }
+  return t||'其他';
+}
+function logWrong(e){
+  const rec={time:Date.now(), deviceId:deviceId(), mode:e.mode||'', diff:e.diff||'', qtype:e.qtype||'', prompt:e.prompt||'', userAnswer:e.userAnswer||'', correctAnswer:e.correctAnswer||'', kind:e.kind||'wrong'};
+  const log=load('frieze_wronglog',[]);
+  log.push(rec);
+  if(log.length>400) log.splice(0, log.length-400);
+  save('frieze_wronglog', log);
+}
+function isDevOn(){ return load('frieze_dev', false)===true; }
+function setDev(on){
+  save('frieze_dev', !!on);
+  const tab=$('#tabDev');
+  if(tab) tab.classList.toggle('hidden', !on);
+  if(on){ switchTab('dev'); }
+  else { switchTab('learn'); }
+}
+function renderDev(){
+  if(!isDevOn()) return;
+  const filter=($('#devModeFilter') && $('#devModeFilter').value)||'all';
+  // only major mistakes (full wrong answers; minor mistakes excluded)
+  const log=load('frieze_wronglog',[]).filter(e=>(e.kind||'wrong')==='wrong');
+  const items=log.filter(e=>filter==='all'||e.mode===filter).slice().reverse();
+  // summary by question type (with one example each)
+  const groups={};
+  items.forEach(e=>{ const t=e.qtype||'其他'; if(!groups[t]) groups[t]={count:0, ex:e}; groups[t].count++; });
+  const gkeys=Object.keys(groups);
+  $('#devTypeSummary').innerHTML = gkeys.length ? gkeys.map(t=>{
+    const g=groups[t], ex=g.ex;
+    return '<div class="devitem"><div class="meta">題型：<b>'+escapeHtml(t)+'</b> · 錯 '+g.count+' 次</div>'+
+      '<div class="q">例：'+escapeHtml(ex.prompt||'')+'</div>'+
+      '<div class="ans"><span>正確答案：<span class="good">'+escapeHtml(ex.correctAnswer||'')+'</span></span><span>你的答案：<span class="bad">'+escapeHtml(ex.userAnswer||'')+'</span></span></div></div>';
+  }).join('') : '';
+  $('#devLocalList').innerHTML = items.length ? items.map(e=>
+    '<div class="devitem"><div class="meta">'+escapeHtml(fmtTime(e.time))+' · '+escapeHtml(modeLabel(e.mode))+' · <b>'+escapeHtml(e.qtype||'其他')+'</b> · '+escapeHtml(e.diff||'')+' · '+escapeHtml(e.deviceId||'')+'</div>'+
+    '<div class="q">'+escapeHtml(e.prompt||'')+'</div>'+
+    '<div class="ans"><span>答案：<span class="bad">'+escapeHtml(e.userAnswer||'')+'</span></span><span>正確：<span class="good">'+escapeHtml(e.correctAnswer||'')+'</span></span><span>類型：'+escapeHtml(kindLabel(e.kind))+'</span></div></div>'
+  ).join('') : '<div class="devempty">（未有重大錯誤紀錄）</div>';
+  const bank=load('frieze_bank',[]);
+  $('#devBankList').innerHTML = bank.length ? bank.map((b,i)=>
+    '<div class="devitem"><div class="meta">#'+(i+1)+' · 第 '+((b.stage||0)+1)+' 階段 · 下次複習：'+escapeHtml(b.nextReview?fmtTime(b.nextReview):'-')+'</div>'+
+    '<div class="q">'+escapeHtml(plainText(b.prompt))+'</div>'+
+    '<div class="ans"><span>正確答案：<span class="good">'+escapeHtml(plainOpt(b.correct))+'</span></span></div></div>'
+  ).join('') : '<div class="devempty">（錯題銀行是空的）</div>';
+  const ex=$('#devExtras');
+  if(ex) ex.textContent=JSON.stringify({stats:getStats(), uxie:getUxie(), deviceId:deviceId()}, null, 2);
+}
+/* ---- history (all answered questions, local) ---- */
+function logHistory(e){
+  const rec={time:Date.now(), mode:e.mode||'', diff:e.diff||'', prompt:e.prompt||'', userAnswer:e.userAnswer||'', correctAnswer:e.correctAnswer||'', result:e.result||'wrong', score:(typeof e.score==='number'?e.score:0)};
+  const hist=load('frieze_history',[]);
+  hist.push(rec);
+  if(hist.length>300) hist.splice(0, hist.length-300);
+  save('frieze_history', hist);
+}
+function resultLabel(r){ return ({correct:'✓ 正確', wrong:'✗ 答錯', simplify:'△ 未約簡', remind:'△ 未約簡', laststep:'△ 最後一步'})[r]||r||''; }
+function resultClass(r){ return r==='correct'?'correct':r==='wrong'?'wrong':'minor'; }
+function renderHistory(){
+  const hist=load('frieze_history',[]);
+  const sm=$('#histSummary');
+  if(sm){
+    const n=hist.length;
+    const avg=n?Math.round(hist.reduce((a,e)=>a+(e.score||0),0)/n*100):0;
+    const ok=hist.filter(e=>e.result==='correct').length;
+    sm.textContent='總共 '+n+' 題　·　平均得分 '+avg+'%　·　全對 '+ok+' 題';
+  }
+  const modeF=($('#histModeFilter') && $('#histModeFilter').value)||'all';
+  const resF=($('#histResultFilter') && $('#histResultFilter').value)||'all';
+  const list=hist.filter(e=>(modeF==='all'||e.mode===modeF) &&
+    (resF==='all' || (resF==='minor' ? ['simplify','remind','laststep'].indexOf(e.result)>=0 : e.result===resF)));
+  const box=$('#histList');
+  if(!box) return;
+  box.innerHTML = list.length ? list.slice().reverse().map(e=>
+    '<div class="histitem '+resultClass(e.result)+'">'+
+      '<div class="hmeta">'+escapeHtml(fmtTime(e.time))+' · '+escapeHtml(modeLabel(e.mode))+(e.diff?' · '+escapeHtml(e.diff):'')+'</div>'+
+      '<div class="hq">'+escapeHtml(e.prompt)+'</div>'+
+      '<div class="hans"><span>你的答案：<b class="hbad">'+escapeHtml(e.userAnswer||'—')+'</b></span><span>正確答案：<b class="hgood">'+escapeHtml(e.correctAnswer||'')+'</b></span><span class="hbadge '+resultClass(e.result)+'">'+escapeHtml(resultLabel(e.result))+'</span></div>'+
+    '</div>'
+  ).join('') : '<div class="devempty">（未有歷史紀錄）</div>';
+}
 function recordResult(correct){
   const s=getStats();
   s.total++; if(correct) s.correct++; else s.streak=0;
@@ -1254,6 +1519,7 @@ function startSession(){
   $('#startCard').classList.add('hidden');
   $('#reviewCard').classList.add('hidden');
   $('#qcard').classList.remove('hidden');
+  scratchClear();
   showQuestion();
 }
 
@@ -1275,6 +1541,7 @@ function startHandsOn(){
   $('#startCard').classList.add('hidden');
   $('#reviewCard').classList.add('hidden');
   $('#qcard').classList.remove('hidden');
+  scratchClear();
   showQuestion();
 }
 
@@ -1283,6 +1550,7 @@ function startInfinity(){
   $('#startCard').classList.add('hidden');
   $('#reviewCard').classList.add('hidden');
   $('#qcard').classList.remove('hidden');
+  scratchClear();
   nextInfinityQuestion();
 }
 function nextInfinityQuestion(){
@@ -1301,6 +1569,8 @@ function resetToIdle(){
   $('#typedBox').classList.add('hidden');
   $('#feedback').textContent=''; $('#nextrow').classList.add('hidden');
   $('#qdots').classList.add('hidden');
+  scratchClear();
+  updateScratchBtn();
 }
 
 function answerMode(q){
@@ -1313,6 +1583,7 @@ function correctStrOf(q){ return (q.type==='compare' || q.type==='step') ? q.cor
 
 function showQuestion(){
   const q=session.qs[session.idx];
+  updateScratchBtn();
   $('#qnum').textContent = (mode==='infinity') ? ('♾️ 無限模式 · 第 '+(infCount+1)+' 題') : ('第 '+(session.idx+1)+' / '+session.qs.length+' 題');
   $('#exitBtn').classList.toggle('hidden', mode==='normal');
   const b=$('#qbadge'); b.textContent=DIFF_CN[q.diff]; b.className='badge '+DIFF_BADGE[q.diff];
@@ -1375,12 +1646,14 @@ function submitTyped(){
   const q=session.qs[session.idx];
   if($('#typedOk').disabled) return;
   const rawW=$('#inWhole').value.trim();
-  const w = rawW==='' ? 0 : parseInt(rawW,10);
-  const num=parseInt($('#inNum').value,10);
-  const den=parseInt($('#inDen').value,10);
+  const rawN=$('#inNum').value.trim();
+  const rawD=$('#inDen').value.trim();
+  const w = rawW==='' ? 0 : Number(rawW);
+  const num = rawN==='' ? NaN : Number(rawN);
+  const den = rawD==='' ? NaN : Number(rawD);
   const fb=$('#feedback');
-  if(isNaN(w)||isNaN(num)||isNaN(den)||den<=0||num<0||w<0||(w===0&&num===0)){
-    fb.textContent='⚠️ 請填好分子同分母（分母要大過 0，答案不能為 0）'; fb.className='feedback no';
+  if(!Number.isInteger(w)||!Number.isInteger(num)||!Number.isInteger(den)||den<=0||num<0||w<0||(w===0&&num===0)){
+    fb.textContent='⚠️ 請填好整數的分子同分母（分母要大過 0，答案不能為 0）'; fb.className='feedback no';
     sndWrong(); shakeTyped(); return;
   }
   const n=w*den+num, d=den;
@@ -1405,6 +1678,11 @@ function afterAnswer(q, o){
   if(r.score>=1) applyUxie(2,2,3,uxCoin);
   else if(r.score>=0.8) applyUxie(1,1,1,uxCoin);
   else applyUxie(-1.5,-1.5,-2,0);
+  const hres = r.score>=1 ? 'correct' : r.isCorrect ? 'remind' : r.isMinorLast ? 'laststep' : r.isMinor ? 'simplify' : 'wrong';
+  if(hres==='wrong'){ // dev log: major mistakes only
+    logWrong({mode, diff:q.diff||'', qtype:qTypeLabel(q), prompt:plainText(q.prompt), userAnswer:plainText(r.chosenStr), correctAnswer:plainText(correctStrOf(q)), kind:'wrong'});
+  }
+  logHistory({mode, diff:q.diff||'', prompt:plainText(q.prompt), userAnswer:plainText(r.chosenStr), correctAnswer:plainText(correctStrOf(q)), result:hres, score:r.score});
   if(mode==='infinity'){
     infScore += r.score;
     infCount++;
@@ -1450,6 +1728,7 @@ function starTier(acc){
 function finishSession(){
   const s=getStats(); s.sessions++; setStats(s);
   $('#qcard').classList.add('hidden');
+  updateScratchBtn();
   lastSessionMode = (mode==='handson') ? 'handson' : 'normal';
   const acc=accuracyOf(session.results);
   const tier=starTier(acc.accuracy);
@@ -1502,7 +1781,7 @@ function addToBank(q){
   } else { options=q.options; correctIndex=q.correctIndex; }
   bank.push({
     id: Date.now()+''+Math.floor(Math.random()*1000),
-    prompt: q.prompt, type:q.type, correct:q.correct, options, correctIndex,
+    prompt: q.prompt, type:q.type, stepKind:q.stepKind||'', correct:q.correct, options, correctIndex,
     stage:0, nextReview: Date.now()+SCHEDULE[0]*DAY
   });
   setBank(bank); updateHUD();
@@ -1510,9 +1789,11 @@ function addToBank(q){
 
 $('#reviewBtn').addEventListener('click', startReview);
 
+let reviewCorrect=0;
 function startReview(){
   reviewQueue = dueItems();
   if(reviewQueue.length===0){ say('暫時冇到期嘅錯題，好嘢！🎉'); return; }
+  reviewCorrect=0;
   mode='review';
   $('#startCard').classList.add('hidden');
   $('#reviewCard').classList.add('hidden');
@@ -1522,6 +1803,7 @@ function startReview(){
 
 function showReviewQuestion(){
   const item=reviewQueue[0];
+  updateScratchBtn();
   $('#qnum').textContent='錯題複習 · 剩 '+reviewQueue.length+' 題';
   $('#qdots').classList.add('hidden');
   $('#exitBtn').classList.remove('hidden');
@@ -1553,6 +1835,10 @@ function chooseReview(i){
   const fb=$('#feedback');
   if(ok){ fb.textContent='✓ 記得返，好嘢！'; fb.className='feedback ok'; sndCorrect(); mascotAnim('hop'); eyeStarPop(); say('記得返晒，叻！💙'); }
   else { fb.innerHTML='✗ 要再記多一次呀！正確答案係 '+(typeof item.correct==='string'?item.correct:fracFrom(item.correct)); fb.className='feedback no'; sndWrong(); mascotAnim('sad'); say('再睇多次正確答案～'); }
+  logHistory({mode:'review', diff:'', prompt:plainText(item.prompt), userAnswer:plainOpt(item.options[i]), correctAnswer:plainOpt(item.correct), result: ok?'correct':'wrong', score: ok?1:0});
+  if(!ok){
+    logWrong({mode:'review', diff:'', qtype:qTypeLabel(item), prompt:plainText(item.prompt), userAnswer:plainOpt(item.options[i]), correctAnswer:plainOpt(item.correct), kind:'wrong'});
+  }
   const bank=getBank();
   const idx=bank.findIndex(x=>x.id===item.id);
   if(idx>=0){
@@ -1566,8 +1852,8 @@ function chooseReview(i){
     setBank(bank);
   }
   reviewQueue.shift();
-  if(ok){ applyUxie(4,4,6,2); } else { applyUxie(-1.5,-1.5,-2,0); }
-  if(reviewQueue.length===0){ applyUxie(6,6,8,5); }
+  if(ok){ reviewCorrect++; applyUxie(4,4,6,2); } else { applyUxie(-1.5,-1.5,-2,0); }
+  if(reviewQueue.length===0 && reviewCorrect>0){ applyUxie(6,6,8,5); }
   $('#nextrow').classList.remove('hidden');
   $('#nextBtn').textContent = reviewQueue.length>0 ? '下一題 ➜' : '完成複習 ✔';
   updateHUD();
@@ -1693,15 +1979,103 @@ $('#celebAgain').addEventListener('click',()=>{
   if(celebKind==='infinity'){ resetToIdle(); }
 });
 
+/* ============================ Rough-work scratch pad ============================ */
+let scratchCtx=null, scratchDrawing=false, scratchEraser=false, scratchLast=null;
+function scratchSetup(){
+  const c=$('#scratchCanvas'); if(!c) return;
+  const w=c.clientWidth, h=c.clientHeight;
+  if(!w || !h) return;
+  const dpr=window.devicePixelRatio||1;
+  const nw=Math.round(w*dpr), nh=Math.round(h*dpr);
+  if(c.width!==nw || c.height!==nh){
+    let snap=null;
+    if(c.width>0 && c.height>0){
+      snap=document.createElement('canvas');
+      snap.width=c.width; snap.height=c.height;
+      snap.getContext('2d').drawImage(c,0,0);
+    }
+    c.width=nw; c.height=nh;
+    scratchCtx=c.getContext('2d');
+    if(snap){
+      scratchCtx.setTransform(1,0,0,1,0,0);
+      scratchCtx.drawImage(snap,0,0,snap.width,snap.height,0,0,nw,nh);
+    }
+  } else {
+    scratchCtx=c.getContext('2d');
+  }
+  scratchCtx.setTransform(dpr,0,0,dpr,0,0);
+  scratchCtx.lineCap='round'; scratchCtx.lineJoin='round';
+}
+function scratchClear(){
+  const c=$('#scratchCanvas'); if(!c) return;
+  const ctx=c.getContext('2d');
+  ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,c.width,c.height); ctx.restore();
+  scratchCtx=ctx;
+  const dpr=window.devicePixelRatio||1;
+  scratchCtx.setTransform(dpr,0,0,dpr,0,0);
+  scratchCtx.lineCap='round'; scratchCtx.lineJoin='round';
+}
+function scratchPos(e){
+  const c=$('#scratchCanvas'); const r=c.getBoundingClientRect();
+  return {x:e.clientX-r.left, y:e.clientY-r.top};
+}
+function scratchStyle(ctx){
+  ctx.lineCap='round'; ctx.lineJoin='round';
+  if(scratchEraser){ ctx.globalCompositeOperation='destination-out'; ctx.lineWidth=22; ctx.strokeStyle='rgba(0,0,0,1)'; ctx.fillStyle='rgba(0,0,0,1)'; }
+  else { ctx.globalCompositeOperation='source-over'; ctx.lineWidth=3; ctx.strokeStyle='#1b2540'; ctx.fillStyle='#1b2540'; }
+}
+function scratchDown(e){
+  e.preventDefault();
+  if(!scratchCtx) scratchSetup();
+  if(!scratchCtx) return;
+  scratchDrawing=true;
+  try{ $('#scratchCanvas').setPointerCapture(e.pointerId); }catch(err){}
+  scratchLast=scratchPos(e);
+  const ctx=scratchCtx; ctx.save(); scratchStyle(ctx);
+  ctx.beginPath(); ctx.arc(scratchLast.x, scratchLast.y, (scratchEraser?10:1.5), 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+function scratchMove(e){
+  if(!scratchDrawing||!scratchCtx) return;
+  e.preventDefault();
+  const p=scratchPos(e), ctx=scratchCtx, last=scratchLast||p;
+  ctx.save(); scratchStyle(ctx);
+  ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+  ctx.restore();
+  scratchLast=p;
+}
+function scratchUp(e){
+  scratchDrawing=false; scratchLast=null;
+  try{ if(e && e.pointerId!=null) $('#scratchCanvas').releasePointerCapture(e.pointerId); }catch(err){}
+}
+function openScratch(){
+  $('#scratchPad').classList.remove('hidden');
+  $('#scratchBtn').classList.add('hidden');
+  requestAnimationFrame(()=>{ scratchSetup(); });
+}
+function closeScratch(){
+  $('#scratchPad').classList.add('hidden');
+  updateScratchBtn();
+}
+function updateScratchBtn(){
+  const prac=$('#pracSec'), qc=$('#qcard');
+  const show = prac && qc && !prac.classList.contains('hidden') && !qc.classList.contains('hidden');
+  const btn=$('#scratchBtn'); if(btn) btn.classList.toggle('hidden', !show);
+  if(!show){ const pad=$('#scratchPad'); if(pad) pad.classList.add('hidden'); }
+}
+
 /* ============================ Init ============================ */
 function switchTab(name){
-  const map={learn:['#tabLearn','#learnSec'], practice:['#tabPractice','#pracSec'], uxie:['#tabUxie','#uxieSec']};
+  const map={learn:['#tabLearn','#learnSec'], practice:['#tabPractice','#pracSec'], uxie:['#tabUxie','#uxieSec'], history:['#tabHistory','#historySec'], dev:['#tabDev','#devSec']};
   Object.keys(map).forEach(k=>{
     const [tabSel,secSel]=map[k];
     $(tabSel).classList.toggle('active', k===name);
     $(secSel).classList.toggle('hidden', k!==name);
   });
   if(name==='uxie'){ renderUxieUI(); }
+  if(name==='history'){ renderHistory(); }
+  if(name==='dev'){ renderDev(); }
+  updateScratchBtn();
 }
 $('#tabLearn').addEventListener('click',()=>switchTab('learn'));
 $('#tabPractice').addEventListener('click',()=>switchTab('practice'));
@@ -1717,6 +2091,49 @@ $('#typedOk').addEventListener('click', submitTyped);
 ['inWhole','inNum','inDen'].forEach(id=>{
   $('#'+id).addEventListener('keydown', e=>{ if(e.key==='Enter') submitTyped(); });
 });
+// Dev mode: ?dev=1 or 5 taps on the logo
+const devParam=new URLSearchParams(location.search).get('dev')==='1';
+if(devParam){
+  save('frieze_dev', true);
+  $('#tabDev').classList.remove('hidden');
+  switchTab('dev');
+} else if(isDevOn()){
+  $('#tabDev').classList.remove('hidden');
+}
+let logoTaps=0, logoTimer=null;
+$('.logo').addEventListener('click',()=>{
+  logoTaps++;
+  clearTimeout(logoTimer);
+  logoTimer=setTimeout(()=>{ logoTaps=0; }, 1500);
+  if(logoTaps>=5){ logoTaps=0; setDev(true); }
+});
+$('#tabDev').addEventListener('click',()=>switchTab('dev'));
+$('#devModeFilter').addEventListener('change', renderDev);
+$('#devRefreshLocal').addEventListener('click', renderDev);
+$('#devClearLog').addEventListener('click',()=>{ if(confirm('清空本機錯誤紀錄？')){ save('frieze_wronglog',[]); renderDev(); } });
+$('#devClearBank').addEventListener('click',()=>{ if(confirm('清空 1–3–7–14 錯題銀行？')){ setBank([]); updateHUD(); renderDev(); } });
+$('#devResetAll').addEventListener('click',()=>{ if(confirm('重設所有資料（Uxie、金幣、錯題、錯誤紀錄）？')){ ['frieze_bank','frieze_stats','frieze_uxie','frieze_wronglog','frieze_history'].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} }); prevStreak=null; updateHUD(); renderUxieUI(); renderHistory(); renderDev(); } });
+$('#devOff').addEventListener('click',()=>setDev(false));
+$('#devExitTop').addEventListener('click',()=>setDev(false));
+$('#tabHistory').addEventListener('click',()=>switchTab('history'));
+$('#histModeFilter').addEventListener('change', renderHistory);
+$('#histResultFilter').addEventListener('change', renderHistory);
+$('#histClear').addEventListener('click',()=>{ if(confirm('清空歷史紀錄？')){ save('frieze_history',[]); renderHistory(); } });
+// scratch pad
+$('#scratchBtn').addEventListener('click', openScratch);
+$('#scratchClose').addEventListener('click', closeScratch);
+$('#scratchClearBtn').addEventListener('click', scratchClear);
+$('#scratchPen').addEventListener('click', ()=>{ scratchEraser=false; $('#scratchPen').classList.add('active'); $('#scratchErase').classList.remove('active'); });
+$('#scratchErase').addEventListener('click', ()=>{ scratchEraser=true; $('#scratchErase').classList.add('active'); $('#scratchPen').classList.remove('active'); });
+const scratchCanvas=$('#scratchCanvas');
+scratchCanvas.addEventListener('pointerdown', scratchDown);
+scratchCanvas.addEventListener('pointermove', scratchMove);
+scratchCanvas.addEventListener('pointerup', scratchUp);
+scratchCanvas.addEventListener('pointercancel', scratchUp);
+window.addEventListener('resize', ()=>{ if(!$('#scratchPad').classList.contains('hidden')){ scratchSetup(); } });
+updateScratchBtn();
+// remove legacy cloud-sync keys if present
+['frieze_sheets_url','frieze_dev_pass','frieze_pending'].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
 renderUxieUI();
 setInterval(()=>{ decayUxie(); renderUxieUI(); }, 30000);
 updateHUD();
