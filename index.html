@@ -325,8 +325,6 @@
   .flash{position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; z-index:9;}
   .flash.show{animation:flashOut .45s ease-out;}
   @keyframes flashOut{0%{opacity:.85;}100%{opacity:0;}}
-  #celebrate.shakeScreen{animation:screenShake .4s ease;}
-  @keyframes screenShake{0%,100%{transform:translate(0,0);}20%{transform:translate(-7px,5px);}40%{transform:translate(7px,-5px);}60%{transform:translate(-5px,-3px);}80%{transform:translate(5px,3px);}}
 
   /* Uxie care system */
   .coin{display:inline-block;}
@@ -429,9 +427,165 @@
   #scratchCanvas{flex:1; width:100%; min-height:0; display:block; border:1px solid #e3edfb; border-radius:12px;
     background-color:#fbfdff; background-image:radial-gradient(#d8e3f5 1px, transparent 1px); background-size:18px 18px;
     touch-action:none; cursor:crosshair;}
+
+  /* Character switcher & Mewtwo */
+  .charpick{display:flex; gap:12px; justify-content:center; flex-wrap:wrap;}
+  .charopt{flex:1 1 140px; max-width:210px; display:flex; flex-direction:column; align-items:center; gap:6px;
+    border:2px solid #dbe6f7; background:#fbfdff; border-radius:18px; padding:12px; cursor:pointer; font-family:inherit;
+    font-weight:800; color:var(--ink); font-size:14px; transition:transform .12s ease, border-color .2s ease, box-shadow .2s ease;}
+  .charopt svg{width:96px; height:96px;}
+  .charopt:active{transform:scale(.96);}
+  .charopt.active{border-color:var(--blue); background:#eef5ff; box-shadow:0 0 0 3px rgba(74,125,212,.18);}
+  .charopt.locked{opacity:.85;}
+  .charlock{font-size:12px; font-weight:800; color:#b04a63; background:#fff0f3; border:1px solid #f3c6d0; border-radius:999px; padding:3px 9px;}
+  .char-mewtwo .eyestars span{left:44.58%; top:29.2%;}
+  .char-mewtwo .eyestars span:nth-child(2){left:55.42%;}
+  /* Mewtwo punch celebration */
+  .mwt-hero{position:absolute; left:50%; top:24%; transform:translate(-50%,-50%) scale(0); z-index:9; width:132px; height:132px; opacity:0; pointer-events:none;}
+  .mwt-hero svg{width:100%; height:100%; filter:drop-shadow(0 6px 16px rgba(0,0,0,.45));}
+  .mwt-hero.show{animation:mwPop .6s cubic-bezier(.2,1.5,.4,1) forwards;}
+  @keyframes mwPop{0%{opacity:0; transform:translate(-50%,-50%) scale(.3);}60%{opacity:1; transform:translate(-50%,-50%) scale(1.15);}100%{opacity:1; transform:translate(-50%,-50%) scale(1);}}
+  #celebrate.punch .starwrap{top:53%;}
+  #celebrate.punch .msg{bottom:5%;}
+  .flyer.go.punch{animation:flyDownPunch .85s cubic-bezier(.4,0,.6,1) forwards;}
+  @keyframes flyDownPunch{0%{transform:translate(-50%,-120vh) scale(.7) rotate(-8deg);}
+    70%{transform:translate(-50%,-4%) scale(1.15) rotate(0);}
+    85%{transform:translate(-50%,0) scale(1.22) rotate(4deg);}
+    100%{transform:translate(-50%,2%) scale(.9,.6); opacity:0;}}
+  .impact.big .rock{animation-duration:1.1s;}
+  .impact.big .dust{animation-duration:1.2s;}
+  /* Account / login */
+  .loginoverlay{position:fixed; inset:0; z-index:200; background:rgba(20,35,70,.55); display:flex; align-items:center; justify-content:center; padding:16px;}
+  .logincard{position:relative; background:#fff; border-radius:22px; padding:24px; width:min(420px,94vw); box-shadow:0 16px 50px rgba(10,25,60,.35);}
+  .logintitle{font-size:20px; font-weight:800; margin-bottom:14px; color:var(--ink);}
+  .loginrow{display:flex; flex-direction:column; gap:10px;}
+  .logininp{padding:12px 14px; border:2px solid #d6e2f2; border-radius:12px; font-family:inherit; font-size:16px; color:var(--ink);}
+  .logininp:focus{outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(74,125,212,.12);}
+  .loginbtns{display:flex; gap:8px; flex-wrap:wrap;}
+  .loginbtns .btn{flex:1; font-size:15px; padding:12px 10px;}
+  .loginmsg{font-size:14px; color:var(--muted); min-height:18px;}
+  .loginclose{position:absolute; top:10px; right:12px; border:none; background:#eef3fb; width:32px; height:32px; border-radius:50%; cursor:pointer; font-size:14px; color:var(--muted);}
+  .acctchip{display:inline-flex; align-items:center; gap:5px; border:1px solid #dbe5f5; background:#fff; border-radius:999px; padding:6px 12px; font-family:inherit; font-weight:700; font-size:13px; color:var(--ink); cursor:pointer; box-shadow:0 2px 8px rgba(30,60,120,.06); max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .acctchip:active{transform:scale(.95);}
+
+  /* PVE */
+  .pve-top{display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-bottom:14px;}
+  .pve-char{width:110px; height:110px; flex:0 0 auto;}
+  .pve-char svg{width:100%; height:100%;}
+  .pve-info{flex:1 1 240px;}
+  .pve-line{font-size:15px; font-weight:700; margin-bottom:6px;}
+  .pve-small{font-size:12px; color:var(--muted); margin:4px 0 8px;}
+  .bar .fill.xp{background:linear-gradient(90deg,#8e7be8,#5b4bd6);}
+  .pve-modes{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  @media(max-width:620px){.pve-modes{grid-template-columns:1fr;}}
+  .pve-mode{background:#f7fbff; border:1px solid #e3edfb; border-radius:16px; padding:14px;}
+  .pm-title{font-weight:800; font-size:16px; margin-bottom:4px;}
+  .pm-desc{font-size:13px; color:var(--muted); margin-bottom:10px; line-height:1.5;}
+  .pve-stages{display:flex; flex-direction:column; gap:8px;}
+  .stagebtn{display:flex; align-items:center; justify-content:space-between; gap:8px; border:2px solid #dbe6f7; background:#fff;
+    border-radius:12px; padding:10px 12px; font-family:inherit; font-weight:800; font-size:14px; color:var(--ink); cursor:pointer;}
+  .stagebtn:active{transform:scale(.97);}
+  .stagebtn.boss{border-color:#e8b64a; background:#fffaf0;}
+  .stagebtn.locked{opacity:.55; cursor:default;}
+  .stagebtn .sstate{font-size:12px; color:var(--muted); font-weight:700;}
+  .stagebtn.done .sstate{color:var(--good);}
+  .pve-battlehead{display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;}
+  .pve-arena{display:flex; align-items:flex-end; justify-content:center; gap:14px; margin-bottom:8px;}
+  .pve-fighter{flex:1 1 0; max-width:190px; text-align:center;}
+  .pve-sprite{width:110px; height:110px; margin:0 auto 4px; position:relative;}
+  .holdw{position:absolute; right:2px; top:24%; font-size:32px; line-height:1; transform:rotate(22deg); pointer-events:none; z-index:3;
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,.3));}
+  .pve-char{position:relative;}
+  .hubw{right:-6px; top:18%; font-size:30px;}
+  .pve-sprite svg{width:100%; height:100%;}
+  .pve-fname{font-weight:800; font-size:14px;}
+  .pve-vs{font-weight:900; color:var(--muted); font-size:20px; padding-bottom:60px;}
+  .hpbar{height:14px; margin:4px 0 2px;}
+  .bar .fill.hp{background:linear-gradient(90deg,#5ad18a,#2a9d5c);}
+  .bar .fill.ehp{background:linear-gradient(90deg,#f07a8a,#d63b52);}
+  .pve-hptext{font-size:12px; color:var(--muted); font-weight:700;}
+  #pveBattle .prompt{font-size:32px; padding:14px 4px; min-height:70px;}
+  #pveBattle .option{font-size:20px; padding:14px 8px;}
+  .pve-result{margin-top:14px; text-align:center; background:#f7fbff; border:2px solid #cfe0ff; border-radius:16px; padding:16px;}
+  .pve-result h3{margin:0 0 8px; font-size:20px;}
+  .pve-result .rew{font-size:15px; font-weight:700; margin-bottom:10px; line-height:1.6;}
+  .pve-result .rbtns{display:flex; gap:8px; justify-content:center; flex-wrap:wrap;}
+  .pve-sprite.lunge{animation:pveLunge .35s ease;}
+  #pveEnemySprite.lunge{animation:pveLungeL .35s ease;}
+  .pve-sprite.hit{animation:pveHit .4s ease;}
+  .pve-sprite.faint{animation:pveFaint .6s ease forwards;}
+  @keyframes pveLunge{0%{transform:translateX(0);}40%{transform:translateX(18px) scale(1.08);}100%{transform:translateX(0);}}
+  @keyframes pveLungeL{0%{transform:translateX(0);}40%{transform:translateX(-18px) scale(1.08);}100%{transform:translateX(0);}}
+  @keyframes pveHit{0%,100%{transform:translateX(0); opacity:1;}20%{transform:translateX(-8px); opacity:.5;}40%{transform:translateX(8px); opacity:1;}60%{transform:translateX(-5px);}}
+  @keyframes pveFaint{to{transform:translateY(20px) scale(.6); opacity:0;}}
+  /* Weapons */
+  .weaponown{display:flex; flex-direction:column; gap:8px;}
+  .witem{display:flex; align-items:center; gap:10px; background:#f7fbff; border:1px solid #e3edfb; border-radius:12px; padding:8px 12px; flex-wrap:wrap;}
+  .witem.equipped{border-color:var(--blue); background:#eef5ff; box-shadow:0 0 0 2px rgba(74,125,212,.15);}
+  .wemoji{font-size:22px;}
+  .wname{font-weight:800;}
+  .wmeta{font-size:13px; color:var(--muted); font-weight:700;}
+  .weqbtn{margin-left:auto; border:none; border-radius:999px; padding:6px 14px; font-family:inherit; font-weight:800; font-size:12px; cursor:pointer;
+    background:linear-gradient(90deg,var(--blue),var(--cyan)); color:#fff; box-shadow:0 2px 8px rgba(74,125,212,.22);}
+  .weqbtn:active{transform:scale(.94);}
+  .pve-weapon{font-size:13px; font-weight:700; color:var(--muted); margin-bottom:8px; text-align:center;}
+  /* Extra battle & UI animations */
+  .pve-sprite svg{animation:none;}
+  #pveEnemySprite svg{animation:pveBob 2.1s ease-in-out infinite;}
+  @keyframes pveBob{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+  .pve-fighter{position:relative;}
+  .dmgpop{position:absolute; left:50%; top:8px; transform:translateX(-50%); font-weight:900; font-size:24px; color:#d6335c;
+    text-shadow:0 2px 0 #fff, 0 0 10px rgba(214,51,92,.5); pointer-events:none; z-index:6; animation:dmgPop 1s ease-out forwards;}
+  .dmgpop.heal{color:#2a9d5c;}
+  @keyframes dmgPop{0%{opacity:0; transform:translate(-50%,10px) scale(.5);}25%{opacity:1; transform:translate(-50%,-6px) scale(1.25);}
+    60%{opacity:1; transform:translate(-50%,-22px) scale(1);}100%{opacity:0; transform:translate(-50%,-44px) scale(.95);}}
+  .hitburst{position:absolute; left:50%; top:34%; transform:translate(-50%,-50%); font-size:46px; color:#ffd43b;
+    text-shadow:0 0 14px #ffb300; pointer-events:none; z-index:5; animation:hitBurst .6s ease-out forwards;}
+  @keyframes hitBurst{0%{opacity:0; transform:translate(-50%,-50%) scale(.3) rotate(0);}30%{opacity:1; transform:translate(-50%,-50%) scale(1.5) rotate(25deg);}
+    100%{opacity:0; transform:translate(-50%,-50%) scale(2) rotate(60deg);}}
+  .leveltoast{position:fixed; left:50%; top:28%; transform:translate(-50%,-50%); z-index:150; pointer-events:none;
+    background:linear-gradient(90deg,#ffd43b,#ff9d3d); color:#3a2410; font-weight:900; font-size:23px; padding:14px 28px;
+    border-radius:999px; box-shadow:0 10px 30px rgba(0,0,0,.3); animation:levelPop 1.6s ease forwards;}
+  @keyframes levelPop{0%{opacity:0; transform:translate(-50%,-50%) scale(.4);}15%{opacity:1; transform:translate(-50%,-50%) scale(1.12);}
+    30%{transform:translate(-50%,-50%) scale(1);}80%{opacity:1;}100%{opacity:0; transform:translate(-50%,-90%) scale(1);}}
+  #pveOptions .option{animation:cardIn .22s ease;}
+  .pve-result{animation:cardIn .32s cubic-bezier(.2,.8,.3,1);}
+  /* Weapon attack effects */
+  .wfx{position:absolute; left:50%; top:32%; transform:translate(-50%,-50%); font-size:52px; pointer-events:none; z-index:7; opacity:0;}
+  .wfx-slash{color:#e2e8f0; text-shadow:0 0 10px #94a3b8; animation:wfxSlash .55s ease-out forwards;}
+  @keyframes wfxSlash{0%{opacity:0; transform:translate(-50%,-50%) rotate(-60deg) scale(.4);}30%{opacity:1; transform:translate(-50%,-50%) rotate(20deg) scale(1.4);}100%{opacity:0; transform:translate(-50%,-50%) rotate(70deg) scale(1.8);}}
+  .wfx-magic{color:#f0abfc; text-shadow:0 0 12px #c084fc, 0 0 24px #a855f7; animation:wfxMagic .65s ease-out forwards;}
+  @keyframes wfxMagic{0%{opacity:0; transform:translate(-50%,-50%) scale(.3) rotate(0);}35%{opacity:1; transform:translate(-50%,-50%) scale(1.5) rotate(20deg);}100%{opacity:0; transform:translate(-50%,-80%) scale(1.9) rotate(-20deg);}}
+  .wfx-arrow{color:#fde047; text-shadow:0 0 10px #f59e0b; animation:wfxArrow .5s ease-out forwards;}
+  @keyframes wfxArrow{0%{opacity:0; transform:translate(-160%,-50%) scale(.8);}45%{opacity:1; transform:translate(-50%,-50%) scale(1.2);}100%{opacity:0; transform:translate(30%,-50%) scale(1);}}
+  .wfx-thunder{color:#7dd3fc; text-shadow:0 0 14px #38bdf8, 0 0 28px #0ea5e9; animation:wfxThunder .6s ease-out forwards;}
+  @keyframes wfxThunder{0%{opacity:0; transform:translate(-50%,-50%) scale(.5) rotate(-10deg);}25%{opacity:1; transform:translate(-50%,-50%) scale(1.7) rotate(6deg);}50%{opacity:.5; transform:translate(-50%,-50%) scale(1.3) rotate(-4deg);}75%{opacity:1; transform:translate(-50%,-50%) scale(1.6);}100%{opacity:0; transform:translate(-50%,-50%) scale(1.3);}}
 </style>
 </head>
 <body>
+<!-- Account / login overlay -->
+<div class="loginoverlay hidden" id="loginScreen">
+  <div class="logincard">
+    <div class="logintitle">🐣 frieze 帳戶</div>
+    <div class="loginrow" id="loginForm">
+      <input id="loginName" type="text" placeholder="名字" class="logininp" autocomplete="off">
+      <input id="loginPass" type="password" placeholder="密碼（至少 4 字）" class="logininp">
+      <div class="loginbtns">
+        <button class="btn" id="loginBtn">登入</button>
+        <button class="btn ghost" id="registerBtn">註冊新帳戶</button>
+      </div>
+      <div class="loginmsg" id="loginMsg"></div>
+      <button class="btn ghost" id="guestBtn">以訪客繼續</button>
+    </div>
+    <div class="loginrow hidden" id="loginInfo">
+      <div class="loginmsg" id="loginWho"></div>
+      <div class="loginbtns">
+        <button class="btn" id="logoutBtn">登出 / 切換用戶</button>
+      </div>
+    </div>
+    <button class="loginclose hidden" id="loginClose" aria-label="關閉">✖</button>
+  </div>
+</div>
 
 <!-- ===== Uxie symbol (drawn once, reused) ===== -->
 <svg width="0" height="0" style="position:absolute">
@@ -487,6 +641,163 @@
     <!-- idea sparkle -->
     <path d="M183 38 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6 Z" fill="#f6c944"/>
   </symbol>
+  <!-- Mega Mewtwo X–inspired character (original drawing) -->
+  <symbol id="mewtwoSymbol" viewBox="0 0 240 240">
+    <!-- long purple tail (behind) -->
+    <path d="M146 166 C 188 174 212 148 202 118 C 196 98 174 96 164 110" stroke="#6f4f9a" stroke-width="15" fill="none" stroke-linecap="round"/>
+    <!-- legs & feet -->
+    <path d="M106 152 C 94 156 88 168 98 178 C 102 183 96 188 86 194" stroke="#a9a6bf" stroke-width="18" fill="none" stroke-linecap="round"/>
+    <path d="M134 152 C 146 156 152 168 142 178 C 138 183 144 188 154 194" stroke="#a9a6bf" stroke-width="18" fill="none" stroke-linecap="round"/>
+    <path d="M106 152 C 94 156 88 168 98 178 C 102 183 96 188 86 194" stroke="#c9c6da" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <path d="M134 152 C 146 156 152 168 142 178 C 138 183 144 188 154 194" stroke="#c9c6da" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <path d="M101 158 C 92 164 90 172 96 178" stroke="#e6e3f2" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".85"/>
+    <path d="M139 158 C 148 164 150 172 144 178" stroke="#e6e3f2" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".85"/>
+    <ellipse cx="84" cy="197" rx="14" ry="7" fill="#a9a6bf"/>
+    <ellipse cx="84" cy="195" rx="12" ry="5" fill="#c9c6da"/>
+    <ellipse cx="80" cy="193" rx="5" ry="2.2" fill="#e6e3f2" opacity=".75"/>
+    <ellipse cx="156" cy="197" rx="14" ry="7" fill="#a9a6bf"/>
+    <ellipse cx="156" cy="195" rx="12" ry="5" fill="#c9c6da"/>
+    <ellipse cx="152" cy="193" rx="5" ry="2.2" fill="#e6e3f2" opacity=".75"/>
+    <!-- torso -->
+    <path d="M92 100 C 86 122 90 148 102 160 C 112 170 128 170 138 160 C 150 148 154 122 148 100 C 138 92 102 92 92 100 Z" fill="#c9c6da"/>
+    <!-- purple belly -->
+    <ellipse cx="120" cy="149" rx="9.5" ry="13" fill="#6f4f9a"/>
+    <!-- shoulders -->
+    <ellipse cx="93" cy="108" rx="10" ry="9" fill="#6f4f9a"/>
+    <ellipse cx="147" cy="108" rx="10" ry="9" fill="#6f4f9a"/>
+    <!-- neck -->
+    <rect x="110" y="84" width="20" height="18" rx="6" fill="#a9a6bf"/>
+    <!-- head -->
+    <ellipse cx="120" cy="70" rx="31" ry="27" fill="#c9c6da"/>
+    <!-- Mega Mewtwo X horns: V-shaped brow ridges + long pointed horns curving upward -->
+    <path d="M97 49 L120 58 L143 49 L143 55 L120 65 L97 55 Z" fill="#a9a6bf"/>
+    <path d="M97 50 C 90 40 86 30 88 20 C 94 30 102 40 111 56 Z" fill="#c9c6da"/>
+    <path d="M143 50 C 150 40 154 30 152 20 C 146 30 138 40 129 56 Z" fill="#c9c6da"/>
+    <!-- red eyes -->
+    <ellipse cx="107" cy="70" rx="9.6" ry="6" fill="#f0273c" transform="rotate(-10 107 70)"/>
+    <ellipse cx="107.4" cy="70" rx="2.4" ry="4.8" fill="#b3122b" transform="rotate(-10 107.4 70)"/>
+    <ellipse cx="103.2" cy="67.6" rx="2.2" ry="1.5" fill="#ffffff" transform="rotate(-10 103.2 67.6)" opacity=".95"/>
+    <circle cx="109.8" cy="72" r="1" fill="#ffd3d8" opacity=".9"/>
+    <ellipse cx="133" cy="70" rx="9.6" ry="6" fill="#f0273c" transform="rotate(10 133 70)"/>
+    <ellipse cx="132.6" cy="70" rx="2.4" ry="4.8" fill="#b3122b" transform="rotate(10 132.6 70)"/>
+    <ellipse cx="130.2" cy="67.6" rx="2.2" ry="1.5" fill="#ffffff" transform="rotate(10 130.2 67.6)" opacity=".95"/>
+    <circle cx="136.8" cy="72" r="1" fill="#ffd3d8" opacity=".9"/>
+    <!-- brows -->
+    <path d="M95 60 L113 64" stroke="#8f8ca6" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M145 60 L127 64" stroke="#8f8ca6" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- mouth -->
+    <path d="M113 82 Q120 87 127 81" stroke="#6b4a8a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <!-- cool battle gesture: left fist ready, right fist raised with energy aura -->
+    <path d="M92 108 C 76 112 64 124 62 140" stroke="#c9c6da" stroke-width="15" fill="none" stroke-linecap="round"/>
+    <circle cx="61" cy="146" r="9" fill="#c9c6da"/>
+    <path d="M56 148 q5 4 10 0" stroke="#8f8ca6" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M148 108 C 164 102 174 88 178 68" stroke="#c9c6da" stroke-width="15" fill="none" stroke-linecap="round"/>
+    <circle cx="180" cy="62" r="11" fill="#c9c6da"/>
+    <path d="M175 60 q5 4 10 0" stroke="#8f8ca6" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <!-- purple energy aura around raised fist -->
+    <path d="M167 47 Q180 34 196 43" stroke="#b48ce0" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M172 33 Q184 20 199 29" stroke="#c9a8ec" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M200 56 l2 4.8 4.8 2 -4.8 2 -2 4.8 -2 -4.8 -4.8 -2 4.8 -2 Z" fill="#f6c944"/>
+  </symbol>
+  <symbol id="mewtwoCrossSymbol" viewBox="0 0 240 240">
+    <path d="M146 166 C 188 174 212 148 202 118 C 196 98 174 96 164 110" stroke="#6f4f9a" stroke-width="15" fill="none" stroke-linecap="round"/>
+    <path d="M106 152 C 94 156 88 168 98 178 C 102 183 96 188 86 194" stroke="#a9a6bf" stroke-width="18" fill="none" stroke-linecap="round"/>
+    <path d="M134 152 C 146 156 152 168 142 178 C 138 183 144 188 154 194" stroke="#a9a6bf" stroke-width="18" fill="none" stroke-linecap="round"/>
+    <path d="M106 152 C 94 156 88 168 98 178 C 102 183 96 188 86 194" stroke="#c9c6da" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <path d="M134 152 C 146 156 152 168 142 178 C 138 183 144 188 154 194" stroke="#c9c6da" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <path d="M101 158 C 92 164 90 172 96 178" stroke="#e6e3f2" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".85"/>
+    <path d="M139 158 C 148 164 150 172 144 178" stroke="#e6e3f2" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".85"/>
+    <ellipse cx="84" cy="197" rx="14" ry="7" fill="#a9a6bf"/>
+    <ellipse cx="84" cy="195" rx="12" ry="5" fill="#c9c6da"/>
+    <ellipse cx="80" cy="193" rx="5" ry="2.2" fill="#e6e3f2" opacity=".75"/>
+    <ellipse cx="156" cy="197" rx="14" ry="7" fill="#a9a6bf"/>
+    <ellipse cx="156" cy="195" rx="12" ry="5" fill="#c9c6da"/>
+    <ellipse cx="152" cy="193" rx="5" ry="2.2" fill="#e6e3f2" opacity=".75"/>
+    <path d="M92 100 C 86 122 90 148 102 160 C 112 170 128 170 138 160 C 150 148 154 122 148 100 C 138 92 102 92 92 100 Z" fill="#c9c6da"/>
+    <ellipse cx="120" cy="149" rx="9.5" ry="13" fill="#6f4f9a"/>
+    <ellipse cx="93" cy="108" rx="10" ry="9" fill="#6f4f9a"/>
+    <ellipse cx="147" cy="108" rx="10" ry="9" fill="#6f4f9a"/>
+    <rect x="110" y="84" width="20" height="18" rx="6" fill="#a9a6bf"/>
+    <ellipse cx="120" cy="70" rx="31" ry="27" fill="#c9c6da"/>
+    <path d="M97 49 L120 58 L143 49 L143 55 L120 65 L97 55 Z" fill="#a9a6bf"/>
+    <path d="M97 50 C 90 40 86 30 88 20 C 94 30 102 40 111 56 Z" fill="#c9c6da"/>
+    <path d="M143 50 C 150 40 154 30 152 20 C 146 30 138 40 129 56 Z" fill="#c9c6da"/>
+    <ellipse cx="107" cy="70" rx="9.6" ry="6" fill="#f0273c" transform="rotate(-10 107 70)"/>
+    <ellipse cx="107.4" cy="70" rx="2.4" ry="4.8" fill="#b3122b" transform="rotate(-10 107.4 70)"/>
+    <ellipse cx="103.2" cy="67.6" rx="2.2" ry="1.5" fill="#ffffff" transform="rotate(-10 103.2 67.6)" opacity=".95"/>
+    <circle cx="109.8" cy="72" r="1" fill="#ffd3d8" opacity=".9"/>
+    <ellipse cx="133" cy="70" rx="9.6" ry="6" fill="#f0273c" transform="rotate(10 133 70)"/>
+    <ellipse cx="132.6" cy="70" rx="2.4" ry="4.8" fill="#b3122b" transform="rotate(10 132.6 70)"/>
+    <ellipse cx="130.2" cy="67.6" rx="2.2" ry="1.5" fill="#ffffff" transform="rotate(10 130.2 67.6)" opacity=".95"/>
+    <circle cx="136.8" cy="72" r="1" fill="#ffd3d8" opacity=".9"/>
+    <path d="M95 60 L113 64" stroke="#8f8ca6" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M145 60 L127 64" stroke="#8f8ca6" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M113 82 Q120 87 127 81" stroke="#6b4a8a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <!-- crossed arms -->
+    <path d="M148 108 C 134 120 116 128 98 132" stroke="#a9a6bf" stroke-width="15" fill="none" stroke-linecap="round"/>
+    <circle cx="94" cy="134" r="8.5" fill="#a9a6bf"/>
+    <path d="M92 108 C 106 120 124 128 142 132" stroke="#c9c6da" stroke-width="15" fill="none" stroke-linecap="round"/>
+    <circle cx="146" cy="134" r="8.5" fill="#c9c6da"/>
+    <path d="M141 136 q5 4 10 0" stroke="#8f8ca6" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <!-- PVE enemies (original monsters) -->
+  <symbol id="enemySlime" viewBox="0 0 240 240">
+    <path d="M120 56 C 172 56 198 108 198 150 C 198 190 166 212 120 212 C 74 212 42 190 42 150 C 42 108 68 56 120 56 Z" fill="#7ed957"/>
+    <ellipse cx="120" cy="78" rx="36" ry="16" fill="#a6ef8a" opacity=".7"/>
+    <ellipse cx="96" cy="140" rx="13" ry="15" fill="#ffffff"/>
+    <circle cx="99" cy="144" r="6.5" fill="#20321a"/>
+    <ellipse cx="144" cy="140" rx="13" ry="15" fill="#ffffff"/>
+    <circle cx="147" cy="144" r="6.5" fill="#20321a"/>
+    <path d="M104 174 Q120 188 136 174" stroke="#20321a" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="enemyBat" viewBox="0 0 240 240">
+    <path d="M120 100 C 80 70 30 70 18 108 C 52 108 78 128 100 150 Z" fill="#8e6bbf"/>
+    <path d="M120 100 C 160 70 210 70 222 108 C 188 108 162 128 140 150 Z" fill="#8e6bbf"/>
+    <ellipse cx="120" cy="132" rx="42" ry="46" fill="#6f4f9a"/>
+    <path d="M88 98 L78 62 L108 86 Z" fill="#6f4f9a"/>
+    <path d="M152 98 L162 62 L132 86 Z" fill="#6f4f9a"/>
+    <ellipse cx="104" cy="126" rx="11" ry="8" fill="#ffe14d"/>
+    <circle cx="104" cy="126" r="4" fill="#2a1638"/>
+    <ellipse cx="136" cy="126" rx="11" ry="8" fill="#ffe14d"/>
+    <circle cx="136" cy="126" r="4" fill="#2a1638"/>
+    <path d="M108 152 L113 162 L118 152 Z" fill="#ffffff"/>
+    <path d="M122 152 L127 162 L132 152 Z" fill="#ffffff"/>
+  </symbol>
+  <symbol id="enemyRock" viewBox="0 0 240 240">
+    <path d="M58 190 L50 112 L96 66 L156 72 L192 126 L186 192 Z" fill="#9aa3b2"/>
+    <path d="M96 66 L156 72 L176 108 L112 100 Z" fill="#b7bfcc"/>
+    <path d="M50 112 L86 128 L58 190 Z" fill="#868f9f"/>
+    <path d="M192 126 L150 140 L186 192 Z" fill="#7e8797"/>
+    <ellipse cx="100" cy="134" rx="11" ry="9" fill="#ff9d3d"/>
+    <ellipse cx="140" cy="134" rx="11" ry="9" fill="#ff9d3d"/>
+    <circle cx="100" cy="134" r="4" fill="#3a2410"/>
+    <circle cx="140" cy="134" r="4" fill="#3a2410"/>
+    <path d="M108 166 L132 166" stroke="#4b5260" stroke-width="5" stroke-linecap="round"/>
+    <path d="M84 92 L98 108 M148 94 L138 110" stroke="#7e8797" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="enemyFlame" viewBox="0 0 240 240">
+    <path d="M120 34 C 150 74 186 96 182 146 C 178 190 152 212 120 212 C 88 212 62 190 58 146 C 54 112 80 96 88 62 C 98 80 106 88 110 96 C 112 74 114 54 120 34 Z" fill="#ff8c42"/>
+    <path d="M120 96 C 140 120 156 136 154 162 C 152 188 138 200 120 200 C 102 200 88 188 86 162 C 84 142 100 128 106 112 C 110 120 114 126 118 130 C 118 116 118 106 120 96 Z" fill="#ffd35c"/>
+    <ellipse cx="104" cy="152" rx="10" ry="8" fill="#ffffff"/>
+    <circle cx="105" cy="152" r="4" fill="#4a2208"/>
+    <ellipse cx="136" cy="152" rx="10" ry="8" fill="#ffffff"/>
+    <circle cx="135" cy="152" r="4" fill="#4a2208"/>
+    <path d="M110 176 Q120 184 130 176" stroke="#4a2208" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="enemyBoss" viewBox="0 0 240 240">
+    <path d="M56 140 C 34 150 26 178 40 200 C 50 182 62 170 78 164 Z" fill="#2b1e42"/>
+    <path d="M184 140 C 206 150 214 178 200 200 C 190 182 178 170 162 164 Z" fill="#2b1e42"/>
+    <path d="M46 206 C 40 150 60 108 120 104 C 180 108 200 150 194 206 Z" fill="#3a2a55"/>
+    <path d="M66 108 L56 54 L94 78 L120 34 L146 78 L184 54 L174 108 Z" fill="#f6c944"/>
+    <circle cx="56" cy="54" r="6" fill="#ffd76a"/>
+    <circle cx="120" cy="34" r="7" fill="#ffd76a"/>
+    <circle cx="184" cy="54" r="6" fill="#ffd76a"/>
+    <ellipse cx="98" cy="150" rx="13" ry="9" fill="#ff3d5a"/>
+    <circle cx="98" cy="150" r="4" fill="#2a0a12"/>
+    <ellipse cx="142" cy="150" rx="13" ry="9" fill="#ff3d5a"/>
+    <circle cx="142" cy="150" r="4" fill="#2a0a12"/>
+    <path d="M92 180 Q120 198 148 180" stroke="#a98cd6" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </symbol>
 </svg>
 
 <div class="wrap">
@@ -496,6 +807,7 @@
       <div class="chip" title="連對次數"><span class="fire" id="fire">🔥</span> <b id="streak">0</b></div>
       <div class="chip" title="總準確率">🎯 <b id="acc">–</b></div>
       <div class="chip" title="金幣"><span class="coin" id="coinIcon">🪙</span> <b id="coins">0</b></div>
+      <button class="acctchip" id="acctBtn" title="帳戶">👤 <span id="acctName">訪客</span></button>
       <button class="mute" id="tabHistory" aria-label="歷史" title="歷史">📜</button>
       <button class="mute" id="muteBtn" aria-label="聲音開關" title="聲音開關">🔊</button>
     </div>
@@ -504,7 +816,8 @@
   <div class="tabs">
     <button class="tab active" id="tabLearn">📖 學習</button>
     <button class="tab" id="tabPractice">🎮 練習</button>
-    <button class="tab" id="tabUxie">🐣 Uxie</button>
+    <button class="tab" id="tabUxie">🐣 夥伴</button>
+    <button class="tab" id="tabPve">⚔️ 對戰</button>
     <button class="tab hidden" id="tabDev">🛠 Dev</button>
   </div>
 
@@ -607,15 +920,38 @@
   <!-- ============ UXIE CARE ============ -->
   <section class="uxie hidden" id="uxieSec">
     <div class="card">
-      <div class="section-title"><span class="dot"></span>Uxie 狀態</div>
+      <div class="section-title"><span class="dot"></span>⚔️ 武器店（有耐久度）</div>
+      <p class="intro">用金幣買武器。對戰答啱會自動消耗 1 點耐久度換取額外攻擊力；耐久度用完武器就會壞。</p>
+      <div class="shop" id="weaponShop"></div>
+    </div>
+    <div class="card">
+      <div class="section-title"><span class="dot"></span>🗡️ 我的武器</div>
+      <div class="weaponown" id="weaponOwned"></div>
+    </div>
+    <div class="card">
+      <div class="section-title"><span class="dot"></span>🎭 選擇夥伴</div>
+      <div class="charpick" id="charPick">
+        <button class="charopt" data-char="uxie">
+          <svg viewBox="0 0 240 240"><use href="#uxieSymbol" xlink:href="#uxieSymbol" width="100%" height="100%"/></svg>
+          <span>Uxie</span>
+        </button>
+        <button class="charopt" data-char="mewtwo">
+          <svg viewBox="0 0 240 240"><use href="#mewtwoSymbol" xlink:href="#mewtwoSymbol" width="100%" height="100%"/></svg>
+          <span>Mega Mewtwo X</span>
+          <span class="charlock" data-lock>🔒 150 金幣解鎖</span>
+        </button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title"><span class="dot"></span>夥伴狀態</div>
       <div class="uxie-top">
         <div class="uxie-big" id="uxieBig">
-          <svg><use href="#uxieSymbol" xlink:href="#uxieSymbol" width="100%" height="100%"/></svg>
+          <svg><use id="bigUse" href="#uxieSymbol" xlink:href="#uxieSymbol" width="100%" height="100%"/></svg>
           <div class="eyestars" aria-hidden="true"><span>★</span><span>★</span></div>
           <div class="statebadge hidden" id="uxieBigState"></div>
         </div>
         <div class="uxie-meta">
-          <div class="uxie-msg" id="uxieMsg">Uxie 而家好開心！</div>
+          <div class="uxie-msg" id="uxieMsg">夥伴而家好開心！</div>
           <div class="statrow"><span class="statlabel">💧 水分</span><div class="bar"><div class="fill hyd" id="barHyd"></div></div><b id="numHyd">0</b></div>
           <div class="statrow"><span class="statlabel">🍽️ 飽足</span><div class="bar"><div class="fill food" id="barFood"></div></div><b id="numFood">0</b></div>
           <div class="statrow"><span class="statlabel">😊 心情</span><div class="bar"><div class="fill mood" id="barMood"></div></div><b id="numMood">0</b></div>
@@ -629,12 +965,70 @@
     </div>
     <div class="card">
       <div class="section-title"><span class="dot"></span>🛒 商店（買嘢放入背包）</div>
-      <p class="intro">完成練習（準確率 60% 以上）、完成錯題複習、或無限模式答啱，都可以賺金幣買水／嘢食。買咗會先存入背包，之後再餵 Uxie！</p>
+      <p class="intro">完成練習（準確率 60% 以上）、完成錯題複習、或無限模式答啱，都可以賺金幣買水／嘢食。買咗會先存入背包，之後再餵夥伴！</p>
       <div class="shop" id="shop"></div>
     </div>
     <div class="card">
-      <div class="section-title"><span class="dot"></span>🎒 背包（餵 Uxie）</div>
+      <div class="section-title"><span class="dot"></span>🎒 背包（餵夥伴）</div>
       <div class="inventory" id="inventory"></div>
+    </div>
+  </section>
+
+  <!-- ============ PVE ============ -->
+  <section class="pve hidden" id="pveSec">
+    <div class="card" id="pveHub">
+      <div class="section-title"><span class="dot"></span>⚔️ 對戰</div>
+      <div class="pve-top">
+        <div class="pve-char">
+          <svg viewBox="0 0 240 240"><use id="pveCharUse" href="#uxieSymbol" xlink:href="#uxieSymbol" width="100%" height="100%"/></svg>
+          <span class="holdw hubw" id="hubHoldWeapon"></span>
+        </div>
+        <div class="pve-info">
+          <div class="pve-line">出戰夥伴：<b id="pveCharName">Uxie</b>　Lv.<b id="pveLevel">1</b></div>
+          <div class="bar"><div class="fill xp" id="pveXpBar"></div></div>
+          <div class="pve-small" id="pveXpText">XP 0 / 100</div>
+          <div class="pve-line">最高生存波數：<b id="pveBestWave">0</b></div>
+        </div>
+      </div>
+      <div class="pve-modes">
+        <div class="pve-mode">
+          <div class="pm-title">🏆 回合制關卡</div>
+          <div class="pm-desc">逐關打敗敵人，過關攞金幣同 XP！</div>
+          <div class="pve-stages" id="pveStages"></div>
+        </div>
+        <div class="pve-mode">
+          <div class="pm-title">♾️ 無限生存</div>
+          <div class="pm-desc">答啱攻擊、答錯被打；撐得越耐，金幣越多！</div>
+          <button class="btn" id="pveEndlessBtn">⚔️ 開始生存</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card hidden" id="pveBattle">
+      <div class="pve-battlehead">
+        <span class="qnum" id="pveRoundInfo"></span>
+        <button class="exitbtn" id="pveQuitBtn">✖ 退出對戰</button>
+      </div>
+      <div class="pve-weapon" id="pveWeaponInfo"></div>
+      <div class="pve-arena">
+        <div class="pve-fighter">
+          <div class="pve-sprite" id="pvePlayerSprite"><svg viewBox="0 0 240 240"><use id="pvePlayerUse" href="#uxieSymbol" xlink:href="#uxieSymbol" width="100%" height="100%"/></svg><span class="holdw" id="holdWeapon"></span></div>
+          <div class="pve-fname" id="pvePlayerName">Uxie</div>
+          <div class="bar hpbar"><div class="fill hp" id="pvePlayerHp"></div></div>
+          <div class="pve-hptext" id="pvePlayerHpText">0 / 0</div>
+        </div>
+        <div class="pve-vs">VS</div>
+        <div class="pve-fighter">
+          <div class="pve-sprite" id="pveEnemySprite"><svg viewBox="0 0 240 240"><use id="pveEnemyUse" href="#enemySlime" xlink:href="#enemySlime" width="100%" height="100%"/></svg></div>
+          <div class="pve-fname" id="pveEnemyName">敵人</div>
+          <div class="bar hpbar"><div class="fill ehp" id="pveEnemyHp"></div></div>
+          <div class="pve-hptext" id="pveEnemyHpText">0 / 0</div>
+        </div>
+      </div>
+      <div class="prompt" id="pvePrompt"></div>
+      <div class="options" id="pveOptions"></div>
+      <div class="feedback" id="pveFeedback"></div>
+      <div class="pve-result hidden" id="pveResult"></div>
     </div>
   </section>
 
@@ -706,7 +1100,7 @@
   <div class="bub hidden" id="bub"></div>
   <div class="statebadge hidden" id="mascotState"></div>
   <div id="mascotSvg">
-    <svg><use href="#uxieSymbol" xlink:href="#uxieSymbol" width="100%" height="100%"/></svg>
+    <svg><use id="mascotUse" href="#uxieSymbol" xlink:href="#uxieSymbol" width="100%" height="100%"/></svg>
     <div class="eyestars" aria-hidden="true"><span>★</span><span>★</span></div>
   </div>
 </div>
@@ -731,10 +1125,13 @@
   <div class="stars" id="starsBox"></div>
   <div class="earth"><div class="land"></div><div class="land2"></div></div>
   <div class="flyer" id="flyer">
-    <svg><use href="#uxieSymbol" xlink:href="#uxieSymbol" width="100%" height="100%"/></svg>
+    <svg><use id="flyerUse" href="#uxieSymbol" xlink:href="#uxieSymbol" width="100%" height="100%"/></svg>
     <span class="fstar" data-i="0">★</span>
     <span class="fstar" data-i="1">★</span>
     <span class="fstar" data-i="2">★</span>
+  </div>
+  <div class="mwt-hero" id="mwHero">
+    <svg viewBox="0 0 240 240"><use href="#mewtwoCrossSymbol" xlink:href="#mewtwoCrossSymbol" width="100%" height="100%"/></svg>
   </div>
   <div class="impact" id="impact"></div>
   <div class="starwrap" id="starWrap">
@@ -822,7 +1219,7 @@ $('#muteBtn').addEventListener('click',()=>{
 });
 
 /* ============================ Mascot ============================ */
-const mascotName = 'Uxie';
+// companion name comes from charName()
 let bubTimer=null;
 function say(text, ms){
   const b=$('#bub'); b.textContent=text; b.classList.remove('hidden');
@@ -1040,7 +1437,6 @@ function makeStepNext(diff){
     const R = type==='div' ? {n:b.d, d:b.n} : b;
     const c=cancelPair(a,R);
     if(c.g1===1 && c.g2===1){
-      // Fallback: avoid a meaningless "cross-cancel" option identical to the prompt
       correctOpt='直接相乘：'+fracExact(resN,resD);
       simpOpt='約簡結果：'+F(cs);
     } else {
@@ -1153,16 +1549,158 @@ function makeHandsonMC(diff){
   return makeStepSpot(diff);
 }
 
-/* ============================ Storage ============================ */
+/* ============================ Storage (+ local accounts namespace) ============================ */
 const DAY=86400000;
 const SCHEDULE=[1,3,7,14];
-function load(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
-function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+const ACCT_GLOBAL_KEYS=['frieze_accounts','frieze_current_user','frieze_dev','frieze_guest_mode'];
+let currentUser=null;
+try{ const cu=localStorage.getItem('frieze_current_user'); if(cu) currentUser=JSON.parse(cu); }catch(e){}
+function isGlobalKey(k){ return ACCT_GLOBAL_KEYS.indexOf(k)>=0; }
+function storeKey(k){ if(isGlobalKey(k) || !currentUser) return k; return 'fz_u_'+encodeURIComponent(currentUser)+'_'+k; }
+function load(k,d){ try{ const v=localStorage.getItem(storeKey(k)); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function save(k,v){ try{ localStorage.setItem(storeKey(k),JSON.stringify(v)); }catch(e){} }
+function removeKey(k){ try{ localStorage.removeItem(storeKey(k)); }catch(e){} }
 function getBank(){ return load('frieze_bank',[]); }
 function setBank(b){ save('frieze_bank',b); }
 function getStats(){ return load('frieze_stats',{sessions:0,correct:0,total:0,streak:0,best:0}); }
 function setStats(s){ save('frieze_stats',s); }
 function dueItems(){ return getBank().filter(x=>Date.now()>=x.nextReview); }
+
+/* ============================ Local accounts (name + password) ============================ */
+function hashPass(s){
+  let h=2166136261>>>0;
+  for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619)>>>0; }
+  let g=5381>>>0;
+  for(let i=s.length-1;i>=0;i--){ g=((g<<5)+g+s.charCodeAt(i))>>>0; }
+  return h.toString(16)+'-'+g.toString(16);
+}
+function getAccounts(){ return load('frieze_accounts', {}); }
+function saveAccounts(a){ save('frieze_accounts', a); }
+const GUEST_DATA_KEYS=['frieze_stats','frieze_bank','frieze_uxie','frieze_wronglog','frieze_history','frieze_device','frieze_pve','frieze_unlocked_mewtwo','frieze_character'];
+function guestHasData(){
+  try{ return GUEST_DATA_KEYS.some(k=>localStorage.getItem(k)!==null); }catch(e){ return false; }
+}
+function migrateGuestToUser(name){
+  const prefix='fz_u_'+encodeURIComponent(name)+'_';
+  GUEST_DATA_KEYS.forEach(k=>{
+    try{ const v=localStorage.getItem(k); if(v!==null){ localStorage.setItem(prefix+k, v); localStorage.removeItem(k); } }catch(e){}
+  });
+}
+function renderAccountUI(){
+  const nameEl=$('#acctName');
+  if(nameEl) nameEl.textContent = currentUser || '訪客';
+  const form=$('#loginForm'), info=$('#loginInfo'), close=$('#loginClose');
+  if(form) form.classList.toggle('hidden', !!currentUser);
+  if(info) info.classList.toggle('hidden', !currentUser);
+  const who=$('#loginWho'); if(who) who.textContent = currentUser ? ('已登入：'+currentUser) : '';
+  if(close) close.classList.toggle('hidden', !currentUser && !load('frieze_guest_mode', false));
+  const gb=$('#guestBtn'); if(gb) gb.classList.toggle('hidden', !!currentUser);
+}
+function openAccount(){
+  const ov=$('#loginScreen'); if(!ov) return;
+  const msg=$('#loginMsg'); if(msg) msg.textContent='';
+  renderAccountUI();
+  ov.classList.remove('hidden');
+}
+function closeAccount(){
+  if(!currentUser && !load('frieze_guest_mode', false)) return;
+  $('#loginScreen').classList.add('hidden');
+}
+function guestContinue(){ save('frieze_guest_mode', true); $('#loginScreen').classList.add('hidden'); }
+function doLogin(){
+  const name=($('#loginName').value||'').trim();
+  const pw=($('#loginPass').value||'');
+  const msg=$('#loginMsg');
+  if(!name||!pw){ msg.textContent='請輸入名字同密碼'; return; }
+  const accs=getAccounts();
+  if(!accs[name]){ msg.textContent='冇呢個帳戶，請先註冊'; return; }
+  if(accs[name].hash!==hashPass(name+':'+pw)){ msg.textContent='密碼唔啱'; return; }
+  save('frieze_current_user', name); save('frieze_guest_mode', false);
+  location.reload();
+}
+function doRegister(){
+  const name=($('#loginName').value||'').trim();
+  const pw=($('#loginPass').value||'');
+  const msg=$('#loginMsg');
+  if(!name || name.length>20 || /[\\/]/.test(name)){ msg.textContent='名字要 1-20 字（唔可以有斜線）'; return; }
+  if(!pw || pw.length<4){ msg.textContent='密碼至少 4 個字'; return; }
+  const accs=getAccounts();
+  if(accs[name]){ msg.textContent='呢個名字已被註冊，請登入或改另一個名'; return; }
+  accs[name]={hash:hashPass(name+':'+pw)};
+  saveAccounts(accs);
+  if(!currentUser && guestHasData()) migrateGuestToUser(name);
+  save('frieze_current_user', name); save('frieze_guest_mode', false);
+  location.reload();
+}
+function doLogout(){
+  try{ localStorage.removeItem('frieze_current_user'); }catch(e){}
+  save('frieze_guest_mode', false);
+  location.reload();
+}
+
+/* ============================ Character system (Uxie / Mega Mewtwo X) ============================ */
+const MEWTWO_PRICE=150; // ≈ 1 hour of practice coins
+function isMewtwoUnlocked(){
+  if(load('frieze_unlocked_mewtwo', false)===true) return true;
+  return load('frieze_character','uxie')==='mewtwo';
+}
+function updateCharLocks(){
+  const pick=$('#charPick'); if(!pick) return;
+  const btn=pick.querySelector('.charopt[data-char="mewtwo"]'); if(!btn) return;
+  const unlocked=isMewtwoUnlocked();
+  btn.classList.toggle('locked', !unlocked);
+  const lock=btn.querySelector('[data-lock]');
+  if(lock){
+    lock.classList.toggle('hidden', unlocked);
+    lock.textContent='🔒 '+MEWTWO_PRICE+' 金幣解鎖';
+  }
+}
+function unlockMewtwo(){
+  if(isMewtwoUnlocked()) return;
+  const u=decayUxie();
+  if(u.coins < MEWTWO_PRICE){
+    say('金幣唔夠呀！仲差 '+(MEWTWO_PRICE-u.coins)+' 金幣先解鎖到 Mewtwo', 2600);
+    return;
+  }
+  u.coins-=MEWTWO_PRICE;
+  saveUxie(u);
+  save('frieze_unlocked_mewtwo', true);
+  renderUxieUI();
+  setCharacter('mewtwo');
+  say('🎉 解鎖咗 Mega Mewtwo X！', 2600);
+}
+function getCharacter(){ return load('frieze_character','uxie')==='mewtwo' ? 'mewtwo' : 'uxie'; }
+function charName(){ return getCharacter()==='mewtwo' ? 'Mega Mewtwo X' : 'Uxie'; }
+function charSymbol(){ return getCharacter()==='mewtwo' ? '#mewtwoSymbol' : '#uxieSymbol'; }
+function setUseSymbol(sel, sym){
+  const u=$(sel); if(!u) return;
+  u.setAttribute('href', sym);
+  try{ u.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href', sym); }catch(e){}
+}
+function applyCharacter(){
+  const c=getCharacter();
+  const sym=charSymbol();
+  setUseSymbol('#mascotUse', sym);
+  setUseSymbol('#bigUse', sym);
+  setUseSymbol('#flyerUse', sym);
+  ['#mascotSvg','#uxieBig'].forEach(sel=>{
+    const el=$(sel); if(!el) return;
+    el.classList.toggle('char-mewtwo', c==='mewtwo');
+    el.classList.toggle('char-uxie', c==='uxie');
+  });
+  const pick=$('#charPick');
+  if(pick){ pick.querySelectorAll('.charopt').forEach(b=>b.classList.toggle('active', b.getAttribute('data-char')===c)); }
+  updateCharLocks();
+}
+function setCharacter(c){
+  c = (c==='mewtwo') ? 'mewtwo' : 'uxie';
+  if(c==='mewtwo' && !isMewtwoUnlocked()){ unlockMewtwo(); return; }
+  save('frieze_character', c);
+  applyCharacter();
+  renderUxieUI();
+  say(charName()+' 加入咗喇！', 2000);
+  eyeStarPop();
+}
 
 /* ============================ Developer mode & wrong-answer log ============================ */
 function escapeHtml(s){
@@ -1335,6 +1873,9 @@ function getUxie(){
   u.mood=(typeof u.mood==='number')?u.mood:80;
   u.coins=(typeof u.coins==='number')?u.coins:0;
   u.inventory=(u.inventory && typeof u.inventory==='object') ? u.inventory : {};
+  u.weapons=Array.isArray(u.weapons)?u.weapons:[];
+  u.weapons.forEach(w=>{ if(w.key==='holy') w.key='thunder'; });
+  u.equippedWeapon=u.equippedWeapon||null;
   u.lastDecay=u.lastDecay||Date.now();
   return u;
 }
@@ -1355,10 +1896,10 @@ function decayUxie(noSave){
 }
 function uxieState(u){
   const lowest=Math.min(u.hydration,u.food,u.mood);
-  if(lowest>=UXIE_LOW) return {key:'normal', emoji:'', label:'Uxie 而家好開心！'};
-  if(u.hydration<=u.food && u.hydration<=u.mood) return {key:'dry', emoji:'💧', label:'Uxie 有啲口渴（水分低）…'};
-  if(u.food<=u.mood) return {key:'hungry', emoji:'🍽️', label:'Uxie 肚餓喇（飽足低）…'};
-  return {key:'sad', emoji:'😢', label:'Uxie 心情低落…'};
+  if(lowest>=UXIE_LOW) return {key:'normal', emoji:'', label:charName()+' 而家好開心！'};
+  if(u.hydration<=u.food && u.hydration<=u.mood) return {key:'dry', emoji:'💧', label:charName()+' 有啲口渴（水分低）…'};
+  if(u.food<=u.mood) return {key:'hungry', emoji:'🍽️', label:charName()+' 肚餓喇（飽足低）…'};
+  return {key:'sad', emoji:'😢', label:charName()+' 心情低落…'};
 }
 function applyUxie(dh,df,dm,coins){
   const u=decayUxie();
@@ -1444,6 +1985,39 @@ function renderUxieUI(){
       btn.disabled = n<=0;
     });
   }
+  const wshop=$('#weaponShop');
+  if(wshop && !wshop.dataset.built){
+    wshop.innerHTML=PVE_WEAPONS.map(w=>
+      '<div class="shopitem">'+
+        '<div class="emoji">'+w.emoji+'</div>'+
+        '<div class="name">'+w.name+'</div>'+
+        '<div class="effect">'+w.desc+'</div>'+
+        '<div class="price">🪙 '+w.price+' 金幣</div>'+
+        '<button data-buy-w="'+w.key+'">買</button>'+
+      '</div>').join('');
+    wshop.dataset.built='1';
+    wshop.querySelectorAll('[data-buy-w]').forEach(btn=>btn.addEventListener('click',()=>buyWeapon(btn.getAttribute('data-buy-w'))));
+  }
+  if(wshop){
+    wshop.querySelectorAll('[data-buy-w]').forEach(btn=>{
+      const w=PVE_WEAPONS.find(x=>x.key===btn.getAttribute('data-buy-w'));
+      btn.disabled = u.coins < w.price;
+    });
+  }
+  const wown=$('#weaponOwned');
+  if(wown){
+    const list=u.weapons||[];
+    wown.innerHTML = list.length ? list.map(w=>{
+      const def=PVE_WEAPONS.find(d=>d.key===w.key)||{name:'武器',emoji:'⚔️',atk:0,dur:w.dur};
+      const eq=(u.equippedWeapon===w.id);
+      return '<div class="witem'+(eq?' equipped':'')+'"><span class="wemoji">'+def.emoji+'</span><span class="wname">'+def.name+'</span>'+
+        '<span class="wmeta">攻擊 +'+def.atk+' · 耐久 '+w.dur+' / '+def.dur+' · '+(def.fxDesc||'')+'</span>'+
+        '<button class="weqbtn" data-equip="'+w.id+'">'+(eq?'✅ 使用中':'裝備')+'</button></div>';
+    }).join('') : '<div class="devempty">（未有武器，去武器店買一把啦！）</div>';
+    wown.querySelectorAll('[data-equip]').forEach(btn=>btn.addEventListener('click',()=>equipWeapon(btn.getAttribute('data-equip'))));
+  }
+  updateCharLocks();
+  if(typeof updateHeldWeapon==='function') updateHeldWeapon();
 }
 function eyeStarPop(){
   const m=$('#mascotSvg');
@@ -1456,8 +2030,8 @@ function dailyTick(){
   if(u.lastTick===todayKey()){ say('今日已經簽到咗喇！'); return; }
   u.lastTick=todayKey();
   saveUxie(u);
-  applyUxie(8,8,8,0);
-  say('簽到成功！Uxie 精神咗！✓', 2200);
+  applyUxie(8,8,8,2);
+  say('簽到成功！'+charName()+' 精神咗！✓（🪙 +2）', 2200);
   eyeStarPop();
 }
 function buyItem(key){
@@ -1481,8 +2055,44 @@ function useItem(key){
   u.inventory[key]=have-1;
   saveUxie(u);
   applyUxie(it.hy,it.fo,it.mo,0);
-  say('Uxie 食咗'+it.emoji+'，好開心！', 2200);
+  say(charName()+' 食咗'+it.emoji+'，好開心！', 2200);
   eyeStarPop();
+}
+
+/* ---- weapons (durability; used in PVE) ---- */
+function buyWeapon(key){
+  const def=PVE_WEAPONS.find(w=>w.key===key); if(!def) return;
+  const u=decayUxie();
+  if(u.coins<def.price){ say('金幣唔夠呀，做多啲練習賺金幣啦！'); return; }
+  u.coins-=def.price;
+  u.weapons=u.weapons||[];
+  const id='w'+Date.now()+Math.floor(Math.random()*1000);
+  u.weapons.push({id, key, dur:def.dur});
+  if(!u.equippedWeapon) u.equippedWeapon=id;
+  saveUxie(u); renderUxieUI();
+  say('買咗 '+def.emoji+' '+def.name+'（耐久 '+def.dur+'）！', 2100);
+}
+function equipWeapon(id){
+  const u=decayUxie(); u.weapons=u.weapons||[];
+  if(!u.weapons.some(w=>w.id===id)) return;
+  u.equippedWeapon=(u.equippedWeapon===id)?null:id;
+  saveUxie(u); renderUxieUI();
+}
+function getEquippedWeapon(){
+  const u=decayUxie(); const list=u.weapons||[];
+  return list.find(w=>w.id===u.equippedWeapon)||null;
+}
+function useWeaponDurability(){
+  const u=decayUxie(); const list=u.weapons||[];
+  const w=list.find(x=>x.id===u.equippedWeapon);
+  if(!w) return null;
+  const def=PVE_WEAPONS.find(d=>d.key===w.key)||{name:'武器',emoji:'⚔️',atk:0,dur:w.dur};
+  w.dur--;
+  let broke=false;
+  if(w.dur<=0){ u.weapons=list.filter(x=>x.id!==w.id); u.equippedWeapon=null; broke=true; }
+  saveUxie(u);
+  renderUxieUI();
+  return {def, dur:Math.max(0,w.dur), broke};
 }
 
 /* ============================ Session state ============================ */
@@ -1692,7 +2302,7 @@ function afterAnswer(q, o){
   }
   const nq=session.qs.length;
   const soFar=session.results.filter(x=>x.isCorrect).length;
-  if(session.idx===1 && soFar===2){ say('連啱兩題！'+mascotName+' 為你打氣！💙', 2600); }
+  if(session.idx===1 && soFar===2){ say('連啱兩題！'+charName()+' 為你打氣！💙', 2600); }
   $('#nextrow').classList.remove('hidden');
   $('#nextBtn').textContent = (session.idx < nq-1) ? '下一題 ➜' : '睇回顧 ➜';
 }
@@ -1733,10 +2343,12 @@ function finishSession(){
   const acc=accuracyOf(session.results);
   const tier=starTier(acc.accuracy);
   let gained=0;
-  if(acc.accuracy>=0.6) gained=Math.round(acc.accuracy*15);
+  const maxCoins=(lastSessionMode==='handson'?30:20);
+  if(acc.accuracy>=0.6) gained=Math.round(acc.accuracy*maxCoins);
   if(gained>0) addCoins(gained);
   const sub = tier.sub + (gained>0 ? '　🪙 +'+gained : '');
-  celebrate({kind:'session', starFill:acc.starFill, pct:acc.pct, title:tier.title, sub, btn:'太棒了！'});
+  const punch = (getCharacter()==='mewtwo' && acc.accuracy>0.8);
+  celebrate({kind:'session', starFill:acc.starFill, pct:acc.pct, title:tier.title, sub, btn:'太棒了！', punch});
   showReview(session.results);
   $('#reviewCard').classList.remove('hidden');
 }
@@ -1918,12 +2530,13 @@ function popStars(fill){
 function celebrate(opts){
   opts=opts||{};
   celebKind=opts.kind||'session';
+  const punch=!!opts.punch;
   const starFill=(typeof opts.starFill==='number')?Math.max(0,Math.min(3,opts.starFill)):3;
   $('#celebTitle').textContent=opts.title||'三題全對！';
   $('#celebSub').textContent=opts.sub||'你係分數小天才！';
   $('#celebAgain').textContent=opts.btn||'太棒了！';
   sndCelebrate();
-  const c=$('#celebrate'); c.classList.add('show');
+  const c=$('#celebrate'); c.classList.add('show'); c.classList.toggle('punch', punch);
   const sb=$('#starsBox'); sb.innerHTML='';
   for(let i=0;i<26;i++){
     const s=document.createElement('div'); s.className='star';
@@ -1932,28 +2545,37 @@ function celebrate(opts){
     sb.appendChild(s);
   }
   buildStarRow();
-  const f=$('#flyer'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
-  const impact=$('#impact'); impact.classList.remove('show'); impact.innerHTML='';
+  const f=$('#flyer');
+  setUseSymbol('#flyerUse', punch ? '#mewtwoSymbol' : charSymbol());
+  f.classList.remove('go','punch'); void f.offsetWidth;
+  if(punch) f.classList.add('punch');
+  f.classList.add('go');
+  const impact=$('#impact'); impact.classList.remove('show','big'); impact.innerHTML='';
+  const hero=$('#mwHero'); if(hero) hero.classList.remove('show');
   const msg=$('#celebMsg'); msg.classList.remove('show');
-  const flash=$('#flash'); flash.classList.remove('show'); c.classList.remove('shakeScreen');
+  const flash=$('#flash'); flash.classList.remove('show');
+  const tImpact = punch ? 760 : 1080;
+  const tStars = punch ? 1080 : 1400;
+  const tMsg = punch ? 1950 : 2200;
   setTimeout(()=>{
-    buildImpact(impact); impact.classList.add('show');
+    buildImpact(impact, punch); impact.classList.add('show'); if(punch) impact.classList.add('big');
     flash.classList.remove('show'); void flash.offsetWidth; flash.classList.add('show');
-    c.classList.remove('shakeScreen'); void c.offsetWidth; c.classList.add('shakeScreen');
-  }, 1080);
-  setTimeout(()=>{ popStars(starFill); }, 1400);
-  setTimeout(()=>{ msg.classList.add('show'); }, 2200);
+  }, tImpact);
+  setTimeout(()=>{ popStars(starFill); if(punch && hero) hero.classList.add('show'); }, tStars);
+  setTimeout(()=>{ msg.classList.add('show'); }, tMsg);
 }
 
 function celebrateInfinity(){
   const acc = infCount ? infScore/infCount : 0;
   addCoins(30);
-  celebrate({kind:'infinity', starFill:acc*3, pct:Math.round(acc*100), title:'🎁 彩蛋解鎖！', sub:'你竟然答咗 100 題！♾️ 其實係 100 題！　🪙 +30', btn:'太強啦！返回開始 ➜'});
+  const punch = (getCharacter()==='mewtwo' && acc>0.8);
+  celebrate({kind:'infinity', starFill:acc*3, pct:Math.round(acc*100), title:'🎁 彩蛋解鎖！', sub:'你竟然答咗 100 題！♾️ 其實係 100 題！　🪙 +30', btn:'太強啦！返回開始 ➜', punch});
 }
 
-function buildImpact(impact){
+function buildImpact(impact, big){
   const sh=document.createElement('div'); sh.className='shock'; impact.appendChild(sh);
-  for(let i=0;i<12;i++){
+  const dustN = big?22:12, rockN = big?26:14;
+  for(let i=0;i<dustN;i++){
     const d=document.createElement('div'); d.className='dust';
     const a=rnd(0,360)*Math.PI/180, dist=rnd(40,130);
     d.style.setProperty('--dx', Math.cos(a)*dist+'px');
@@ -1962,7 +2584,7 @@ function buildImpact(impact){
     d.style.animationDelay=(Math.random()*0.1)+'s';
     impact.appendChild(d);
   }
-  for(let i=0;i<14;i++){
+  for(let i=0;i<rockN;i++){
     const r=document.createElement('div'); r.className='rock';
     const a=rnd(0,360)*Math.PI/180, dist=rnd(60,180);
     r.style.setProperty('--dx', Math.cos(a)*dist+'px');
@@ -1975,7 +2597,8 @@ function buildImpact(impact){
 }
 
 $('#celebAgain').addEventListener('click',()=>{
-  $('#celebrate').classList.remove('show');
+  $('#celebrate').classList.remove('show','punch');
+  const hero=$('#mwHero'); if(hero) hero.classList.remove('show');
   if(celebKind==='infinity'){ resetToIdle(); }
 });
 
@@ -2064,15 +2687,328 @@ function updateScratchBtn(){
   if(!show){ const pad=$('#scratchPad'); if(pad) pad.classList.add('hidden'); }
 }
 
+/* ============================ PVE battle system ============================ */
+const PVE_STAGES=[
+  {name:'史萊姆怪', symbol:'#enemySlime', hp:36, atk:7, diff:'easy', coins:8, xp:25},
+  {name:'蝙蝠怪', symbol:'#enemyBat', hp:46, atk:8, diff:'easy', coins:10, xp:35},
+  {name:'石頭怪', symbol:'#enemyRock', hp:58, atk:10, diff:'medium', coins:12, xp:45},
+  {name:'火焰怪', symbol:'#enemyFlame', hp:70, atk:11, diff:'medium', coins:14, xp:55},
+  {name:'暗影魔王', symbol:'#enemyBoss', hp:95, atk:13, diff:'hard', coins:25, xp:90}
+];
+const PVE_WEAPONS=[
+  {key:'wood', name:'木劍', emoji:'🗡️', price:12, dur:15, atk:4, fx:'slash', fxEmoji:'⚔️', fxDesc:'普通斬擊', desc:'攻擊 +4・耐久 15・普通斬擊'},
+  {key:'wand', name:'魔法棒', emoji:'🪄', price:25, dur:20, atk:8, fx:'magic', fxEmoji:'✨', effect:'heal2', fxDesc:'命中回復 2 HP', desc:'攻擊 +8・耐久 20・命中回復 2 HP'},
+  {key:'bow', name:'長弓', emoji:'🏹', price:45, dur:25, atk:14, fx:'arrow', fxEmoji:'🎯', effect:'crit20', fxDesc:'20% 暴擊 ×1.6', desc:'攻擊 +14・耐久 25・20% 暴擊 ×1.6'},
+  {key:'thunder', name:'雷霆劍', emoji:'⚡', price:80, dur:30, atk:24, fx:'thunder', fxEmoji:'⚡', effect:'stun20', fxDesc:'20% 麻痺（敵人反擊減半）', desc:'攻擊 +24・耐久 30・20% 麻痺（敵人下次反擊減半）'}
+];
+function getPveData(){
+  const d=load('frieze_pve', null) || {stage:0, bestWave:0, xp:0, wins:0};
+  d.stage=d.stage||0; d.bestWave=d.bestWave||0; d.xp=d.xp||0; d.wins=d.wins||0;
+  return d;
+}
+function savePveData(d){ save('frieze_pve', d); }
+function pveLevel(){ return 1+Math.floor(getPveData().xp/100); }
+function pveStats(){
+  const lv=pveLevel(), mew=(getCharacter()==='mewtwo');
+  return {maxhp:(mew?60:50)+(lv-1)*6, atk:(mew?12:10)+(lv-1)*1.5, level:lv};
+}
+let pve=null, pveToken=0;
+function pveEnemyStage(i){
+  const s=PVE_STAGES[i];
+  return {name:s.name, symbol:s.symbol, hp:s.hp, maxhp:s.hp, atk:s.atk, diff:s.diff, coins:s.coins, xp:s.xp};
+}
+function pveEnemyEndless(wave){
+  const isBoss=(wave%5===0);
+  const look=isBoss ? PVE_STAGES[4] : PVE_STAGES[(wave-1)%4];
+  const maxhp=Math.round(26+wave*9+(isBoss?18:0));
+  const atk=Math.round((5+wave*1.1+(isBoss?2:0))*10)/10;
+  return {name:(isBoss?'👑 ':'')+look.name, symbol:look.symbol, hp:maxhp, maxhp, atk, diff:(wave<=2?'easy':(wave<=4?'medium':'hard')), isBoss};
+}
+const PVE_LEVEL_BONUS=10; // coins granted per level up
+function pveAddXp(xp){
+  const d=getPveData();
+  const oldLv=1+Math.floor(d.xp/100);
+  d.xp+=xp;
+  const newLv=1+Math.floor(d.xp/100);
+  savePveData(d);
+  let bonus=0;
+  if(newLv>oldLv){
+    bonus=(newLv-oldLv)*PVE_LEVEL_BONUS;
+    addCoins(bonus);
+    const t=document.createElement('div'); t.className='leveltoast'; t.textContent='🎉 LEVEL UP！Lv.'+newLv+'　🪙 +'+bonus;
+    document.body.appendChild(t); setTimeout(()=>t.remove(), 1700);
+    mascotAnim('hop'); eyeStarPop();
+    say('🎉 升級到 Lv.'+newLv+'！🪙 +'+bonus+' 金幣', 3000);
+  }
+  return bonus;
+}
+function setUseSymbolEl(useEl, sym){ if(!useEl) return; useEl.setAttribute('href',sym); try{ useEl.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',sym); }catch(e){} }
+function updateHeldWeapon(){
+  const eq=getEquippedWeapon();
+  const def=eq ? PVE_WEAPONS.find(d=>d.key===eq.key) : null;
+  const emoji=def ? def.emoji : '';
+  ['#holdWeapon','#hubHoldWeapon'].forEach(sel=>{ const el=$(sel); if(el) el.textContent=emoji; });
+}
+function renderPveHub(){
+  const d=getPveData(), st=pveStats();
+  const hub=$('#pveHub'), bat=$('#pveBattle');
+  if(hub) hub.classList.remove('hidden');
+  if(bat) bat.classList.add('hidden');
+  pve=null;
+  updateHeldWeapon();
+  setUseSymbolEl($('#pveCharUse'), charSymbol());
+  const cn=$('#pveCharName'); if(cn) cn.textContent=charName();
+  const lv=$('#pveLevel'); if(lv) lv.textContent=st.level;
+  const xb=$('#pveXpBar'); if(xb) xb.style.width=(d.xp%100)+'%';
+  const xt=$('#pveXpText'); if(xt) xt.textContent='XP '+(d.xp%100)+' / 100（Lv.'+st.level+'）';
+  const bw=$('#pveBestWave'); if(bw) bw.textContent=d.bestWave;
+  const box=$('#pveStages');
+  if(box){
+    box.innerHTML=PVE_STAGES.map((s,i)=>{
+      const unlocked=i<=d.stage, done=i<d.stage;
+      return '<button class="stagebtn'+(i===4?' boss':'')+(done?' done':'')+(unlocked?'':' locked')+'" data-stage="'+i+'"'+(unlocked?'':' disabled')+'>'+
+        '<span>第 '+(i+1)+' 關 · '+s.name+'</span>'+
+        '<span class="sstate">'+(done?'✅ 已通關':(unlocked?'▶ 挑戰':'🔒 未解鎖'))+'</span></button>';
+    }).join('');
+    box.querySelectorAll('[data-stage]:not([disabled])').forEach(btn=>{
+      btn.addEventListener('click',()=>startPveStage(parseInt(btn.getAttribute('data-stage'),10)));
+    });
+  }
+}
+function pveSetBar(barSel, txtSel, cur, max){
+  const bar=$(barSel), txt=$(txtSel);
+  if(bar) bar.style.width=Math.max(0,Math.round(cur/max*100))+'%';
+  if(txt) txt.textContent=Math.max(0,Math.ceil(cur))+' / '+max;
+}
+function pveRenderFighters(){
+  if(!pve) return;
+  updateHeldWeapon();
+  setUseSymbolEl($('#pvePlayerUse'), charSymbol());
+  setUseSymbolEl($('#pveEnemyUse'), pve.enemy.symbol);
+  const pn=$('#pvePlayerName'); if(pn) pn.textContent=charName()+' Lv.'+pve.player.level;
+  const en=$('#pveEnemyName'); if(en) en.textContent=pve.enemy.name;
+  pveSetBar('#pvePlayerHp','#pvePlayerHpText', pve.player.hp, pve.player.maxhp);
+  pveSetBar('#pveEnemyHp','#pveEnemyHpText', pve.enemy.hp, pve.enemy.maxhp);
+  const ri=$('#pveRoundInfo');
+  if(ri) ri.textContent = (pve.mode==='stage' ? ('第 '+(pve.stage+1)+' 關 · 第 '+pve.round+' 回合') : ('♾️ 第 '+pve.wave+' 波 · 第 '+pve.round+' 回合'));
+  const wi=$('#pveWeaponInfo');
+  if(wi){
+    const eq=getEquippedWeapon();
+    if(eq){ const def=PVE_WEAPONS.find(d=>d.key===eq.key)||{name:'武器',emoji:'⚔️',atk:0,dur:eq.dur}; wi.textContent='武器：'+def.emoji+' '+def.name+'（攻擊 +'+def.atk+'，耐久 '+eq.dur+'/'+def.dur+'）'; }
+    else wi.textContent='武器：冇（去 ⚔️ 武器店買一把）';
+  }
+}
+function pveStartBattle(mode, stage){
+  const st=pveStats();
+  pveToken++;
+  pve={mode, stage:(stage||0), wave:1, round:0, token:pveToken, locked:false, coins:0, xp:0, correct:0, wavesCleared:0,
+       player:{hp:st.maxhp, maxhp:st.maxhp, atk:st.atk, level:st.level},
+       enemy: mode==='stage' ? pveEnemyStage(stage) : pveEnemyEndless(1), q:null};
+  $('#pveHub').classList.add('hidden');
+  $('#pveBattle').classList.remove('hidden');
+  const rs=$('#pveResult'); if(rs){ rs.classList.add('hidden'); rs.innerHTML=''; }
+  const fb=$('#pveFeedback'); if(fb){ fb.textContent=''; fb.className='feedback'; }
+  pveRenderFighters();
+  pveNextQuestion();
+}
+function startPveStage(i){ ctx(); pveStartBattle('stage', i); }
+function startPveEndless(){ ctx(); pveStartBattle('endless', 0); }
+function pveNextQuestion(){
+  if(!pve) return;
+  pve.round++;
+  const q=makeQuestion(pve.enemy.diff);
+  pve.q=q; pve.locked=false;
+  const ri=$('#pveRoundInfo');
+  if(ri) ri.textContent = (pve.mode==='stage' ? ('第 '+(pve.stage+1)+' 關 · 第 '+pve.round+' 回合') : ('♾️ 第 '+pve.wave+' 波 · 第 '+pve.round+' 回合'));
+  $('#pvePrompt').innerHTML=q.prompt;
+  $('#pvePrompt').classList.toggle('stepmode', q.type==='step');
+  const fb=$('#pveFeedback'); if(fb){ fb.textContent=''; fb.className='feedback'; }
+  const box=$('#pveOptions'); box.innerHTML='';
+  box.classList.toggle('stepgrid', q.type==='step');
+  q.options.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='option'+(q.type==='step'?' stepopt':'');
+    btn.innerHTML=(typeof opt==='string')?opt:fracFrom(opt);
+    btn.addEventListener('click',()=>pveAnswer(i));
+    box.appendChild(btn);
+  });
+}
+function pveAnim(sel, cls, ms){
+  const el=$(sel); if(!el) return;
+  el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+  setTimeout(()=>el.classList.remove(cls), ms||500);
+}
+function pveFloat(sel, text, cls){
+  const sprite=$(sel); if(!sprite||!sprite.parentElement) return;
+  const d=document.createElement('div'); d.className='dmgpop'+(cls?' '+cls:''); d.textContent=text;
+  sprite.parentElement.appendChild(d);
+  setTimeout(()=>d.remove(), 1000);
+}
+function pveBurst(sel){
+  const sprite=$(sel); if(!sprite||!sprite.parentElement) return;
+  const b=document.createElement('div'); b.className='hitburst'; b.textContent='✦';
+  sprite.parentElement.appendChild(b);
+  setTimeout(()=>b.remove(), 700);
+}
+function pveWeaponFx(fx, emoji){
+  const sprite=$('#pveEnemySprite'); if(!sprite||!sprite.parentElement) return;
+  const d=document.createElement('div'); d.className='wfx wfx-'+(fx||'slash'); d.textContent=emoji||'⚔️';
+  sprite.parentElement.appendChild(d);
+  setTimeout(()=>d.remove(), 800);
+}
+function pveAnswer(i){
+  if(!pve||pve.locked) return;
+  pve.locked=true;
+  const q=pve.q, token=pve.token;
+  const btns=[...$('#pveOptions').children];
+  btns.forEach(b=>b.disabled=true);
+  const isCorrect=(i===q.correctIndex);
+  const isMinor=(!isCorrect && i===q.minorIndex);
+  btns.forEach((b,idx)=>{ if(idx===q.correctIndex) b.classList.add('correct'); });
+  if(!isCorrect) btns[i].classList.add('wrong'); else btns[i].classList.add('pick');
+  const fb=$('#pveFeedback');
+  if(isCorrect){
+    const fac=(q.diff==='hard'?1.35:(q.diff==='medium'?1.05:0.85));
+    const eqW=getEquippedWeapon();
+    let wBonus=0, wDef=null;
+    if(eqW){ const def=PVE_WEAPONS.find(d=>d.key===eqW.key); if(def){ wBonus=def.atk; wDef=def; } }
+    let dmg=Math.max(1, Math.round(pve.player.atk*fac)+wBonus);
+    let extraTxt='';
+    if(wDef && wDef.effect==='crit20' && Math.random()<0.20){ dmg=Math.round(dmg*1.6); extraTxt+=' 💥暴擊！'; }
+    pve.enemy.hp=Math.max(0, pve.enemy.hp-dmg);
+    pve.correct++;
+    if(pve.mode==='endless'){ pve.xp+=2; }
+    let wTxt='';
+    if(wDef){
+      if(wDef.effect==='heal2'){ pve.player.hp=Math.min(pve.player.maxhp, pve.player.hp+2); extraTxt+=' 💚+2 HP'; pveFloat('#pvePlayerSprite','+2','heal'); }
+      if(wDef.effect==='stun20' && Math.random()<0.20){ pve.enemy.stunned=true; extraTxt+=' ⚡麻痺！'; }
+      pveWeaponFx(wDef.fx, wDef.fxEmoji);
+      const wr=useWeaponDurability();
+      if(wr) wTxt='（'+wDef.emoji+' 耐久 '+wr.dur+'/'+wDef.dur+(wr.broke?'，武器壞咗！':'')+'）';
+    }
+    if(fb){ fb.innerHTML='✓ 答啱！'+charName()+' 攻擊 −'+dmg+extraTxt+wTxt; fb.className='feedback ok'; }
+    sndCorrect(); applyUxie(1,1,2,0); mascotAnim('hop'); eyeStarPop();
+    pveFloat('#pveEnemySprite','-'+dmg);
+    pveBurst('#pveEnemySprite');
+    pveAnim('#pvePlayerSprite','lunge',400);
+    setTimeout(()=>pveAnim('#pveEnemySprite','hit',450), 250);
+  } else if(isMinor){
+    let dmg=Math.max(1, Math.round(pve.enemy.atk*0.5));
+    let stunTxt='';
+    if(pve.enemy.stunned){ dmg=Math.max(1,Math.round(dmg*0.5)); pve.enemy.stunned=false; stunTxt='（⚡麻痺：傷害減半）'; }
+    pve.player.hp=Math.max(0, pve.player.hp-dmg);
+    if(fb){ fb.textContent='△ 未約簡！受到反擊 −'+dmg+stunTxt; fb.className='feedback minor'; }
+    sndWrong(); applyUxie(-1,-1,-1,0); mascotAnim('sad');
+    pveFloat('#pvePlayerSprite','-'+dmg);
+    pveBurst('#pvePlayerSprite');
+    pveAnim('#pveEnemySprite','lunge',400);
+    setTimeout(()=>pveAnim('#pvePlayerSprite','hit',450), 250);
+  } else {
+    let dmg=Math.max(1, Math.round(pve.enemy.atk));
+    let stunTxt='';
+    if(pve.enemy.stunned){ dmg=Math.max(1,Math.round(dmg*0.5)); pve.enemy.stunned=false; stunTxt='（⚡麻痺：傷害減半）'; }
+    pve.player.hp=Math.max(0, pve.player.hp-dmg);
+    if(fb){ fb.textContent='✗ 答錯！'+pve.enemy.name+' 反擊 −'+dmg+stunTxt; fb.className='feedback no'; }
+    sndWrong(); applyUxie(-1,-1,-1,0); mascotAnim('sad');
+    pveFloat('#pvePlayerSprite','-'+dmg);
+    pveBurst('#pvePlayerSprite');
+    pveAnim('#pveEnemySprite','lunge',400);
+    setTimeout(()=>pveAnim('#pvePlayerSprite','hit',450), 250);
+  }
+  pveRenderFighters();
+  setTimeout(()=>{
+    if(!pve || pve.token!==token) return;
+    if(pve.enemy.hp<=0) pveEnemyDown(token);
+    else if(pve.player.hp<=0) pvePlayerDown(token);
+    else pveNextQuestion();
+  }, 1050);
+}
+function pveShowResult(title, body, buttons){
+  const el=$('#pveResult'); if(!el) return;
+  el.innerHTML='<h3>'+title+'</h3><div class="rew">'+body+'</div><div class="rbtns"></div>';
+  const box=el.querySelector('.rbtns');
+  buttons.forEach(b=>{
+    const btn=document.createElement('button');
+    btn.className='btn'+(b.label==='返回對戰'?' ghost':'');
+    btn.textContent=b.label;
+    btn.addEventListener('click', b.fn);
+    box.appendChild(btn);
+  });
+  el.classList.remove('hidden');
+  $('#pveOptions').innerHTML='';
+  $('#pvePrompt').innerHTML='';
+  const fb=$('#pveFeedback'); if(fb) fb.textContent='';
+}
+function pveEnemyDown(token){
+  if(!pve) return;
+  pveAnim('#pveEnemySprite','faint',600);
+  if(pve.mode==='stage'){
+    const s=PVE_STAGES[pve.stage];
+    const d=getPveData();
+    const firstClear=(pve.stage>=d.stage);
+    if(pve.stage===d.stage) d.stage=Math.min(PVE_STAGES.length, d.stage+1);
+    d.wins++; savePveData(d);
+    const coins=firstClear?s.coins:2;
+    const xp=firstClear?s.xp:8;
+    addCoins(coins); const lvB=pveAddXp(xp);
+    pveShowResult('🎉 勝利！', '打敗咗 '+s.name+'！<br>🪙 +'+coins+' 金幣　✨ +'+xp+' XP'+(firstClear?'':'（重複挑戰獎勵較少）')+(lvB>0?'<br>🎉 升級獎勵：🪙 +'+lvB+' 金幣':''), [
+      {label:'再戰一次', fn:()=>startPveStage(pve.stage)},
+      {label:'返回對戰', fn:pveExit}
+    ]);
+    pve.locked=true;
+  } else {
+    pve.wave++; pve.wavesCleared++;
+    pve.xp+=8;
+    pve.player.hp=Math.min(pve.player.maxhp, pve.player.hp+Math.round(pve.player.maxhp*0.2));
+    pve.enemy=pveEnemyEndless(pve.wave);
+    pveRenderFighters();
+    const fb=$('#pveFeedback'); if(fb){ fb.textContent='💥 打敗敵人！進入第 '+pve.wave+' 波'; fb.className='feedback ok'; }
+    setTimeout(()=>{ if(!pve||pve.token!==token) return; pveNextQuestion(); }, 800);
+  }
+}
+function pvePlayerDown(token){
+  if(!pve) return;
+  pveAnim('#pvePlayerSprite','faint',600);
+  pve.locked=true;
+  if(pve.mode==='stage'){
+    pveShowResult('💀 戰敗…', '再試一次啦，你可以嘅！', [
+      {label:'再試一次', fn:()=>startPveStage(pve.stage)},
+      {label:'返回對戰', fn:pveExit}
+    ]);
+  } else {
+    const d=getPveData();
+    if(pve.wavesCleared>d.bestWave){ d.bestWave=pve.wavesCleared; savePveData(d); }
+    const coins=pve.wavesCleared*3+Math.floor(pve.correct/2), xp=pve.xp;
+    addCoins(coins); const lvB=pveAddXp(xp);
+    pveShowResult('♾️ 生存結束！', '撐過咗 '+pve.wavesCleared+' 波（答啱 '+pve.correct+' 題）<br>🪙 +'+coins+' 金幣　✨ +'+xp+' XP'+(lvB>0?'<br>🎉 升級獎勵：🪙 +'+lvB+' 金幣':'')+'<br>最高生存波數：'+Math.max(pve.wavesCleared,d.bestWave), [
+      {label:'再嚟一次', fn:startPveEndless},
+      {label:'返回對戰', fn:pveExit}
+    ]);
+  }
+}
+function pveExit(){
+  if(pve && pve.mode==='endless' && !pve.locked && (pve.wavesCleared>0 || pve.xp>0)){
+    const d=getPveData();
+    if(pve.wavesCleared>d.bestWave){ d.bestWave=pve.wavesCleared; savePveData(d); }
+    const coins=pve.wavesCleared*3+Math.floor(pve.correct/2);
+    if(coins>0) addCoins(coins);
+    if(pve.xp>0) pveAddXp(pve.xp);
+    if(coins>0 || pve.xp>0) say('已結算本局獎勵：🪙 +'+coins+' · ✨ +'+pve.xp+' XP', 2600);
+  }
+  const rs=$('#pveResult'); if(rs){ rs.classList.add('hidden'); rs.innerHTML=''; }
+  renderPveHub();
+}
+
 /* ============================ Init ============================ */
 function switchTab(name){
-  const map={learn:['#tabLearn','#learnSec'], practice:['#tabPractice','#pracSec'], uxie:['#tabUxie','#uxieSec'], history:['#tabHistory','#historySec'], dev:['#tabDev','#devSec']};
+  const map={learn:['#tabLearn','#learnSec'], practice:['#tabPractice','#pracSec'], uxie:['#tabUxie','#uxieSec'], pve:['#tabPve','#pveSec'], history:['#tabHistory','#historySec'], dev:['#tabDev','#devSec']};
   Object.keys(map).forEach(k=>{
     const [tabSel,secSel]=map[k];
     $(tabSel).classList.toggle('active', k===name);
     $(secSel).classList.toggle('hidden', k!==name);
   });
   if(name==='uxie'){ renderUxieUI(); }
+  if(name==='pve'){ if(pve){ pveRenderFighters(); } else { renderPveHub(); } }
   if(name==='history'){ renderHistory(); }
   if(name==='dev'){ renderDev(); }
   updateScratchBtn();
@@ -2080,6 +3016,9 @@ function switchTab(name){
 $('#tabLearn').addEventListener('click',()=>switchTab('learn'));
 $('#tabPractice').addEventListener('click',()=>switchTab('practice'));
 $('#tabUxie').addEventListener('click',()=>switchTab('uxie'));
+$('#tabPve').addEventListener('click',()=>switchTab('pve'));
+$('#pveEndlessBtn').addEventListener('click', startPveEndless);
+$('#pveQuitBtn').addEventListener('click', pveExit);
 $('#tickBtn').addEventListener('click', dailyTick);
 $('#startBtn').addEventListener('click',()=>{ ctx(); startSession(); });
 $('#handsonBtn').addEventListener('click',()=>{ ctx(); startHandsOn(); });
@@ -2112,7 +3051,7 @@ $('#devModeFilter').addEventListener('change', renderDev);
 $('#devRefreshLocal').addEventListener('click', renderDev);
 $('#devClearLog').addEventListener('click',()=>{ if(confirm('清空本機錯誤紀錄？')){ save('frieze_wronglog',[]); renderDev(); } });
 $('#devClearBank').addEventListener('click',()=>{ if(confirm('清空 1–3–7–14 錯題銀行？')){ setBank([]); updateHUD(); renderDev(); } });
-$('#devResetAll').addEventListener('click',()=>{ if(confirm('重設所有資料（Uxie、金幣、錯題、錯誤紀錄）？')){ ['frieze_bank','frieze_stats','frieze_uxie','frieze_wronglog','frieze_history'].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} }); prevStreak=null; updateHUD(); renderUxieUI(); renderHistory(); renderDev(); } });
+$('#devResetAll').addEventListener('click',()=>{ if(confirm('重設所有資料（夥伴、金幣、錯題、錯誤紀錄、PVE 進度）？')){ GUEST_DATA_KEYS.forEach(removeKey); prevStreak=null; applyCharacter(); updateHUD(); renderUxieUI(); renderPveHub(); renderHistory(); renderDev(); } });
 $('#devOff').addEventListener('click',()=>setDev(false));
 $('#devExitTop').addEventListener('click',()=>setDev(false));
 $('#tabHistory').addEventListener('click',()=>switchTab('history'));
@@ -2132,6 +3071,22 @@ scratchCanvas.addEventListener('pointerup', scratchUp);
 scratchCanvas.addEventListener('pointercancel', scratchUp);
 window.addEventListener('resize', ()=>{ if(!$('#scratchPad').classList.contains('hidden')){ scratchSetup(); } });
 updateScratchBtn();
+// accounts & character
+$('#acctBtn').addEventListener('click', openAccount);
+$('#loginBtn').addEventListener('click', doLogin);
+$('#registerBtn').addEventListener('click', doRegister);
+['#loginName','#loginPass'].forEach(sel=>{
+  const el=$(sel);
+  if(el) el.addEventListener('keydown', e=>{ if(e.key==='Enter') doLogin(); });
+});
+$('#guestBtn').addEventListener('click', guestContinue);
+$('#logoutBtn').addEventListener('click', doLogout);
+$('#loginClose').addEventListener('click', closeAccount);
+$('#charPick').querySelectorAll('.charopt').forEach(b=>{ b.addEventListener('click', ()=>setCharacter(b.getAttribute('data-char'))); });
+renderAccountUI();
+if(!currentUser && !load('frieze_guest_mode', false)){ openAccount(); }
+applyCharacter();
+renderPveHub();
 // remove legacy cloud-sync keys if present
 ['frieze_sheets_url','frieze_dev_pass','frieze_pending'].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
 renderUxieUI();
