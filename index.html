@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>frieze — 分數練習</title>
+<title>frieze — 分數與面積練習</title>
 <style>
   :root{
     --bg:#f2f6fb;
@@ -154,6 +154,8 @@
     box-shadow:0 0 6px rgba(90,154,124,.28);}
   .option.wrong{border-color:var(--bad); background:#fbeef1; color:#b04a63;
     box-shadow:0 0 6px rgba(208,106,128,.28);}
+  .option.partial{border-color:#e0b45c; background:#fff8e8; color:#8a6524;
+    box-shadow:0 0 6px rgba(224,180,92,.38);}
   .option:disabled{cursor:default; opacity:.92;}
   @keyframes pop{0%{transform:scale(1);}35%{transform:scale(1.1);}60%{transform:scale(.97);}100%{transform:scale(1);}}
 
@@ -163,6 +165,22 @@
   .options.stepgrid{grid-template-columns:1fr;}
   .option.stepopt{font-size:17px; font-weight:700; text-align:left; padding:14px 18px; line-height:1.7;}
   .option.stepopt .frac .num,.option.stepopt .frac .den{padding:0 6px;}
+  .area-wrap{display:flex; flex-direction:column; align-items:center; gap:10px; width:100%;}
+  .area-fig{width:100%; max-width:440px; margin:8px auto 2px;}
+  .area-fig svg{display:block; width:100%; height:auto;}
+  .area-qtext{font-size:21px; line-height:1.55; font-weight:700; color:var(--ink); text-align:center; max-width:620px;}
+  .learn .area-fig{max-width:290px; margin:10px auto 4px;}
+  .review-item .area-fig{max-width:340px; margin:6px auto;}
+  .review-item .area-qtext{font-size:15px;}
+  #pveBattle .area-fig{max-width:350px;}
+  #pveBattle .area-qtext{font-size:17px;}
+  @media(max-width:600px){
+    .area-fig{max-width:100%;}
+    .learn .area-fig{max-width:100%;}
+    .area-qtext{font-size:18px;}
+    #pveBattle .area-fig{max-width:100%;}
+    #pveBattle .area-qtext{font-size:16px;}
+  }
 
   .typed{text-align:center; margin-top:6px;}
   .typed-hint{font-size:13px; color:var(--muted); margin:0 0 12px;}
@@ -407,6 +425,8 @@
   .histitem .hbadge{font-weight:800; font-size:12px; padding:2px 8px; border-radius:999px; background:#eef3fb; color:var(--muted);}
   .histitem .hbadge.correct{background:#e7f1ec; color:#3f7a60;}
   .histitem .hbadge.wrong{background:#fbeef1; color:#b04a63;}
+  .histitem .hbadge.minor{background:#fff3dc; color:#8a6524;}
+  .histitem .hwhy{font-size:12px; color:var(--muted); margin-top:4px; line-height:1.5;}
   .histitem .hbadge.minor{background:#f3ecdf; color:#9a7a3f;}
 
   /* Rough-work scratch pad */
@@ -487,8 +507,50 @@
   .stagebtn:active{transform:scale(.97);}
   .stagebtn.boss{border-color:#e8b64a; background:#fffaf0;}
   .stagebtn.locked{opacity:.55; cursor:default;}
+  .stagebtn.cooling{opacity:.72; border-color:#e2d3b8; background:#fffaf2;}
   .stagebtn .sstate{font-size:12px; color:var(--muted); font-weight:700;}
   .stagebtn.done .sstate{color:var(--good);}
+  .tower-wrap{display:grid; grid-template-columns:minmax(230px,300px) 1fr; gap:14px; align-items:start;}
+  @media(max-width:760px){.tower-wrap{grid-template-columns:1fr;}}
+  .tower-map{position:relative; max-height:620px; overflow-y:auto; border:2px solid #b9cdf0; border-radius:16px;
+    background:#14204a; padding:0; box-shadow:inset 0 0 18px rgba(0,0,0,.25);}
+  .tower-svg{display:block; width:100%; height:auto;}
+  .tower-svg text{font-family:inherit;}
+  .tower-floor.unlocked{cursor:pointer;}
+  .tower-floor.unlocked:hover{filter:brightness(1.16);}
+  .tower-floor.selected{filter:drop-shadow(0 0 1.4px rgba(255,238,120,.95)) drop-shadow(0 0 4.2px rgba(255,214,64,.75)) drop-shadow(0 0 8.4px rgba(255,196,36,.35));}
+  .tower-map::-webkit-scrollbar{width:7px;}
+  .tower-map::-webkit-scrollbar-thumb{background:#7e95c4; border-radius:999px;}
+  @media(max-width:760px){.tower-map{max-height:500px;}}
+  .pve-floor{display:flex; align-items:center; justify-content:space-between; gap:6px; width:100%; border:1px solid transparent;
+    border-left:4px solid transparent; border-radius:8px; padding:4px 8px; font-family:inherit; font-size:11px; font-weight:800;
+    color:#8b97ad; background:#eef2f9; cursor:default; text-align:left;}
+  .pve-floor.active{background:#fff; border-color:#c9daf3; border-left-color:var(--fc,#4a7dd4); color:var(--ink); cursor:pointer;}
+  .pve-floor.active:hover{border-color:var(--blue);}
+  .pve-floor.selected{box-shadow:0 0 0 2px rgba(74,125,212,.28); border-color:var(--blue);}
+  .pve-floor.done{background:#eef6f1; border-color:#bfe0cd; border-left-color:#5a9a7c; color:#3f7a60;}
+  .pve-floor.locked{opacity:.62;}
+  .pve-floor .tfn{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .pve-floor .tfs{font-size:10px; flex:0 0 auto;}
+  .tower-side{background:#f7fbff; border:1px solid #e3edfb; border-radius:16px; padding:14px;}
+  .floor-title{font-size:19px; font-weight:900; color:var(--ink); margin-bottom:2px;}
+  .floor-sub{font-size:12px; color:var(--muted); font-weight:700; margin-bottom:8px;}
+  .facc{position:relative; height:16px; background:#e6eef9; border-radius:999px; margin:8px 0 18px;}
+  .faccfill{height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,#5ab8d6,#4a7dd4); transition:width .35s ease;}
+  .faccthresh{position:absolute; top:-4px; bottom:-4px; left:88%; width:2px; background:#d6335c; border-radius:2px;}
+  .faccthresh::after{content:'88%'; position:absolute; top:-17px; left:50%; transform:translateX(-50%); font-size:10px; font-weight:800; color:#d6335c;}
+  .floor-acc-note{font-size:12px; font-weight:700; color:var(--muted); margin-bottom:10px; line-height:1.5;}
+  .pve-timer{display:flex; flex-direction:column; align-items:center; gap:2px; min-width:94px;}
+  .pve-timer.hidden{display:none;}
+  .pve-timer span{font-size:13px; font-weight:900; color:var(--ink); font-variant-numeric:tabular-nums;}
+  .pve-timer-track{width:94px; height:6px; border-radius:999px; background:#e6edf8; overflow:hidden;}
+  #pveTimerBar{height:100%; width:100%; background:linear-gradient(90deg,#5ab8d6,#4a7dd4); transition:width .2s linear;}
+  .pve-timer.warn span{color:#b7791f;}
+  .pve-timer.warn #pveTimerBar{background:#e0a23c;}
+  .pve-timer.danger span{color:#d6335c; animation:pvePulse .7s ease-in-out infinite;}
+  .pve-timer.danger #pveTimerBar{background:#e05570;}
+  @keyframes pvePulse{0%,100%{opacity:1;}50%{opacity:.45;}}
+  .tbc{font-size:25px; font-weight:900; letter-spacing:1px; color:#6f4f9a; margin:8px 0 10px; line-height:1.35;}
   .pve-battlehead{display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;}
   .pve-arena{display:flex; align-items:flex-end; justify-content:center; gap:14px; margin-bottom:8px;}
   .pve-fighter{flex:1 1 0; max-width:190px; text-align:center;}
@@ -798,11 +860,211 @@
     <circle cx="142" cy="150" r="4" fill="#2a0a12"/>
     <path d="M92 180 Q120 198 148 180" stroke="#a98cd6" stroke-width="4" fill="none" stroke-linecap="round"/>
   </symbol>
+  <!-- Floor 2: Forest -->
+  <symbol id="enemyMushroom" viewBox="0 0 240 240">
+    <path d="M38 122 C38 58 84 28 120 28 C156 28 202 58 202 122 Z" fill="#d9534f"/>
+    <circle cx="84" cy="82" r="13" fill="#fff3e0"/><circle cx="144" cy="66" r="16" fill="#fff3e0"/><circle cx="170" cy="102" r="10" fill="#fff3e0"/><circle cx="116" cy="104" r="9" fill="#fff3e0"/>
+    <path d="M80 122 C80 186 94 208 120 208 C146 208 160 186 160 122 Z" fill="#f5deb3"/>
+    <ellipse cx="104" cy="156" rx="8" ry="10" fill="#3a2a1a"/><ellipse cx="136" cy="156" rx="8" ry="10" fill="#3a2a1a"/>
+    <path d="M108 178 Q120 188 132 178" stroke="#7a5a3a" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="enemyWasp" viewBox="0 0 240 240">
+    <ellipse cx="78" cy="88" rx="42" ry="24" fill="#d7ecff" opacity=".85" transform="rotate(-25 78 88)"/>
+    <ellipse cx="162" cy="88" rx="42" ry="24" fill="#d7ecff" opacity=".85" transform="rotate(25 162 88)"/>
+    <ellipse cx="120" cy="140" rx="48" ry="56" fill="#ffc928"/>
+    <path d="M76 112 Q120 128 164 112 M72 142 Q120 160 168 142 M80 172 Q120 188 160 172" stroke="#2b2b2b" stroke-width="12" fill="none"/>
+    <circle cx="100" cy="108" r="11" fill="#fff"/><circle cx="102" cy="110" r="5" fill="#2b2b2b"/>
+    <circle cx="140" cy="108" r="11" fill="#fff"/><circle cx="138" cy="110" r="5" fill="#2b2b2b"/>
+    <path d="M110 196 L120 226 L130 196 Z" fill="#6b4a2a"/>
+    <path d="M84 70 L70 40 M156 70 L170 40" stroke="#2b2b2b" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="70" cy="40" r="6" fill="#2b2b2b"/><circle cx="170" cy="40" r="6" fill="#2b2b2b"/>
+  </symbol>
+  <symbol id="enemyTreant" viewBox="0 0 240 240">
+    <path d="M86 210 C82 164 76 128 96 96 L144 96 C164 128 158 164 154 210 Z" fill="#8b5e3c"/>
+    <path d="M54 122 C26 108 22 80 44 68 C60 88 74 92 92 96 Z" fill="#6d4528"/>
+    <path d="M186 122 C214 108 218 80 196 68 C180 88 166 92 148 96 Z" fill="#6d4528"/>
+    <path d="M58 96 C48 42 92 20 120 42 C148 20 192 42 182 96 C164 112 76 112 58 96 Z" fill="#3f9b5a"/>
+    <circle cx="86" cy="72" r="20" fill="#57b56f"/><circle cx="154" cy="72" r="20" fill="#57b56f"/>
+    <circle cx="100" cy="126" r="8" fill="#ffd84d"/><circle cx="140" cy="126" r="8" fill="#ffd84d"/>
+    <path d="M104 160 Q120 148 136 160" stroke="#4b2e1a" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M108 190 L120 206 L132 190" stroke="#4b2e1a" stroke-width="4" fill="none"/>
+  </symbol>
+  <symbol id="enemyWolf" viewBox="0 0 240 240">
+    <path d="M62 96 L48 40 L98 72 Z" fill="#7d8798"/><path d="M178 96 L192 40 L142 72 Z" fill="#7d8798"/>
+    <path d="M60 110 C60 68 86 44 120 44 C154 44 180 68 180 110 C180 148 170 170 150 184 L146 212 L120 194 L94 212 L90 184 C70 170 60 148 60 110 Z" fill="#9aa5b8"/>
+    <path d="M70 112 L92 124 L74 138 Z" fill="#6f7a8c"/><path d="M170 112 L148 124 L166 138 Z" fill="#6f7a8c"/>
+    <ellipse cx="100" cy="126" rx="10" ry="8" fill="#ffd84d"/><ellipse cx="140" cy="126" rx="10" ry="8" fill="#ffd84d"/>
+    <circle cx="100" cy="126" r="4" fill="#1d2630"/><circle cx="140" cy="126" r="4" fill="#1d2630"/>
+    <path d="M104 158 Q120 168 136 158" stroke="#3a4554" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M112 170 L120 182 L128 170 Z" fill="#e7edf7"/>
+  </symbol>
+  <symbol id="enemyForestBoss" viewBox="0 0 240 240">
+    <path d="M52 210 C44 152 62 106 120 100 C178 106 196 152 188 210 Z" fill="#5b3d2e"/>
+    <path d="M78 84 C48 82 24 52 32 24 C58 34 76 54 90 76 Z" fill="#e7d7b0"/>
+    <path d="M162 84 C192 82 216 52 208 24 C182 34 164 54 150 76 Z" fill="#e7d7b0"/>
+    <path d="M76 88 C88 58 106 44 120 44 C134 44 152 58 164 88 L152 124 L88 124 Z" fill="#7a5136"/>
+    <path d="M84 96 L70 74 L104 84 Z" fill="#7a5136"/><path d="M156 96 L170 74 L136 84 Z" fill="#7a5136"/>
+    <circle cx="100" cy="106" r="9" fill="#ffb347"/><circle cx="140" cy="106" r="9" fill="#ffb347"/>
+    <circle cx="100" cy="106" r="4" fill="#2b1a0e"/><circle cx="140" cy="106" r="4" fill="#2b1a0e"/>
+    <path d="M94 138 Q120 152 146 138" stroke="#2b1a0e" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="120" cy="94" r="7" fill="#f6c944"/>
+    <path d="M190 132 L214 76 L224 80 L200 138 Z" fill="#c9d4e3"/><path d="M196 120 L224 144" stroke="#8d6b45" stroke-width="7" stroke-linecap="round"/>
+  </symbol>
+  <!-- Floor 3: Lava -->
+  <symbol id="enemyLavaSlime" viewBox="0 0 240 240">
+    <path d="M120 48 C176 48 206 104 206 150 C206 192 170 212 120 212 C70 212 34 192 34 150 C34 104 64 48 120 48 Z" fill="#5a2d1e"/>
+    <path d="M76 96 C90 66 110 58 120 58 C132 58 150 72 160 98 C146 118 90 118 76 96 Z" fill="#ff8c42"/>
+    <path d="M120 102 L146 132 L126 146 L148 176 L120 162 L94 180 L108 148 L86 130 Z" fill="#ffb347" opacity=".9"/>
+    <ellipse cx="98" cy="142" rx="10" ry="12" fill="#ffd35c"/><ellipse cx="142" cy="142" rx="10" ry="12" fill="#ffd35c"/>
+    <circle cx="99" cy="144" r="5" fill="#2a1208"/><circle cx="141" cy="144" r="5" fill="#2a1208"/>
+    <path d="M104 174 Q120 186 136 174" stroke="#ffd35c" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="enemySalamander" viewBox="0 0 240 240">
+    <path d="M54 178 C34 190 28 210 48 216 C76 208 92 190 104 172 Z" fill="#e6552e"/>
+    <path d="M58 148 C80 108 130 100 176 116 C202 124 214 146 196 164 C176 182 140 172 120 188 C98 200 66 190 58 166 Z" fill="#f26a3a"/>
+    <path d="M96 122 C128 112 162 122 180 140 C160 156 120 150 96 140 Z" fill="#ffb347"/>
+    <path d="M96 132 L84 104 L114 126 Z" fill="#f26a3a"/><path d="M130 120 L122 90 L150 116 Z" fill="#f26a3a"/>
+    <circle cx="180" cy="132" r="7" fill="#fff3a8"/><circle cx="182" cy="133" r="3" fill="#3a1608"/>
+    <path d="M196 146 Q208 152 214 142" stroke="#ffdf6b" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M72 168 L64 194 M96 176 L92 200" stroke="#b8421f" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="enemyRockGuard" viewBox="0 0 240 240">
+    <path d="M64 210 L52 128 L88 78 L152 78 L188 128 L176 210 Z" fill="#4b5563"/>
+    <path d="M88 78 L152 78 L174 112 L66 112 Z" fill="#64748b"/>
+    <path d="M88 128 L152 128 L160 172 L80 172 Z" fill="#374151"/>
+    <path d="M104 138 L120 156 L136 138 L136 166 L104 166 Z" fill="#ff7a1a"/>
+    <circle cx="98" cy="98" r="9" fill="#ffb347"/><circle cx="142" cy="98" r="9" fill="#ffb347"/>
+    <path d="M44 130 L78 146 L74 186 L40 172 Z" fill="#64748b"/>
+    <path d="M196 130 L162 146 L166 186 L200 172 Z" fill="#64748b"/>
+    <path d="M96 185 L144 185" stroke="#1f2937" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="enemyLavaGolem" viewBox="0 0 240 240">
+    <path d="M58 212 L50 132 L84 76 L156 76 L190 132 L182 212 Z" fill="#3b2a25"/>
+    <path d="M84 76 L156 76 L176 110 L64 110 Z" fill="#5c3b2e"/>
+    <path d="M74 120 L104 146 L88 176 L64 158 Z" fill="#ff7a1a" opacity=".9"/>
+    <path d="M166 120 L136 146 L152 176 L176 158 Z" fill="#ff7a1a" opacity=".9"/>
+    <circle cx="120" cy="146" r="24" fill="#ff8c42"/><circle cx="120" cy="146" r="12" fill="#ffd35c"/>
+    <circle cx="98" cy="104" r="9" fill="#ffe14d"/><circle cx="142" cy="104" r="9" fill="#ffe14d"/>
+    <path d="M36 136 L72 152 L64 196 L28 180 Z" fill="#4b332b"/>
+    <path d="M204 136 L168 152 L176 196 L212 180 Z" fill="#4b332b"/>
+    <path d="M70 210 L94 196 M146 196 L170 210" stroke="#ff7a1a" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="enemyFlameDemon" viewBox="0 0 240 240">
+    <path d="M52 116 C18 132 10 168 28 198 C42 176 60 166 82 160 Z" fill="#7a1f1f"/>
+    <path d="M188 116 C222 132 230 168 212 198 C198 176 180 166 158 160 Z" fill="#7a1f1f"/>
+    <path d="M60 208 C48 156 66 112 120 108 C174 112 192 156 180 208 Z" fill="#8e2c24"/>
+    <path d="M78 108 L58 54 L98 82 L120 36 L142 82 L182 54 L162 108 Z" fill="#ffb347"/>
+    <path d="M78 108 L58 54 L98 82 L120 36 L142 82 L182 54 L162 108 Z" fill="none" stroke="#ffdf6b" stroke-width="3"/>
+    <ellipse cx="98" cy="144" rx="12" ry="9" fill="#ffe14d"/><ellipse cx="142" cy="144" rx="12" ry="9" fill="#ffe14d"/>
+    <circle cx="98" cy="144" r="4" fill="#3a0a08"/><circle cx="142" cy="144" r="4" fill="#3a0a08"/>
+    <path d="M94 176 Q120 196 146 176" stroke="#ffb347" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M108 182 L112 192 L118 182 Z" fill="#fff"/><path d="M122 182 L128 192 L132 182 Z" fill="#fff"/>
+  </symbol>
+  <!-- Floor 4: Ice -->
+  <symbol id="enemyIceBat" viewBox="0 0 240 240">
+    <path d="M120 98 C82 62 34 58 18 94 C54 96 76 118 100 150 Z" fill="#bfe9ff"/>
+    <path d="M120 98 C158 62 206 58 222 94 C186 96 164 118 140 150 Z" fill="#bfe9ff"/>
+    <path d="M74 100 L40 76 L54 112 Z" fill="#e8f8ff"/><path d="M166 100 L200 76 L186 112 Z" fill="#e8f8ff"/>
+    <ellipse cx="120" cy="138" rx="40" ry="46" fill="#6bb8e8"/>
+    <path d="M90 104 L80 64 L108 88 Z" fill="#6bb8e8"/><path d="M150 104 L160 64 L132 88 Z" fill="#6bb8e8"/>
+    <ellipse cx="104" cy="132" rx="10" ry="8" fill="#e8fbff"/><ellipse cx="136" cy="132" rx="10" ry="8" fill="#e8fbff"/>
+    <circle cx="104" cy="132" r="4" fill="#12314a"/><circle cx="136" cy="132" r="4" fill="#12314a"/>
+    <path d="M108 156 L114 168 L120 156 Z" fill="#fff"/><path d="M122 156 L128 168 L134 156 Z" fill="#fff"/>
+  </symbol>
+  <symbol id="enemySnowWolf" viewBox="0 0 240 240">
+    <path d="M62 96 L48 40 L98 72 Z" fill="#b9dcf5"/><path d="M178 96 L192 40 L142 72 Z" fill="#b9dcf5"/>
+    <path d="M60 110 C60 68 86 44 120 44 C154 44 180 68 180 110 C180 148 170 170 150 184 L146 212 L120 194 L94 212 L90 184 C70 170 60 148 60 110 Z" fill="#e6f4ff"/>
+    <path d="M70 112 L92 124 L74 138 Z" fill="#c7e3f7"/><path d="M170 112 L148 124 L166 138 Z" fill="#c7e3f7"/>
+    <ellipse cx="100" cy="126" rx="10" ry="8" fill="#4aa3d8"/><ellipse cx="140" cy="126" rx="10" ry="8" fill="#4aa3d8"/>
+    <circle cx="100" cy="126" r="4" fill="#17324a"/><circle cx="140" cy="126" r="4" fill="#17324a"/>
+    <path d="M104 158 Q120 168 136 158" stroke="#6fa8cc" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M112 170 L120 182 L128 170 Z" fill="#ffffff"/>
+  </symbol>
+  <symbol id="enemyIceKnight" viewBox="0 0 240 240">
+    <path d="M62 210 C54 154 74 110 120 104 C166 110 186 154 178 210 Z" fill="#4f8fc4"/>
+    <path d="M56 210 L70 148 L170 148 L184 210 Z" fill="#7fb8e6"/>
+    <path d="M86 104 L86 68 C86 44 104 30 120 30 C136 30 154 44 154 68 L154 104 Z" fill="#cfe9ff"/>
+    <path d="M102 96 L102 74 L138 74 L138 96 Z" fill="#17324a"/>
+    <ellipse cx="112" cy="86" rx="6" ry="4" fill="#9ef0ff"/><ellipse cx="128" cy="86" rx="6" ry="4" fill="#9ef0ff"/>
+    <path d="M120 30 L120 10 M104 40 L92 18 M136 40 L148 18" stroke="#e8fbff" stroke-width="5" stroke-linecap="round"/>
+    <path d="M178 150 L204 84 L214 88 L190 158 Z" fill="#d7f2ff"/><path d="M180 150 L200 170 L192 180 L172 160 Z" fill="#8d6b45"/>
+    <path d="M84 148 L120 128 L156 148" stroke="#cfe9ff" stroke-width="5" fill="none"/>
+  </symbol>
+  <symbol id="enemyFrostMage" viewBox="0 0 240 240">
+    <path d="M62 210 C54 154 72 110 120 102 C168 110 186 154 178 210 Z" fill="#356b9e"/>
+    <path d="M84 112 C76 64 96 34 120 34 C144 34 164 64 156 112 Z" fill="#7fb8e6"/>
+    <path d="M94 96 C100 82 110 76 120 76 C130 76 140 82 146 96 C136 110 104 110 94 96 Z" fill="#17324a"/>
+    <circle cx="108" cy="92" r="5" fill="#9ef0ff"/><circle cx="132" cy="92" r="5" fill="#9ef0ff"/>
+    <path d="M188 70 L198 70 L194 210 L184 210 Z" fill="#cfe9ff"/>
+    <circle cx="194" cy="58" r="18" fill="#9ef0ff"/><circle cx="194" cy="58" r="9" fill="#e8fbff"/>
+    <path d="M106 130 L120 148 L134 130" stroke="#bfe9ff" stroke-width="4" fill="none"/>
+  </symbol>
+  <symbol id="enemyFrostDragon" viewBox="0 0 240 240">
+    <path d="M56 122 C22 96 10 54 32 28 C60 52 78 74 94 104 Z" fill="#9fd8f7"/>
+    <path d="M184 122 C218 96 230 54 208 28 C180 52 162 74 146 104 Z" fill="#9fd8f7"/>
+    <path d="M74 210 C64 158 84 116 120 108 C156 116 176 158 166 210 Z" fill="#d7f2ff"/>
+    <path d="M88 112 C90 76 102 48 120 36 C138 48 150 76 152 112 C142 126 98 126 88 112 Z" fill="#bfe9ff"/>
+    <path d="M94 64 L76 34 L106 50 Z" fill="#e8fbff"/><path d="M146 64 L164 34 L134 50 Z" fill="#e8fbff"/>
+    <ellipse cx="104" cy="92" rx="9" ry="7" fill="#1f4e73"/><ellipse cx="136" cy="92" rx="9" ry="7" fill="#1f4e73"/>
+    <circle cx="104" cy="92" r="3" fill="#9ef0ff"/><circle cx="136" cy="92" r="3" fill="#9ef0ff"/>
+    <path d="M108 114 Q120 124 132 114" stroke="#3b7da8" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M106 126 L112 138 L118 126 Z" fill="#fff"/><path d="M122 126 L128 138 L134 126 Z" fill="#fff"/>
+    <path d="M78 176 L50 198 L84 196 Z" fill="#9fd8f7"/><path d="M162 176 L190 198 L156 196 Z" fill="#9fd8f7"/>
+  </symbol>
+  <!-- Floor 5: Shadow -->
+  <symbol id="enemyShadowSkeleton" viewBox="0 0 240 240">
+    <path d="M68 210 C60 164 74 132 102 120 L138 120 C166 132 180 164 172 210 Z" fill="#2d2540"/>
+    <path d="M82 116 C74 72 94 42 120 42 C146 42 166 72 158 116 C144 132 96 132 82 116 Z" fill="#d8d4e8"/>
+    <ellipse cx="102" cy="88" rx="13" ry="15" fill="#1a1428"/><ellipse cx="138" cy="88" rx="13" ry="15" fill="#1a1428"/>
+    <circle cx="102" cy="88" r="6" fill="#b388ff"/><circle cx="138" cy="88" r="6" fill="#b388ff"/>
+    <path d="M114 108 L120 118 L126 108 Z" fill="#1a1428"/>
+    <path d="M106 164 L134 164 M100 188 L140 188" stroke="#a89cc8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M96 120 L64 142 M144 120 L176 142" stroke="#d8d4e8" stroke-width="8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="enemyAbyssMage" viewBox="0 0 240 240">
+    <path d="M62 210 C52 154 72 112 120 104 C168 112 188 154 178 210 Z" fill="#2a1d44"/>
+    <path d="M82 114 C72 66 94 34 120 34 C146 34 168 66 158 114 Z" fill="#4a2f7a"/>
+    <path d="M94 98 C100 82 110 76 120 76 C130 76 140 82 146 98 C136 112 104 112 94 98 Z" fill="#0e081c"/>
+    <circle cx="108" cy="93" r="5" fill="#d18cff"/><circle cx="132" cy="93" r="5" fill="#d18cff"/>
+    <path d="M188 66 L198 66 L194 210 L184 210 Z" fill="#6f4f9a"/>
+    <circle cx="194" cy="54" r="20" fill="#7b3fe4"/><circle cx="194" cy="54" r="11" fill="#d18cff"/><circle cx="194" cy="54" r="4" fill="#fff"/>
+  </symbol>
+  <symbol id="enemyShadowAssassin" viewBox="0 0 240 240">
+    <path d="M58 210 C50 160 68 116 120 106 C172 116 190 160 182 210 Z" fill="#1f1a2e"/>
+    <path d="M84 112 C78 68 96 38 120 38 C144 38 162 68 156 112 Z" fill="#352c52"/>
+    <path d="M90 108 C98 96 108 92 120 92 C132 92 142 96 150 108 C136 120 104 120 90 108 Z" fill="#0e0a18"/>
+    <ellipse cx="108" cy="104" rx="7" ry="4" fill="#ff4d7a"/><ellipse cx="132" cy="104" rx="7" ry="4" fill="#ff4d7a"/>
+    <path d="M76 150 L44 194 L66 198 L94 164 Z" fill="#7a86a8"/>
+    <path d="M164 150 L196 194 L174 198 L146 164 Z" fill="#7a86a8"/>
+    <path d="M120 140 L128 166 L120 190 L112 166 Z" fill="#4a3d75"/>
+  </symbol>
+  <symbol id="enemyVoidHound" viewBox="0 0 240 240">
+    <path d="M66 100 L52 42 L100 74 Z" fill="#3a2d5c"/><path d="M174 100 L188 42 L140 74 Z" fill="#3a2d5c"/>
+    <path d="M62 116 C62 72 88 48 120 48 C152 48 178 72 178 116 C178 154 166 176 148 190 L144 212 L120 198 L96 212 L92 190 C74 176 62 154 62 116 Z" fill="#2a2140"/>
+    <path d="M78 112 C90 102 100 102 104 112 C100 130 86 138 76 130 Z" fill="#4a3a72"/>
+    <path d="M162 112 C150 102 140 102 136 112 C140 130 154 138 164 130 Z" fill="#4a3a72"/>
+    <ellipse cx="102" cy="126" rx="9" ry="7" fill="#c77dff"/><ellipse cx="138" cy="126" rx="9" ry="7" fill="#c77dff"/>
+    <circle cx="102" cy="126" r="4" fill="#120a1e"/><circle cx="138" cy="126" r="4" fill="#120a1e"/>
+    <path d="M106 158 Q120 170 134 158" stroke="#c77dff" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M112 170 L120 184 L128 170 Z" fill="#e8d6ff"/>
+    <path d="M50 156 Q34 176 46 198 M190 156 Q206 176 194 198" stroke="#7b3fe4" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="enemyVoidColossus" viewBox="0 0 240 240">
+    <path d="M48 212 L42 132 L76 78 L164 78 L198 132 L192 212 Z" fill="#241b3a"/>
+    <path d="M76 78 L164 78 L188 118 L52 118 Z" fill="#392b5c"/>
+    <path d="M64 128 L98 152 L86 190 L56 170 Z" fill="#4a3a72"/>
+    <path d="M176 128 L142 152 L154 190 L184 170 Z" fill="#4a3a72"/>
+    <circle cx="120" cy="148" r="27" fill="#7b3fe4"/><circle cx="120" cy="148" r="14" fill="#e0b3ff"/>
+    <circle cx="96" cy="102" r="10" fill="#d18cff"/><circle cx="144" cy="102" r="10" fill="#d18cff"/>
+    <path d="M92 84 L80 56 L104 74 L120 44 L136 74 L160 56 L148 84 Z" fill="#6f4f9a"/>
+    <circle cx="80" cy="56" r="5" fill="#e0b3ff"/><circle cx="120" cy="44" r="6" fill="#e0b3ff"/><circle cx="160" cy="56" r="5" fill="#e0b3ff"/>
+    <path d="M90 194 L114 184 M150 184 L174 194" stroke="#7b3fe4" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
 </svg>
 
 <div class="wrap">
   <header>
-    <div class="logo">frieze<small>分數練習 · 小五至小六</small></div>
+    <div class="logo">frieze<small>分數與面積練習 · 小五至小六</small></div>
     <div class="hud">
       <div class="chip" title="連對次數"><span class="fire" id="fire">🔥</span> <b id="streak">0</b></div>
       <div class="chip" title="總準確率">🎯 <b id="acc">–</b></div>
@@ -856,6 +1118,43 @@
     </div>
 
     <div class="card">
+      <div class="section-title"><span class="dot"></span>📐 面積公式</div>
+      <div class="grid">
+        <div class="term"><b>長方形</b><p>面積 = 長 × 闊<br>例：8 × 5 = 40 cm²</p>
+          <div class="area-fig"><svg viewBox="0 0 260 150" role="img" aria-label="長方形示意圖"><rect x="75" y="24" width="125" height="78" rx="3" fill="#e3f2fd" stroke="#1976d2" stroke-width="3"/><text x="137.5" y="132" text-anchor="middle" font-size="16" font-weight="800" fill="#263238" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">長 8 cm</text><text x="66" y="72" text-anchor="end" font-size="16" font-weight="800" fill="#263238" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">闊 5 cm</text></svg></div></div>
+        <div class="term"><b>正方形</b><p>面積 = 邊長 × 邊長<br>例：6 × 6 = 36 cm²</p>
+          <div class="area-fig"><svg viewBox="0 0 260 150" role="img" aria-label="正方形示意圖"><rect x="85" y="22" width="90" height="90" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/><text x="130" y="136" text-anchor="middle" font-size="16" font-weight="800" fill="#263238" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">邊長 6 cm</text><text x="76" y="74" text-anchor="end" font-size="16" font-weight="800" fill="#263238" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">6 cm</text></svg></div></div>
+        <div class="term"><b>平行四邊形</b><p>面積 = 底 × 高（高要垂直底，不是斜邊）<br>例：12 × 7 = 84 cm²</p>
+          <div class="area-fig"><svg viewBox="0 0 260 155" role="img" aria-label="平行四邊形示意圖"><polygon points="55,122 160,122 190,38 85,38" fill="#fff3e0" stroke="#e65100" stroke-width="3" stroke-linejoin="round"/><line x1="85" y1="38" x2="85" y2="122" stroke="#455a64" stroke-width="2.4" stroke-dasharray="6 4"/><path d="M 98 122 L 98 109 L 85 109" fill="none" stroke="#455a64" stroke-width="2"/><text x="108" y="148" text-anchor="middle" font-size="16" font-weight="800" fill="#263238" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">底 12 cm</text><text x="94" y="88" text-anchor="start" font-size="16" font-weight="800" fill="#263238" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">高 7 cm</text></svg></div></div>
+        <div class="term"><b>梯形</b><p>面積 = (上底 + 下底) × 高 ÷ 2<br>例：(4 + 8) × 5 ÷ 2 = 30 cm²</p>
+          <div class="area-fig"><svg viewBox="0 0 260 155" role="img" aria-label="梯形示意圖"><polygon points="45,122 205,122 155,40 95,40" fill="#fce4ec" stroke="#c2185b" stroke-width="3" stroke-linejoin="round"/><line x1="95" y1="40" x2="95" y2="122" stroke="#455a64" stroke-width="2.4" stroke-dasharray="6 4"/><path d="M 108 122 L 108 109 L 95 109" fill="none" stroke="#455a64" stroke-width="2"/><text x="125" y="27" text-anchor="middle" font-size="16" font-weight="800" fill="#263238" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">上底 4 cm</text><text x="125" y="148" text-anchor="middle" font-size="16" font-weight="800" fill="#263238" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">下底 8 cm</text><text x="104" y="88" text-anchor="start" font-size="16" font-weight="800" fill="#263238" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">高 5 cm</text></svg></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title"><span class="dot"></span>🔄 由面積反推邊長</div>
+      <div class="grid">
+        <div class="term"><b>長方形</b><p>長 = 面積 ÷ 闊；闊 = 面積 ÷ 長<br>例：40 ÷ 5 = 8 cm</p>
+          <div class="area-fig"><svg viewBox="0 0 260 150" role="img" aria-label="長方形反推邊長"><rect x="75" y="24" width="125" height="78" rx="3" fill="#e3f2fd" stroke="#1976d2" stroke-width="3"/><text x="137.5" y="69" text-anchor="middle" font-size="14" font-weight="800" fill="#1565c0" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">面積 40 cm²</text><text x="137.5" y="132" text-anchor="middle" font-size="16" font-weight="800" fill="#c62828" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">長 ? cm</text><text x="66" y="72" text-anchor="end" font-size="16" font-weight="800" fill="#263238" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">闊 5 cm</text></svg></div></div>
+        <div class="term"><b>正方形</b><p>邊長 = 自乘等於面積的數<br>例：49 cm² → 7 cm</p>
+          <div class="area-fig"><svg viewBox="0 0 260 150" role="img" aria-label="正方形反推邊長"><rect x="85" y="22" width="90" height="90" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/><text x="130" y="65" text-anchor="middle" font-size="14" font-weight="800" fill="#1b5e20" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">面積 49 cm²</text><text x="130" y="136" text-anchor="middle" font-size="16" font-weight="800" fill="#c62828" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">邊長 ? cm</text></svg></div></div>
+        <div class="term"><b>平行四邊形</b><p>底 = 面積 ÷ 高；高 = 面積 ÷ 底<br>例：84 ÷ 12 = 7 cm</p>
+          <div class="area-fig"><svg viewBox="0 0 260 155" role="img" aria-label="平行四邊形反推高"><polygon points="55,122 160,122 190,38 85,38" fill="#fff3e0" stroke="#e65100" stroke-width="3" stroke-linejoin="round"/><line x1="85" y1="38" x2="85" y2="122" stroke="#455a64" stroke-width="2.4" stroke-dasharray="6 4"/><path d="M 98 122 L 98 109 L 85 109" fill="none" stroke="#455a64" stroke-width="2"/><text x="108" y="148" text-anchor="middle" font-size="16" font-weight="800" fill="#263238" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">底 12 cm</text><text x="94" y="88" text-anchor="start" font-size="16" font-weight="800" fill="#c62828" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">高 ?</text><text x="205" y="23" text-anchor="middle" font-size="13" font-weight="800" fill="#bf360c" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">面積 84 cm²</text></svg></div></div>
+        <div class="term"><b>梯形</b><p>高 = 面積 × 2 ÷ (上底 + 下底)<br>下底 = 面積 × 2 ÷ 高 − 上底<br>例：30 × 2 ÷ 12 = 5 cm</p>
+          <div class="area-fig"><svg viewBox="0 0 260 155" role="img" aria-label="梯形反推高"><polygon points="45,122 205,122 155,40 95,40" fill="#fce4ec" stroke="#c2185b" stroke-width="3" stroke-linejoin="round"/><line x1="95" y1="40" x2="95" y2="122" stroke="#455a64" stroke-width="2.4" stroke-dasharray="6 4"/><path d="M 108 122 L 108 109 L 95 109" fill="none" stroke="#455a64" stroke-width="2"/><text x="125" y="27" text-anchor="middle" font-size="16" font-weight="800" fill="#263238" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">上底 4 cm</text><text x="125" y="148" text-anchor="middle" font-size="16" font-weight="800" fill="#263238" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">下底 8 cm</text><text x="104" y="88" text-anchor="start" font-size="16" font-weight="800" fill="#c62828" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">高 ?</text><text x="205" y="23" text-anchor="middle" font-size="13" font-weight="800" fill="#ad1457" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">面積 30 cm²</text></svg></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title"><span class="dot"></span>✂️ 組合圖形</div>
+      <div class="grid">
+        <div class="term"><b>陰影面積</b><p>大圖形面積 − 挖去部分面積<br>例：14 × 9 − 5 × 4 = 106 cm²</p>
+          <div class="area-fig"><svg viewBox="0 0 300 190" role="img" aria-label="組合圖形減法示意圖"><rect x="70" y="40" width="165" height="102" rx="3" fill="#dbeafe" stroke="#1565c0" stroke-width="3.2"/><rect x="180" y="40" width="55" height="44" fill="#ffffff" stroke="#d84315" stroke-width="3" stroke-dasharray="7 4"/><text x="207.5" y="61" text-anchor="middle" font-size="14" font-weight="800" fill="#bf360c" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">5 cm</text><text x="207.5" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="#bf360c" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">4 cm</text><text x="207.5" y="27" text-anchor="middle" font-size="14" font-weight="800" fill="#bf360c" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">✂ 挖去</text><text x="152.5" y="167" text-anchor="middle" font-size="16" font-weight="800" fill="#263238" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">長 14 cm</text><text x="61" y="97" text-anchor="end" font-size="16" font-weight="800" fill="#263238" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">闊 9 cm</text><text x="96" y="126" text-anchor="middle" font-size="14" font-weight="800" fill="#1565c0" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">陰影</text></svg></div></div>
+        <div class="term"><b>💡 單位</b><p>長度用 cm／m；面積用 cm²／m²<br>高要垂直底，不要用斜邊</p></div>
+      </div>
+    </div>
+
+    <div class="card">
       <div class="section-title"><span class="dot"></span>快捷技巧</div>
       <div class="grid">
         <div class="term"><b>⚡ 乘前先約分</b><p>乘法時先交叉約簡，數字更小、算得更快。</p></div>
@@ -869,7 +1168,7 @@
   <!-- ============ PRACTICE ============ -->
   <section class="practice hidden" id="pracSec">
     <div class="card" id="startCard" style="text-align:center;">
-      <p class="intro">🚀 開始練習：每局 3 題。<br>✍️ 動手練習：每局 5 題，先在紙上寫步驟再作答，仲有「揀正確步驟」題！<br>♾️ 無限模式：無限咁練落去！</p>
+      <p class="intro">🚀 開始練習：每局 5 題（3 題分數＋2 題面積，面積題答啱有額外 🪙 +3 獎勵）。<br>✍️ 動手練習：每局 5 題，先在紙上寫步驟再作答，仲有「揀正確步驟」同面積題！<br>♾️ 無限模式：無限咁練落去！</p>
       <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:4px;">
         <button class="btn" id="startBtn" style="font-size:19px; padding:17px 30px;">🚀 開始練習</button>
         <button class="btn ghost" id="handsonBtn" style="font-size:19px; padding:17px 30px;">✍️ 動手練習</button>
@@ -977,7 +1276,7 @@
   <!-- ============ PVE ============ -->
   <section class="pve hidden" id="pveSec">
     <div class="card" id="pveHub">
-      <div class="section-title"><span class="dot"></span>⚔️ 對戰</div>
+      <div class="section-title"><span class="dot"></span>🗼 對戰 · 100 層浮空塔</div>
       <div class="pve-top">
         <div class="pve-char">
           <svg viewBox="0 0 240 240"><use id="pveCharUse" href="#uxieSymbol" xlink:href="#uxieSymbol" width="100%" height="100%"/></svg>
@@ -987,19 +1286,16 @@
           <div class="pve-line">出戰夥伴：<b id="pveCharName">Uxie</b>　Lv.<b id="pveLevel">1</b></div>
           <div class="bar"><div class="fill xp" id="pveXpBar"></div></div>
           <div class="pve-small" id="pveXpText">XP 0 / 100</div>
-          <div class="pve-line">最高生存波數：<b id="pveBestWave">0</b></div>
+          <div class="pve-line">目前所在：第 <b id="pveCurFloor">1</b> 層 · 已開放 <b id="pveFloorCount">5</b> / 100 層</div>
         </div>
       </div>
-      <div class="pve-modes">
-        <div class="pve-mode">
-          <div class="pm-title">🏆 回合制關卡</div>
-          <div class="pm-desc">逐關打敗敵人，過關攞金幣同 XP！</div>
+      <div class="tower-wrap">
+        <div class="tower-map" id="pveTowerMap"></div>
+        <div class="tower-side">
+          <div id="pveFloorHead"></div>
+          <div class="facc"><div class="faccfill" id="pveFloorAccFill"></div><div class="faccthresh"></div></div>
+          <div class="floor-acc-note" id="pveFloorAccNote"></div>
           <div class="pve-stages" id="pveStages"></div>
-        </div>
-        <div class="pve-mode">
-          <div class="pm-title">♾️ 無限生存</div>
-          <div class="pm-desc">答啱攻擊、答錯被打；撐得越耐，金幣越多！</div>
-          <button class="btn" id="pveEndlessBtn">⚔️ 開始生存</button>
         </div>
       </div>
     </div>
@@ -1007,6 +1303,7 @@
     <div class="card hidden" id="pveBattle">
       <div class="pve-battlehead">
         <span class="qnum" id="pveRoundInfo"></span>
+        <div class="pve-timer hidden" id="pveTimer"><span id="pveTimerText">⏱ 00:00</span><div class="pve-timer-track"><div id="pveTimerBar"></div></div></div>
         <button class="exitbtn" id="pveQuitBtn">✖ 退出對戰</button>
       </div>
       <div class="pve-weapon" id="pveWeaponInfo"></div>
@@ -1086,7 +1383,7 @@
           <option value="all">全部結果</option>
           <option value="correct">✓ 正確</option>
           <option value="wrong">✗ 答錯</option>
-          <option value="minor">△ 未約簡／最後一步</option>
+          <option value="minor">△ 部分正確／未約簡</option>
         </select>
         <button class="btn ghost devbtn" id="histClear">🗑 清空歷史</button>
       </div>
@@ -1140,7 +1437,7 @@
   </div>
   <div class="flash" id="flash"></div>
   <div class="msg" id="celebMsg">
-    <div id="celebTitle">三題全對！</div>
+    <div id="celebTitle">五題全對！</div>
     <div class="sub" id="celebSub">你係分數小天才！</div>
     <button class="again" id="celebAgain">太棒了！</button>
   </div>
@@ -1168,7 +1465,17 @@ function fracHTML(n,d){
   out+='<span class="frac"><span class="num">'+an+'</span><span class="den">'+sd+'</span></span>';
   return out;
 }
-function fracFrom(f){ return f.raw ? fracRawHTML(f.n, f.d) : fracHTML(f.n, f.d); }
+function fracFrom(f){
+  if(f.raw) return fracRawHTML(f.n, f.d);
+  if(f.disp==='improper') return fracImproperHTML(f.n, f.d);
+  return fracHTML(f.n, f.d);
+}
+// Reduced fraction shown as improper (e.g. 13/6 stays 13/6, not 2 1/6)
+function fracImproperHTML(n,d){
+  const s=simplify(n,d);
+  if(s.d===1) return String(s.n);
+  return '<span class="frac"><span class="num">'+s.n+'</span><span class="den">'+s.d+'</span></span>';
+}
 // Raw (no-simplify) fraction — used for the "forgot to simplify" distractor
 function fracRawHTML(n,d){
   if(d===1) return String(n);
@@ -1238,11 +1545,49 @@ mascotAnim('float');
 const DIFF_CN = {easy:'簡單', medium:'中等', hard:'困難'};
 const DIFF_BADGE = {easy:'easy', medium:'med', hard:'hard'};
 
-function buildOpts(cs, un){
-  const skey=f=>{ const s=simplify(f.n,f.d); return s.n+'/'+s.d; };
-  const arr=[cs];
-  const has=f=>arr.some(x=>skey(x)===skey(f));
-  if(un && !sameF(cs,un)) arr.push({n:un.n, d:un.d, raw:true});
+function skeyF(f){ const s=simplify(f.n,f.d); return s.n+'/'+s.d; }
+function fracMistakes(type,a,b,cs,un){
+  const list=[];
+  if(un && !sameF(cs,un)) list.push({n:un.n,d:un.d,score:0.9,tag:'simplify',why:'忘記約簡到最簡分數'});
+  if(type==='add'||type==='sub'){
+    const n=type==='add'?(a.n+b.n):Math.max(1,Math.abs(a.n-b.n));
+    const d=type==='add'?(a.d+b.d):Math.max(1,Math.abs(a.d-b.d)||1);
+    list.push({n,d,score:0.4,tag:'den_added',why:type==='add'?'分母直接相加，忘記先通分':'分子減分子、分母減分母，忘記先通分'});
+  } else if(type==='mul'){
+    list.push({n:a.n+b.n,d:a.d+b.d,score:0.3,tag:'used_add',why:'乘法時把分子分母相加，應該分子×分子、分母×分母'});
+  } else if(type==='div'){
+    list.push({n:a.n*b.n,d:a.d*b.d,score:0.5,tag:'forgot_reciprocal',why:'除以分數時忘記把除數倒轉相乘'});
+    list.push({n:a.n+b.n,d:a.d+b.d,score:0.25,tag:'used_add',why:'除法時把數字相加，應該乘以倒數'});
+  }
+  if(a.n>a.d || b.n>b.d){
+    list.push({n:cs.n+cs.d,d:cs.d,score:0.45,tag:'mixed_convert',why:'帶分數化假分數時計錯（應該是整數×分母＋分子）'});
+  }
+  return list;
+}
+function buildOpts(cs, mistakes, un){
+  const entries=[{f:cs, score:1, tag:'correct', why:''}];
+  const seen={}; seen[skeyF(cs)]=true;
+  let partialCount=0;
+  const add=(f,score,tag,why,raw)=>{
+    if(!f || f.n<=0 || f.d<=0) return false;
+    const k=skeyF(f);
+    if(seen[k]) return false;
+    if(score>0 && score<1 && partialCount>=2) return false;
+    seen[k]=true;
+    const obj = raw ? {n:f.n, d:f.d, raw:true} : {n:f.n, d:f.d};
+    entries.push({f:obj, score:score, tag:tag, why:why});
+    if(score>0 && score<1) partialCount++;
+    return true;
+  };
+  if(un) add(un,0.9,'simplify','忘記約簡到最簡分數',true);
+  (mistakes||[]).forEach(m=>{
+    if(entries.length>=4) return;
+    if(m.score>0 && m.score<1 && partialCount>=2) return;
+    add(m,m.score,m.tag,m.why, m.raw);
+  });
+  if(partialCount===0){
+    add({n:cs.n+1,d:cs.d},0.15,'near_miss','計算時相差少許，再檢查步驟');
+  }
   const cands=[
     {n:cs.n+1,d:cs.d},
     {n:Math.max(1,cs.n-1),d:cs.d},
@@ -1254,14 +1599,20 @@ function buildOpts(cs, un){
   ];
   shuffle(cands);
   for(const w of cands){
-    if(arr.length>=4) break;
+    if(entries.length>=4) break;
     if(w.n<=0||w.d<=0||w.n>=w.d*6) continue;
-    if(!has(w)) arr.push(w);
+    if(!seen[skeyF(w)]){ seen[skeyF(w)]=true; entries.push({f:w,score:0,tag:'wrong',why:'再檢查計算方法'}); }
   }
   let k=1;
-  while(arr.length<4){ const w={n:cs.n+k,d:cs.d}; k++; if(!has(w)) arr.push(w); }
-  shuffle(arr);
-  return { options:arr, correctIndex:arr.indexOf(cs), minorIndex: arr.findIndex(o=>o.raw===true) };
+  while(entries.length<4){ const w={n:cs.n+k,d:cs.d}; k++; if(!seen[skeyF(w)]){ seen[skeyF(w)]=true; entries.push({f:w,score:0,tag:'wrong',why:'再檢查計算方法'}); } }
+  shuffle(entries);
+  return {
+    options:entries.map(e=>e.f),
+    optMeta:entries.map(e=>({score:e.score,tag:e.tag,why:e.why})),
+    correctIndex:entries.findIndex(e=>e.score===1),
+    minorIndex:entries.findIndex(e=>e.tag==='simplify'),
+    minorLastIndex:-1
+  };
 }
 
 function makeQuestion(diff, excludeCompare){
@@ -1277,6 +1628,10 @@ function makeQuestion(diff, excludeCompare){
     const ra=randOperand(diff), rb=randOperand(diff);
     a=simplify(ra.n, ra.d);
     b=simplify(rb.n, rb.d);
+    if(ra.kind) a.kind=ra.kind;
+    if(rb.kind) b.kind=rb.kind;
+    if(ra.disp) a.disp=ra.disp;
+    if(rb.disp) b.disp=rb.disp;
   }
   let resN, resD;
   if(type==='add'){ resN=a.n*b.d + b.n*a.d; resD=a.d*b.d; }
@@ -1290,7 +1645,8 @@ function makeQuestion(diff, excludeCompare){
   if(resN<=0||resD<=0) return makeQuestion(diff, excludeCompare);
   const un={n:resN,d:resD};
   const cs=simplify(resN,resD);
-  const built=buildOpts(cs, sameF(cs,un)?null:un);
+  const mistakes=fracMistakes(type,a,b,cs,un);
+  const built=buildOpts(cs, mistakes, sameF(cs,un)?null:un);
   if(cs.n<=0||cs.d<=0||a.n<=0||a.d<=0||b.n<=0||b.d<=0) return makeQuestion(diff, excludeCompare);
   if(built.options.some(o=> typeof o!=='string' && (o.n<=0||o.d<=0))) return makeQuestion(diff, excludeCompare);
   const syms={add:'+',sub:'−',mul:'×',div:'÷'};
@@ -1298,24 +1654,32 @@ function makeQuestion(diff, excludeCompare){
     type, diff,
     prompt: fracFrom(a)+'<span class="op">'+syms[type]+'</span>'+fracFrom(b),
     a, b,
-    options: built.options, correctIndex: built.correctIndex, minorIndex: built.minorIndex,
+    options: built.options, optMeta: built.optMeta,
+    correctIndex: built.correctIndex, minorIndex: built.minorIndex, minorLastIndex:-1,
+    typedMistakes: mistakes,
     correct: cs
   };
 }
 
 function randOperand(diff){
   if(diff==='easy'){
-    const d=rnd(2,10), n=rnd(1,d-1); return {n,d};
+    const d=rnd(2,10), n=rnd(1,d-1); return {n,d,kind:'proper'};
   }
   if(diff==='medium'){
-    return randProper();
+    const r=Math.random();
+    if(r<0.60){ const d=rnd(4,16), n=rnd(1,d-1); return {n,d,kind:'proper'}; }
+    if(r<0.85){ const w=rnd(1,2), d=rnd(4,12), n=rnd(1,d-1); return {n:w*d+n, d, kind:'mixed'}; }
+    let d=rnd(3,10), n=rnd(d+1, 2*d); while(n%d===0) n++;
+    return {n, d, kind:'improper', disp:(Math.random()<0.5?'improper':undefined)};
   }
-  if(Math.random()<0.6){
-    const w=rnd(1,3), d=rnd(2,8), n=rnd(1,d-1); return {n:w*d+n, d};
-  }
-  const d=rnd(2,9), n=rnd(d, d*2); return {n,d};
+  // hard: bigger mixed numbers (whole 2-5), improper up to ~3x denominator, larger proper
+  const r=Math.random();
+  if(r<0.20){ const d=rnd(6,16), n=rnd(1,d-1); return {n,d,kind:'proper'}; }
+  if(r<0.65){ const w=rnd(2,5), d=rnd(4,12), n=rnd(1,d-1); return {n:w*d+n, d, kind:'mixed'}; }
+  let d=rnd(4,12), n=rnd(Math.floor(d*1.5)+1, 3*d); while(n%d===0) n++;
+  return {n, d, kind:'improper', disp:(Math.random()<0.6?'improper':undefined)};
 }
-function randProper(){ const d=rnd(2,12), n=rnd(1,d-1); return {n,d}; }
+function randProper(){ const d=rnd(2,12), n=rnd(1,d-1); return {n,d,kind:'proper'}; }
 
 function closeEnough(a,b,thr){
   const va=a.n/a.d, vb=b.n/b.d;
@@ -1341,55 +1705,57 @@ function makeCompare(diff){
       } while(guard<100 && (d1===d2 || gcd(n,d1)>1 || gcd(n,d2)>1));
       a={n,d:d1}; b={n,d:d2};
     }
-  } else if(diff==='medium'){
-    // different denominators, close values; occasional equivalent-fraction tie (shown unsimplified)
-    const ad=rnd(4,12);
-    a=simplify(rnd(Math.max(1,Math.round(ad*0.3)), ad-1), ad);
-    if(Math.random()<0.12){
-      const k=rnd(2,3);
-      b={n:a.n*k, d:a.d*k, raw:true};
-    } else {
-      let guard=0;
-      do{
-        const va=a.n/a.d;
-        let bd=rnd(3,16);
-        if(bd===a.d) bd = (bd>=16? bd-1 : bd+1);
-        const delta=[-1,0,1][rnd(0,2)];
-        let bn=Math.round(va*bd)+delta;
-        if(bn<1) bn=1;
-        if(bn>=bd) bn=bd-1;
-        b=simplify(bn,bd);
-        guard++;
-      } while(guard<120 && (a.d===b.d || a.n*b.d===b.n*a.d || !closeEnough(a,b,0.12)));
-    }
   } else {
-    // hard: mixed / improper fractions, larger denominators, close values, occasional tie
-    const ad=rnd(3,10);
-    a=simplify(rnd(ad, ad*3), ad);
-    if(Math.random()<0.15){
+    // medium & hard: mixed numbers / improper fractions, close values, occasional equivalent tie
+    const hard=(diff==='hard');
+    a=null;
+    for(let t=0;t<150;t++){
+      const ra=randOperand(diff);
+      const cand=simplify(ra.n,ra.d);
+      if(ra.kind) cand.kind=ra.kind;
+      if(ra.disp) cand.disp=ra.disp;
+      const v=cand.n/cand.d;
+      if(hard ? (v>=0.6 && v<=5.5) : (v>=0.25 && v<=3)){ a=cand; break; }
+    }
+    if(!a){ const ra=randOperand(diff); a=simplify(ra.n,ra.d); if(ra.kind)a.kind=ra.kind; if(ra.disp)a.disp=ra.disp; }
+    if(Math.random()<(hard?0.15:0.12)){
       const k=rnd(2,3);
       b={n:a.n*k, d:a.d*k, raw:true};
     } else {
-      let guard=0;
-      do{
+      let done=false;
+      for(let t=0;t<220 && !done;t++){
         const va=a.n/a.d;
-        let bd=rnd(3,14);
-        if(bd===a.d) bd = (bd>=14? bd-1 : bd+1);
-        const delta=[-1,1,-2,2][rnd(0,3)];
+        let bd=hard?rnd(4,14):rnd(3,16);
+        if(bd===a.d) bd=(bd>=14 ? bd-1 : bd+1);
+        if(bd===a.d) continue;
+        const delta=hard?[-1,1,-2,2][rnd(0,3)]:[-1,0,1][rnd(0,2)];
         let bn=Math.round(va*bd)+delta;
         if(bn<1) bn=1;
-        b=simplify(bn,bd);
-        guard++;
-      } while(guard<140 && (a.d===b.d || a.n*b.d===b.n*a.d || !closeEnough(a,b,0.10)));
+        if(hard && bn>bd*6) continue;
+        const candB=simplify(bn,bd);
+        if(candB.d===a.d) continue;
+        if(a.n*candB.d===candB.n*a.d) continue;
+        if(!closeEnough(a,candB, hard?0.08:0.12)) continue;
+        if(candB.n>candB.d && Math.random()<0.45) candB.disp='improper';
+        b=candB; done=true;
+      }
+      if(!done){ b=simplify(a.n*2+1, a.d*2); }
     }
   }
   const cmp=a.n*b.d - b.n*a.d;
   const correct = cmp>0?'&gt;':(cmp<0?'&lt;':'=');
   const opts=['&lt;','&gt;','='];
+  const tie=(cmp===0);
+  const optMeta=opts.map(o=>{
+    if(o===correct) return {score:1,tag:'correct',why:''};
+    if(tie) return {score:0.35,tag:'equivalent_tie',why:'等值分數寫法不同，數值其實相同（化簡後再比較）'};
+    if(o==='=') return {score:0.3,tag:'assumed_equal',why:'兩個分數大小不同，不能當作相等（可交叉相乘比較）'};
+    return {score:0.15,tag:'reversed_compare',why:'比較方向反了，試試交叉相乘再比較'};
+  });
   return {
     type:'compare', diff,
     prompt: fracFrom(a)+'<span class="op">?</span>'+fracFrom(b),
-    a,b, options:opts, correctIndex:opts.indexOf(correct), minorIndex:-1, correct
+    a,b, options:opts, optMeta, correctIndex:opts.indexOf(correct), minorIndex:-1, minorLastIndex:-1, correct
   };
 }
 
@@ -1397,8 +1763,12 @@ function makeCompare(diff){
 function stepPair(type,diff){
   let last=null;
   for(let t=0;t<250;t++){
-    let a=randOperand(diff), b=randOperand(diff);
-    a=simplify(a.n,a.d); b=simplify(b.n,b.d);
+    const ra=randOperand(diff), rb=randOperand(diff);
+    let a=simplify(ra.n,ra.d), b=simplify(rb.n,rb.d);
+    if(ra.kind) a.kind=ra.kind;
+    if(rb.kind) b.kind=rb.kind;
+    if(ra.disp) a.disp=ra.disp;
+    if(rb.disp) b.disp=rb.disp;
     if(type==='sub'){
       const na=a.n*b.d, nb=b.n*a.d;
       if(na<nb){ const tmp=a; a=b; b=tmp; }
@@ -1433,6 +1803,45 @@ function makeStepNext(diff){
   const F=fracFrom;
   const syms={add:'+',sub:'−',mul:'×',div:'÷'};
   let correctOpt, simpOpt, wrongOpt, expr;
+  // Mixed-number display: first crucial step is converting them to improper fractions
+  const needsConv=f=>f.n>f.d && f.disp!=='improper';
+  const mixedFs=[];
+  if(needsConv(a)) mixedFs.push(a);
+  if(needsConv(b) && !mixedFs.some(f=>f.n===b.n && f.d===b.d)) mixedFs.push(b);
+  const convParts=mixedFs.map(f=>fracHTML(f.n,f.d)+' = '+fracExact(f.n,f.d));
+  if(convParts.length){
+    const convOpt='帶分數化假分數：'+convParts.join('，');
+    const wrongs=[];
+    const addWrong=str=>{
+      if(wrongs.length<2 && str!==convOpt && !wrongs.includes(str)) wrongs.push(str);
+    };
+    const f0=mixedFs[0];
+    const f1=mixedFs[1]||mixedFs[0];
+    const w0=Math.floor(f0.n/f0.d), w1=Math.floor(f1.n/f1.d);
+    addWrong('帶分數化假分數：'+fracHTML(f0.n,f0.d)+' = '+fracExact(f0.n+w0, f0.d)+(f1!==f0?('，'+fracHTML(f1.n,f1.d)+' = '+fracExact(f1.n+f1.d, f1.d)):''));
+    addWrong('帶分數化假分數：'+fracHTML(f0.n,f0.d)+' = '+fracExact(f0.n+f0.d, f0.d));
+    let k=1;
+    while(wrongs.length<2){
+      addWrong('帶分數化假分數：'+fracHTML(f1.n,f1.d)+' = '+fracExact(f1.n+w1+k, f1.d));
+      k++;
+    }
+    const items=[
+      {tag:'correct', html:convOpt, score:1, why:''},
+      {tag:'wrong_convert', html:wrongs[0], score:0.45, why:'帶分數化假分數時計錯（應該是整數×分母＋分子）'},
+      {tag:'wrong', html:wrongs[1], score:0, why:'轉換方法不正確'}
+    ];
+    shuffle(items);
+    return {
+      type:'step', stepKind:'next', diff,
+      prompt:'<div class="step-title">選出正確的下一步</div><div class="step-expr">'+F(a)+'<span class="op">'+syms[type]+'</span>'+F(b)+'</div>',
+      options:items.map(o=>o.html),
+      optMeta:items.map(o=>({score:o.score,tag:o.tag,why:o.why})),
+      correctIndex:items.findIndex(o=>o.tag==='correct'),
+      minorIndex:-1, minorLastIndex:-1,
+      correct:convOpt,
+      a,b
+    };
+  }
   if(type==='mul'||type==='div'){
     const R = type==='div' ? {n:b.d, d:b.n} : b;
     const c=cancelPair(a,R);
@@ -1473,16 +1882,21 @@ function makeStepNext(diff){
     if(used.includes(wrongOpt)) wrongOpt='= '+fracExact(wN+3,wD+1);
     expr=fracExact(a.n,a.d)+'<span class="op">'+syms[type]+'</span>'+fracExact(b.n,b.d)+' = '+fracExact(p.n1,p.L)+'<span class="op">'+syms[type]+'</span>'+fracExact(p.n2,p.L);
   }
+  let wrongWhy;
+  if(type==='mul') wrongWhy='分子相加係常見錯誤，應該分子×分子、分母×分母';
+  else if(type==='div') wrongWhy='忘記倒轉除數係常見錯誤，除以分數要乘以倒數';
+  else wrongWhy='分母直接相加減係常見錯誤，應該先通分再加減';
   const items=[
-    {tag:'correct', html:correctOpt},
-    {tag:'simplify', html:simpOpt},
-    {tag:'wrong', html:wrongOpt}
+    {tag:'correct', html:correctOpt, score:1, why:''},
+    {tag:'simplify', html:simpOpt, score:0.85, why:'呢一步方向啱，但唔係最關鍵嘅下一步（記得先約簡／化假分數）'},
+    {tag:'common_mistake', html:wrongOpt, score:0.3, why:wrongWhy}
   ];
   shuffle(items);
   return {
     type:'step', stepKind:'next', diff,
     prompt:'<div class="step-title">選出正確的下一步</div><div class="step-expr">'+expr+'</div>',
     options:items.map(o=>o.html),
+    optMeta:items.map(o=>({score:o.score,tag:o.tag,why:o.why})),
     correctIndex:items.findIndex(o=>o.tag==='correct'),
     minorIndex:items.findIndex(o=>o.tag==='simplify'),
     minorLastIndex:-1,
@@ -1496,7 +1910,23 @@ function makeStepSpot(diff){
   const p=stepPair(type,diff);
   const a=p.a,b=p.b,resN=p.resN,resD=p.resD,cs=p.cs;
   const F=fracFrom;
-  let lines;
+  let lines=[];
+  const needsConv=f=>f.n>f.d && f.disp!=='improper';
+  const convParts=[];
+  if(needsConv(a)) convParts.push(fracHTML(a.n,a.d)+' = '+fracExact(a.n,a.d));
+  if(needsConv(b)) convParts.push(fracHTML(b.n,b.d)+' = '+fracExact(b.n,b.d));
+  if(convParts.length){
+    const badOf=f=>{
+      const w=Math.floor(f.n/f.d);
+      const bn=f.n+w;
+      return fracHTML(f.n,f.d)+' = '+fracExact(bn+(bn===f.n?1:0), f.d);
+    };
+    const badF=needsConv(a)?a:(needsConv(b)?b:a);
+    lines.push({
+      ok:'帶分數化假分數：'+convParts.join('，'),
+      bad:'帶分數化假分數：'+badOf(badF)
+    });
+  }
   if(type==='mul'||type==='div'){
     // teach simplifying / cross-cancelling BEFORE multiplying — only the crucial steps
     const R = type==='div' ? {n:b.d, d:b.n} : b;
@@ -1504,39 +1934,42 @@ function makeStepSpot(diff){
     const A=c.A, B=c.B;
     const finalN=A.n*B.n, finalD=A.d*B.d;
     if(type==='mul'){
-      lines=[
+      lines.push(
         {ok:'先交叉約簡：'+fracExact(a.n,a.d)+' × '+fracExact(b.n,b.d)+' = '+fracExact(A.n,A.d)+' × '+fracExact(B.n,B.d), bad:null},
         {ok:'分子相乘：'+A.n+' × '+B.n+' = '+finalN, bad:'分子相乘：'+A.n+' × '+B.n+' = '+(finalN+1)},
         {ok:'分母相乘：'+A.d+' × '+B.d+' = '+finalD, bad:'分母相乘：'+A.d+' × '+B.d+' = '+(finalD+1)}
-      ];
+      );
     } else {
-      lines=[
+      lines.push(
         {ok:'除以一個數 = 乘它的倒數：'+fracExact(a.n,a.d)+' ÷ '+fracExact(b.n,b.d)+' = '+fracExact(a.n,a.d)+' × '+fracExact(R.n,R.d), bad:null},
         {ok:'先交叉約簡：'+fracExact(a.n,a.d)+' × '+fracExact(R.n,R.d)+' = '+fracExact(A.n,A.d)+' × '+fracExact(B.n,B.d), bad:'先交叉約簡：'+fracExact(a.n,a.d)+' × '+fracExact(R.n,R.d)+' = '+fracExact(A.n+1,A.d)+' × '+fracExact(B.n,B.d)},
         {ok:'分子、分母相乘：'+fracExact(A.n,A.d)+' × '+fracExact(B.n,B.d)+' = '+fracExact(finalN,finalD), bad:'分子、分母相乘：'+fracExact(A.n,A.d)+' × '+fracExact(B.n,B.d)+' = '+fracExact(finalN+1,finalD)}
-      ];
+      );
     }
   } else {
     const sym = type==='add' ? ' + ' : ' − ';
     const word = type==='add' ? '相加' : '相減';
     const common = fracExact(p.n1,p.L)+sym+fracExact(p.n2,p.L);
-    lines=[
+    lines.push(
       {ok:'通分：'+fracExact(a.n,a.d)+' = '+fracExact(p.n1,p.L)+'，'+fracExact(b.n,b.d)+' = '+fracExact(p.n2,p.L),
        bad:'通分：'+fracExact(a.n,a.d)+' = '+fracExact(p.n1+1,p.L)+'，'+fracExact(b.n,b.d)+' = '+fracExact(p.n2,p.L)},
       {ok:word+'：'+common+' = '+fracExact(resN,p.L), bad:word+'：'+common+' = '+fracExact(resN+1,p.L)},
       {ok:'約簡：'+fracExact(resN,p.L)+' = '+F(cs), bad:'約簡：'+fracExact(resN,p.L)+' = '+fracExact(cs.n+1,cs.d)}
-    ];
+    );
   }
   const idxs=[];
   lines.forEach((l,i)=>{ if(l.bad && l.bad!==l.ok) idxs.push(i); });
   const ci=idxs[rnd(0,idxs.length-1)];
   const options=lines.map((l,i)=> i===ci ? l.bad : l.ok);
+  const optMeta=options.map((o,i)=> i===ci
+    ? {score:1,tag:'correct',why:''}
+    : {score:0.15,tag:'valid_step',why:'呢一步本身係正確嘅，要再搵出真正錯咗嘅一步'});
   const syms={add:'+',sub:'−',mul:'×',div:'÷'};
-  const expr=fracExact(a.n,a.d)+'<span class="op">'+syms[type]+'</span>'+fracExact(b.n,b.d);
+  const expr=F(a)+'<span class="op">'+syms[type]+'</span>'+F(b);
   return {
     type:'step', stepKind:'spot', diff,
     prompt:'<div class="step-title">找出錯的步驟</div><div class="step-expr">'+expr+'</div>',
-    options, correctIndex:ci, minorIndex:-1, minorLastIndex:-1,
+    options, optMeta, correctIndex:ci, minorIndex:-1, minorLastIndex:-1,
     correct:options[ci],
     a,b
   };
@@ -1544,9 +1977,344 @@ function makeStepSpot(diff){
 
 function makeHandsonMC(diff){
   const r=Math.random();
-  if(r<0.30) return makeCompare(diff);
-  if(r<0.65) return makeStepNext(diff);
+  if(r<0.25) return makeAreaQuestion(diff);
+  if(r<0.55) return makeCompare(diff);
+  if(r<0.80) return makeStepNext(diff);
   return makeStepSpot(diff);
+}
+
+/* ============================ Area questions (primary geometry) ============================ */
+const AREA_STYLE={
+  rect:{fill:'#e3f2fd', stroke:'#1976d2', accent:'#1565c0'},
+  square:{fill:'#e8f5e9', stroke:'#2e7d32', accent:'#1b5e20'},
+  para:{fill:'#fff3e0', stroke:'#e65100', accent:'#bf360c'},
+  trap:{fill:'#fce4ec', stroke:'#c2185b', accent:'#ad1457'},
+  outer:{fill:'#dbeafe', stroke:'#1565c0', accent:'#0d47a1'},
+  cutout:{fill:'#ffffff', stroke:'#d84315', accent:'#bf360c'}
+};
+function figText(x,y,txt,anchor,size,fill){
+  const col = fill || (String(txt).indexOf('?')>=0 ? '#c62828' : '#263238');
+  const fs = size || 18;
+  const halo = Math.max(3.2, fs*0.24).toFixed(1);
+  return '<text x="'+Number(x).toFixed(1)+'" y="'+Number(y).toFixed(1)+'" text-anchor="'+(anchor||'middle')+'" font-size="'+fs+'" font-weight="800" fill="'+col+'" stroke="#ffffff" stroke-width="'+halo+'" paint-order="stroke" stroke-linejoin="round" font-family="-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif">'+txt+'</text>';
+}
+function figSvg(inner, lbl, vbW, vbH){
+  return '<div class="area-fig"><svg viewBox="0 0 '+(vbW||340)+' '+(vbH||200)+'" role="img" aria-label="'+lbl+'">'+inner+'</svg></div>';
+}
+function figRect(w,h,o,kind){
+  const st=AREA_STYLE[kind||'rect']||AREA_STYLE.rect;
+  const maxW=180, maxH=105;
+  const sc=Math.min(maxW/w, maxH/h);
+  const rw=Math.max(30, w*sc), rh=Math.max(24, h*sc);
+  const x=(340-rw)/2+12, y=44+(maxH-rh)/2;
+  let s='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+rw.toFixed(1)+'" height="'+rh.toFixed(1)+'" rx="3" fill="'+st.fill+'" stroke="'+st.stroke+'" stroke-width="3.5"/>';
+  s+=figText(x+rw/2, y+rh+25, o.bottom);
+  s+=figText(x-10, y+rh/2+6, o.left, 'end');
+  return figSvg(s, o.aria||'長方形');
+}
+function figPara(b,h,o){
+  const st=AREA_STYLE.para;
+  const maxB=155, maxH=95;
+  const sc=Math.min(maxB/b, maxH/h);
+  const bw=Math.max(40,b*sc), hh=Math.max(28,h*sc), skew=Math.min(34, 20+hh*0.16);
+  const yb=160, yt=yb-hh;
+  const x0=(340-bw-skew)/2;
+  const pts=[[x0,yb],[x0+bw,yb],[x0+bw+skew,yt],[x0+skew,yt]].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  let s='<polygon points="'+pts+'" fill="'+st.fill+'" stroke="'+st.stroke+'" stroke-width="3.5" stroke-linejoin="round"/>';
+  s+='<line x1="'+(x0+skew).toFixed(1)+'" y1="'+yt.toFixed(1)+'" x2="'+(x0+skew).toFixed(1)+'" y2="'+yb.toFixed(1)+'" stroke="#455a64" stroke-width="2.6" stroke-dasharray="7 5"/>';
+  s+='<path d="M '+(x0+skew+13).toFixed(1)+' '+yb.toFixed(1)+' L '+(x0+skew+13).toFixed(1)+' '+(yb-13).toFixed(1)+' L '+(x0+skew).toFixed(1)+' '+(yb-13).toFixed(1)+'" fill="none" stroke="#455a64" stroke-width="2.2"/>';
+  s+=figText(x0+bw/2, yb+25, o.base);
+  s+=figText(x0+skew+18, (yt+yb)/2+6, o.height, 'start');
+  return figSvg(s, o.aria||'平行四邊形');
+}
+function figTrap(a,b,h,o){
+  const st=AREA_STYLE.trap;
+  const maxB=175, maxH=94;
+  const sc=Math.min(maxB/b, maxH/h);
+  const bw=Math.max(45,b*sc), aw=Math.max(18,a*sc), hh=Math.max(28,h*sc);
+  const yb=160, yt=yb-hh;
+  const x0=(340-bw)/2, topX=x0+(bw-aw)/2;
+  const pts=[[x0,yb],[x0+bw,yb],[topX+aw,yt],[topX,yt]].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  let s='<polygon points="'+pts+'" fill="'+st.fill+'" stroke="'+st.stroke+'" stroke-width="3.5" stroke-linejoin="round"/>';
+  s+='<line x1="'+topX.toFixed(1)+'" y1="'+yt.toFixed(1)+'" x2="'+topX.toFixed(1)+'" y2="'+yb.toFixed(1)+'" stroke="#455a64" stroke-width="2.6" stroke-dasharray="7 5"/>';
+  s+='<path d="M '+(topX+13).toFixed(1)+' '+yb.toFixed(1)+' L '+(topX+13).toFixed(1)+' '+(yb-13).toFixed(1)+' L '+topX.toFixed(1)+' '+(yb-13).toFixed(1)+'" fill="none" stroke="#455a64" stroke-width="2.2"/>';
+  s+=figText(topX+aw/2, yt-12, o.top);
+  s+=figText(x0+bw/2, yb+25, o.bottom);
+  s+=figText(topX+18, (yt+yb)/2+6, o.height, 'start');
+  return figSvg(s, o.aria||'梯形');
+}
+function figComposite(o,c,aria,unit){
+  const u=unit||'cm';
+  const outer=AREA_STYLE.outer, hole=AREA_STYLE.cutout;
+  const vbW=380, vbH=235;
+  const maxW=210, maxH=118;
+  const sc=Math.min(maxW/o.w, maxH/o.h);
+  const ow=o.w*sc, oh=o.h*sc;
+  const x0=(vbW-ow)/2, y0=54+(maxH-oh)/2;
+  let s='<rect x="'+x0.toFixed(1)+'" y="'+y0.toFixed(1)+'" width="'+ow.toFixed(1)+'" height="'+oh.toFixed(1)+'" rx="3" fill="'+outer.fill+'" stroke="'+outer.stroke+'" stroke-width="3.8"/>';
+  s+=figText(x0+ow/2, y0+oh+27, '長 '+o.w+' '+u);
+  s+=figText(x0-10, y0+oh/2+6, '闊 '+o.h+' '+u, 'end');
+  if(c.shape==='rect'||c.shape==='square'){
+    const cw=c.w*sc, ch=(c.shape==='square'?c.w:c.h)*sc;
+    const cx=x0+ow-cw, cy=y0;
+    s+='<rect x="'+cx.toFixed(1)+'" y="'+cy.toFixed(1)+'" width="'+cw.toFixed(1)+'" height="'+ch.toFixed(1)+'" fill="'+hole.fill+'" stroke="'+hole.stroke+'" stroke-width="3.4" stroke-dasharray="7 4"/>';
+    s+=figText(cx+cw/2, cy-20, '✂ 挖去', 'middle', 14, hole.accent);
+    if(c.shape==='square'){
+      s+=figText(cx+cw/2, cy+ch/2+5, '邊長 '+c.w+' '+u, 'middle', 14, hole.accent);
+    } else {
+      s+=figText(cx+cw/2, cy+ch/2-3, '長 '+c.w+' '+u, 'middle', 14, hole.accent);
+      s+=figText(cx+cw/2, cy+ch/2+15, '闊 '+c.h+' '+u, 'middle', 14, hole.accent);
+    }
+  } else if(c.shape==='para'){
+    const bw=c.b*sc, hh=c.h*sc, skew=Math.min(28, 16+hh*0.16);
+    const bx=x0+(ow-bw-skew)/2;
+    const yb=y0+oh/2+hh/2, yt=yb-hh;
+    const pts=[[bx,yb],[bx+bw,yb],[bx+bw+skew,yt],[bx+skew,yt]].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    s+='<polygon points="'+pts+'" fill="'+hole.fill+'" stroke="'+hole.stroke+'" stroke-width="3.4" stroke-dasharray="7 4" stroke-linejoin="round"/>';
+    s+='<line x1="'+(bx+skew).toFixed(1)+'" y1="'+yt.toFixed(1)+'" x2="'+(bx+skew).toFixed(1)+'" y2="'+yb.toFixed(1)+'" stroke="#455a64" stroke-width="2.2" stroke-dasharray="6 4"/>';
+    s+=figText(bx+bw/2, yb+18, '底 '+c.b+' '+u, 'middle', 14, hole.accent);
+    s+=figText(bx+skew+8, (yt+yb)/2+5, '高 '+c.h+' '+u, 'start', 14, hole.accent);
+    s+=figText(bx+bw/2, yt-7, '✂ 挖去', 'middle', 13, hole.accent);
+  } else if(c.shape==='trap'){
+    const bw=c.b*sc, aw=c.a*sc, hh=c.h*sc;
+    const bx=x0+(ow-bw)/2;
+    const yb=y0+oh/2+hh/2, yt=yb-hh;
+    const topX=bx+(bw-aw)/2;
+    const pts=[[bx,yb],[bx+bw,yb],[topX+aw,yt],[topX,yt]].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    s+='<polygon points="'+pts+'" fill="'+hole.fill+'" stroke="'+hole.stroke+'" stroke-width="3.4" stroke-dasharray="7 4" stroke-linejoin="round"/>';
+    s+='<line x1="'+topX.toFixed(1)+'" y1="'+yt.toFixed(1)+'" x2="'+topX.toFixed(1)+'" y2="'+yb.toFixed(1)+'" stroke="#455a64" stroke-width="2.2" stroke-dasharray="6 4"/>';
+    s+=figText(topX+aw/2, yt-7, '上底 '+c.a+' '+u, 'middle', 14, hole.accent);
+    s+=figText(bx+bw/2, yb+17, '下底 '+c.b+' '+u, 'middle', 14, hole.accent);
+    s+=figText(topX+7, (yt+yb)/2+5, '高 '+c.h+' '+u, 'start', 14, hole.accent);
+  }
+  return figSvg(s, aria||'組合圖形', vbW, vbH);
+}
+function areaMC(correct, mistakes, unit, extraCands){
+  const seen={}; seen[correct]=true;
+  const entries=[{v:correct, score:1, tag:'correct', why:''}];
+  let partialCount=0;
+  (mistakes||[]).forEach(m=>{
+    if(entries.length>=3 || partialCount>=2) return;
+    if(Number.isInteger(m.v) && m.v>0 && m.v!==correct && !seen[m.v]){
+      seen[m.v]=true;
+      const sc=(typeof m.score==='number')?m.score:0.4;
+      entries.push({v:m.v, score:sc, tag:m.tag||'common_mistake', why:m.why||'常見錯誤：再檢查計算方法'});
+      if(sc>0 && sc<1) partialCount++;
+    }
+  });
+  if(partialCount===0){
+    let v=correct+1; while(seen[v]) v++;
+    seen[v]=true;
+    entries.push({v, score:0.15, tag:'near_miss', why:'計算時相差少許，再檢查步驟'});
+  }
+  for(const c of (extraCands||[])){
+    if(entries.length>=4) break;
+    if(Number.isInteger(c) && c>0 && !seen[c]){ seen[c]=true; entries.push({v:c, score:0, tag:'wrong', why:'再檢查計算方法'}); }
+  }
+  let k=1;
+  while(entries.length<4){ const v=correct+k; if(!seen[v]){ seen[v]=true; entries.push({v, score:0, tag:'wrong', why:'再檢查計算方法'}); } k++; }
+  shuffle(entries);
+  return {
+    options:entries.map(e=>e.v+' '+unit),
+    optMeta:entries.map(e=>({score:e.score,tag:e.tag,why:e.why})),
+    correctIndex:entries.findIndex(e=>e.score===1)
+  };
+}
+function makeAreaQuestion(diff){
+  const unit = Math.random()<0.75 ? 'cm' : 'm';
+  const u2 = unit==='cm' ? 'cm²' : 'm²';
+  let svg, text, mc, areaKind, shape;
+  if(diff==='easy'){
+    const r=Math.random();
+    if(r<0.35){
+      let w=rnd(3,12), h=rnd(2,9); while(w===h) h=rnd(2,9);
+      const area=w*h;
+      svg=figRect(w,h,{bottom:'長 '+w+' '+unit,left:'闊 '+h+' '+unit,aria:'長方形'},'rect');
+      text='長方形長 '+w+' '+unit+'、闊 '+h+' '+unit+'，面積是多少？';
+      mc=areaMC(area,[
+        {v:2*(w+h), score:0.25, tag:'perimeter', why:'混淆了周界（長+闊）×2 與面積'},
+        {v:w+h, score:0.2, tag:'added_sides', why:'只把長和闊相加，忘記相乘'},
+        {v:area+w, score:0.15, tag:'near_miss', why:'計算時多加了長，再檢查步驟'}
+      ], u2, [area-h, area+h, area+w*h]);
+      areaKind='direct'; shape='rect';
+    } else if(r<0.60){
+      const s=rnd(3,12), area=s*s;
+      svg=figRect(s,s,{bottom:'邊長 '+s+' '+unit,left:s+' '+unit,aria:'正方形'},'square');
+      text='正方形邊長 '+s+' '+unit+'，面積是多少？';
+      mc=areaMC(area,[
+        {v:4*s, score:0.25, tag:'perimeter', why:'混淆了正方形周界（邊長×4）與面積'},
+        {v:2*s, score:0.2, tag:'added_sides', why:'只把兩條邊相加，忘記邊長×邊長'},
+        {v:area+s, score:0.15, tag:'near_miss', why:'計算時多加了邊長，再檢查步驟'}
+      ], u2, [area-s, area+2*s, s*s+1]);
+      areaKind='direct'; shape='square';
+    } else if(r<0.82){
+      let w=rnd(3,12), h=rnd(2,9); while(w===h) h=rnd(2,9);
+      const area=w*h, findLen=Math.random()<0.5;
+      const known=findLen?h:w, ans=findLen?w:h;
+      svg=figRect(w,h, findLen
+        ? {bottom:'長 ? '+unit, left:'闊 '+known+' '+unit, aria:'長方形'}
+        : {bottom:'長 '+known+' '+unit, left:'闊 ? '+unit, aria:'長方形'}, 'rect');
+      text=findLen
+        ? ('長方形面積 '+area+' '+u2+'、闊 '+known+' '+unit+'，長是多少？')
+        : ('長方形面積 '+area+' '+u2+'、長 '+known+' '+unit+'，闊是多少？');
+      mc=areaMC(ans,[
+        {v:area+known, score:0.35, tag:'wrong_inverse', why:'用了加法，應該用面積÷已知邊長'},
+        {v:area-known, score:0.3, tag:'wrong_inverse', why:'用了減法，應該用面積÷已知邊長'},
+        {v:area*known, score:0.25, tag:'wrong_inverse', why:'用了乘法，應該用面積÷已知邊長'}
+      ], unit, [known+2, Math.round(area/known), area+1]);
+      areaKind='inverse'; shape='rect';
+    } else {
+      const s=rnd(3,12), area=s*s;
+      svg=figRect(s,s,{bottom:'邊長 ? '+unit,left:'? '+unit,aria:'正方形'},'square');
+      text='正方形面積 '+area+' '+u2+'，邊長是多少？';
+      mc=areaMC(s,[
+        {v:area*2, score:0.3, tag:'wrong_inverse', why:'面積要開方，不是乘以 2'},
+        {v:2*s, score:0.2, tag:'perimeter', why:'用了周界的一半，不是邊長'},
+        {v:area-s, score:0.15, tag:'wrong_inverse', why:'應該找哪個數自乘等於面積'}
+      ], unit, [area-s, area+s, s*s+1, s+1]);
+      areaKind='inverse'; shape='square';
+    }
+  } else if(diff==='medium'){
+    const r=Math.random();
+    if(r<0.34){
+      const b=rnd(4,15), h=rnd(3,10), area=b*h;
+      svg=figPara(b,h,{base:'底 '+b+' '+unit,height:'高 '+h+' '+unit,aria:'平行四邊形'});
+      text='平行四邊形底 '+b+' '+unit+'、高 '+h+' '+unit+'，面積是多少？';
+      mc=areaMC(area,[
+        {v:Math.round(b*h/2), score:0.45, tag:'half_area', why:'誤把平行四邊形當成三角形，多除了 2'},
+        {v:b*(h+1), score:0.2, tag:'near_miss', why:'高用錯了數字，再檢查高是否垂直於底'},
+        {v:area+b, score:0.15, tag:'near_miss', why:'計算時多加了底，再檢查步驟'}
+      ], u2, [b+h, (b+1)*h, area-h]);
+      areaKind='direct'; shape='para';
+    } else if(r<0.54){
+      const b=rnd(4,15), h=rnd(3,10), area=b*h, findH=Math.random()<0.5;
+      if(findH){
+        svg=figPara(b,h,{base:'底 '+b+' '+unit,height:'高 ? '+unit,aria:'平行四邊形'});
+        text='平行四邊形面積 '+area+' '+u2+'、底 '+b+' '+unit+'，高是多少？';
+        mc=areaMC(h,[
+          {v:area-b, score:0.35, tag:'wrong_inverse', why:'用了減法，應該用面積÷底'},
+          {v:area+b, score:0.2, tag:'wrong_inverse', why:'用了加法，應該用面積÷底'},
+          {v:area*2, score:0.2, tag:'wrong_inverse', why:'用了乘法，應該用面積÷底'}
+        ], unit, [b, b*2, area-b]);
+      } else {
+        svg=figPara(b,h,{base:'底 ? '+unit,height:'高 '+h+' '+unit,aria:'平行四邊形'});
+        text='平行四邊形面積 '+area+' '+u2+'、高 '+h+' '+unit+'，底是多少？';
+        mc=areaMC(b,[
+          {v:area-h, score:0.35, tag:'wrong_inverse', why:'用了減法，應該用面積÷高'},
+          {v:area+h, score:0.2, tag:'wrong_inverse', why:'用了加法，應該用面積÷高'},
+          {v:area*2, score:0.2, tag:'wrong_inverse', why:'用了乘法，應該用面積÷高'}
+        ], unit, [h, h*2, area-h]);
+      }
+      areaKind='inverse'; shape='para';
+    } else if(r<0.80){
+      let a=rnd(2,8), b=rnd(a+1,13), h=rnd(3,10);
+      if(((a+b)%2===1) && (h%2===1)) h++;
+      const area=(a+b)*h/2;
+      svg=figTrap(a,b,h,{top:'上底 '+a+' '+unit,bottom:'下底 '+b+' '+unit,height:'高 '+h+' '+unit,aria:'梯形'});
+      text='梯形上底 '+a+' '+unit+'、下底 '+b+' '+unit+'、高 '+h+' '+unit+'，面積是多少？';
+      mc=areaMC(area,[
+        {v:(a+b)*h, score:0.55, tag:'forgot_half', why:'忘記梯形面積公式要 ÷2'},
+        {v:Math.round(a*b*h/2), score:0.25, tag:'wrong_operands', why:'梯形應該用（上底＋下底），不是上底×下底'},
+        {v:area+h, score:0.15, tag:'near_miss', why:'計算時多加了高，再檢查步驟'}
+      ], u2, [area-h, a+b+h, area+a]);
+      areaKind='direct'; shape='trap';
+    } else {
+      let a=rnd(2,7), b=rnd(a+1,12), h=rnd(3,9);
+      if(((a+b)%2===1) && (h%2===1)) h++;
+      const area=(a+b)*h/2;
+      if(Math.random()<0.5){
+        svg=figTrap(a,b,h,{top:'上底 '+a+' '+unit,bottom:'下底 '+b+' '+unit,height:'高 ? '+unit,aria:'梯形'});
+        text='梯形面積 '+area+' '+u2+'、上底 '+a+' '+unit+'、下底 '+b+' '+unit+'，高是多少？';
+        mc=areaMC(h,[
+          {v:area/(a+b), score:0.4, tag:'forgot_times2', why:'忘記把面積 ×2 才除以（上底＋下底）'},
+          {v:area-(a+b), score:0.3, tag:'subtracted', why:'用了減法，應該用面積×2÷（上底＋下底）'},
+          {v:area+a+b, score:0.2, tag:'added', why:'把面積與上下底相加，應該相除'}
+        ], unit, [h+1, h-1, a+b, h*2]);
+      } else {
+        svg=figTrap(a,b,h,{top:'上底 '+a+' '+unit,bottom:'下底 ? '+unit,height:'高 '+h+' '+unit,aria:'梯形'});
+        text='梯形面積 '+area+' '+u2+'、上底 '+a+' '+unit+'、高 '+h+' '+unit+'，下底是多少？';
+        mc=areaMC(b,[
+          {v:Math.round(area/h)-a, score:0.35, tag:'forgot_times2', why:'忘記把面積 ×2 再除以高'},
+          {v:a+h, score:0.25, tag:'added', why:'把上底和高相加，應該先 ×2 ÷ 高 再減上底'},
+          {v:area-h-a, score:0.2, tag:'subtracted', why:'沒有先將面積 ×2 ÷ 高，再減上底'}
+        ], unit, [b+h, b-a, Math.round(area/h)+a]);
+      }
+      areaKind='inverse'; shape='trap';
+    }
+  } else {
+    const r=Math.random();
+    if(r<0.72){
+      let ow=rnd(15,22), oh=rnd(12,18); while(ow===oh) oh=rnd(12,18);
+      const kinds=['rect','square','para','trap'];
+      const kind=kinds[rnd(0,kinds.length-1)];
+      let c, cutArea, cutText;
+      if(kind==='rect'){
+        const cw=rnd(3, Math.min(8, Math.floor(ow/2)));
+        const ch=rnd(2, Math.min(6, Math.floor(oh/2)));
+        c={shape:'rect',w:cw,h:ch}; cutArea=cw*ch;
+        cutText='在角落挖去一個長 '+cw+' '+unit+'、闊 '+ch+' '+unit+' 的長方形';
+      } else if(kind==='square'){
+        const s=rnd(2, Math.min(6, Math.floor(ow/2), Math.floor(oh/2)));
+        c={shape:'square',w:s}; cutArea=s*s;
+        cutText='在角落挖去一個邊長 '+s+' '+unit+' 的正方形';
+      } else if(kind==='para'){
+        const cb=rnd(4, Math.min(10, ow-8));
+        const ch=rnd(2, Math.min(6, oh-6));
+        c={shape:'para',b:cb,h:ch}; cutArea=cb*ch;
+        cutText='中間挖去一個底 '+cb+' '+unit+'、高 '+ch+' '+unit+' 的平行四邊形';
+      } else {
+        const cb=rnd(5, Math.min(10, ow-8));
+        const ca=rnd(2, cb-1);
+        let ch=rnd(2, Math.min(5, oh-6));
+        if(((ca+cb)%2===1) && (ch%2===1)) ch++;
+        c={shape:'trap',a:ca,b:cb,h:ch}; cutArea=(ca+cb)*ch/2;
+        cutText='中間挖去一個上底 '+ca+' '+unit+'、下底 '+cb+' '+unit+'、高 '+ch+' '+unit+' 的梯形';
+      }
+      const outerArea=ow*oh, ans=outerArea-cutArea;
+      svg=figComposite({w:ow,h:oh}, c, '組合圖形', unit);
+      text='長方形長 '+ow+' '+unit+'、闊 '+oh+' '+unit+'，'+cutText+'，陰影部分的面積是多少？';
+      mc=areaMC(ans,[
+        {v:outerArea, score:0.4, tag:'forgot_subtract', why:'忘記減去挖去部分的面積'},
+        {v:cutArea, score:0.25, tag:'only_cutout', why:'只計算了挖去部分，不是陰影面積'},
+        {v:outerArea+cutArea, score:0.2, tag:'added_cutout', why:'把挖去部分加了上去，應該相減'}
+      ], u2, [ans+ow, ans-oh, outerArea-cutArea+1]);
+      areaKind='composite'; shape='composite';
+    } else {
+      let a=rnd(3,9), b=rnd(a+1,14), h=rnd(4,10);
+      if(((a+b)%2===1) && (h%2===1)) h++;
+      const area=(a+b)*h/2;
+      if(Math.random()<0.5){
+        svg=figTrap(a,b,h,{top:'上底 '+a+' '+unit,bottom:'下底 '+b+' '+unit,height:'高 ? '+unit,aria:'梯形'});
+        text='梯形面積 '+area+' '+u2+'、上底 '+a+' '+unit+'、下底 '+b+' '+unit+'，高是多少？';
+        mc=areaMC(h,[
+          {v:area/(a+b), score:0.4, tag:'forgot_times2', why:'忘記把面積 ×2 才除以（上底＋下底）'},
+          {v:area-(a+b), score:0.3, tag:'subtracted', why:'用了減法，應該用面積×2÷（上底＋下底）'},
+          {v:area+a+b, score:0.2, tag:'added', why:'把面積與上下底相加，應該相除'}
+        ], unit, [h+1, h-1, a+b, h*2]);
+      } else {
+        svg=figTrap(a,b,h,{top:'上底 '+a+' '+unit,bottom:'下底 ? '+unit,height:'高 '+h+' '+unit,aria:'梯形'});
+        text='梯形面積 '+area+' '+u2+'、上底 '+a+' '+unit+'、高 '+h+' '+unit+'，下底是多少？';
+        mc=areaMC(b,[
+          {v:Math.round(area/h)-a, score:0.35, tag:'forgot_times2', why:'忘記把面積 ×2 再除以高'},
+          {v:a+h, score:0.25, tag:'added', why:'把上底和高相加，應該先 ×2 ÷ 高 再減上底'},
+          {v:area-h-a, score:0.2, tag:'subtracted', why:'沒有先將面積 ×2 ÷ 高，再減上底'}
+        ], unit, [b+h, b-a, Math.round(area/h)+a]);
+      }
+      areaKind='inverse'; shape='trap';
+    }
+  }
+  return {
+    type:'area', areaKind, shape, diff,
+    prompt:'<div class="area-wrap">'+svg+'<div class="area-qtext">'+text+'</div></div>',
+    a:null, b:null,
+    options:mc.options, optMeta:mc.optMeta, correctIndex:mc.correctIndex,
+    minorIndex:-1, minorLastIndex:-1,
+    correct:mc.options[mc.correctIndex]
+  };
+}
+function makeAnyQuestion(diff){
+  if(Math.random()<0.25) return makeAreaQuestion(diff);
+  return makeQuestion(diff);
 }
 
 /* ============================ Storage (+ local accounts namespace) ============================ */
@@ -1562,7 +2330,15 @@ function save(k,v){ try{ localStorage.setItem(storeKey(k),JSON.stringify(v)); }c
 function removeKey(k){ try{ localStorage.removeItem(storeKey(k)); }catch(e){} }
 function getBank(){ return load('frieze_bank',[]); }
 function setBank(b){ save('frieze_bank',b); }
-function getStats(){ return load('frieze_stats',{sessions:0,correct:0,total:0,streak:0,best:0}); }
+function getStats(){
+  const s=load('frieze_stats',{sessions:0,correct:0,total:0,streak:0,best:0});
+  if(typeof s.points!=='number') s.points=s.correct||0;
+  if(typeof s.correct!=='number') s.correct=0;
+  if(typeof s.total!=='number') s.total=0;
+  if(typeof s.streak!=='number') s.streak=0;
+  if(typeof s.best!=='number') s.best=0;
+  return s;
+}
 function setStats(s){ save('frieze_stats',s); }
 function dueItems(){ return getBank().filter(x=>Date.now()>=x.nextReview); }
 
@@ -1709,6 +2485,7 @@ function escapeHtml(s){
 function plainText(h){
   if(h==null) return '';
   let s=String(h);
+  s=s.replace(/<svg[\s\S]*?<\/svg>/gi, ' ');
   s=s.replace(/<span class="frac"><span class="num">([^<]*)<\/span><span class="den">([^<]*)<\/span><\/span>/g, ' $1/$2');
   s=s.replace(/<[^>]+>/g,' ');
   s=s.replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ');
@@ -1740,7 +2517,17 @@ function fmtTime(t){
   return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
 }
 function modeLabel(m){ return ({normal:'練習', handson:'動手練習', infinity:'無限模式', review:'錯題複習'})[m]||m||''; }
-function kindLabel(k){ return ({wrong:'答錯', simplify:'未約簡', remind:'未約簡', laststep:'最後一步'})[k]||k||''; }
+function kindLabel(k){
+  return ({
+    wrong:'答錯', partial:'部分正確', simplify:'未約簡', remind:'未約簡', laststep:'最後一步',
+    den_added:'分母直接加減', used_add:'用錯運算', forgot_reciprocal:'忘記倒數', mixed_convert:'帶分數轉換錯誤',
+    perimeter:'周界／面積混淆', added_sides:'只加了邊長', wrong_inverse:'反推用錯運算', half_area:'誤當三角形÷2',
+    forgot_half:'忘記梯形÷2', wrong_operands:'用錯底和高', forgot_times2:'忘記×2', subtracted:'錯用減法',
+    forgot_subtract:'忘記減去挖空', only_cutout:'只算挖空部分', added_cutout:'挖空部分加了', equivalent_tie:'等值分數',
+    assumed_equal:'誤當相等', reversed_compare:'比較方向反轉', forgot_reciprocal_step:'忘記倒數',
+    valid_step:'正確但非錯步驟', common_mistake:'常見錯誤', wrong_convert:'帶分數轉換錯誤'
+  })[k]||k||'';
+}
 function qTypeLabel(q){
   if(!q) return '其他';
   const t=q.type;
@@ -1749,6 +2536,7 @@ function qTypeLabel(q){
   if(t==='mul') return '乘法';
   if(t==='div') return '除法';
   if(t==='compare') return '比較大小';
+  if(t==='area') return '面積';
   if(t==='step'){
     const sk=q.stepKind || ((q.prompt||'').indexOf('找出錯的步驟')>=0 ? 'spot' : 'next');
     return sk==='spot' ? '步驟・找出錯步驟' : '步驟・選正確下一步';
@@ -1802,13 +2590,13 @@ function renderDev(){
 }
 /* ---- history (all answered questions, local) ---- */
 function logHistory(e){
-  const rec={time:Date.now(), mode:e.mode||'', diff:e.diff||'', prompt:e.prompt||'', userAnswer:e.userAnswer||'', correctAnswer:e.correctAnswer||'', result:e.result||'wrong', score:(typeof e.score==='number'?e.score:0)};
+  const rec={time:Date.now(), mode:e.mode||'', diff:e.diff||'', prompt:e.prompt||'', userAnswer:e.userAnswer||'', correctAnswer:e.correctAnswer||'', result:e.result||'wrong', score:(typeof e.score==='number'?e.score:0), tag:e.tag||'', why:e.why||''};
   const hist=load('frieze_history',[]);
   hist.push(rec);
   if(hist.length>300) hist.splice(0, hist.length-300);
   save('frieze_history', hist);
 }
-function resultLabel(r){ return ({correct:'✓ 正確', wrong:'✗ 答錯', simplify:'△ 未約簡', remind:'△ 未約簡', laststep:'△ 最後一步'})[r]||r||''; }
+function resultLabel(r){ return ({correct:'✓ 正確', partial:'△ 部分正確', wrong:'✗ 答錯', simplify:'△ 未約簡', remind:'△ 未約簡', laststep:'△ 最後一步'})[r]||r||''; }
 function resultClass(r){ return r==='correct'?'correct':r==='wrong'?'wrong':'minor'; }
 function renderHistory(){
   const hist=load('frieze_history',[]);
@@ -1822,21 +2610,27 @@ function renderHistory(){
   const modeF=($('#histModeFilter') && $('#histModeFilter').value)||'all';
   const resF=($('#histResultFilter') && $('#histResultFilter').value)||'all';
   const list=hist.filter(e=>(modeF==='all'||e.mode===modeF) &&
-    (resF==='all' || (resF==='minor' ? ['simplify','remind','laststep'].indexOf(e.result)>=0 : e.result===resF)));
+    (resF==='all' || (resF==='minor' ? ['partial','simplify','remind','laststep'].indexOf(e.result)>=0 : e.result===resF)));
   const box=$('#histList');
   if(!box) return;
-  box.innerHTML = list.length ? list.slice().reverse().map(e=>
-    '<div class="histitem '+resultClass(e.result)+'">'+
+  box.innerHTML = list.length ? list.slice().reverse().map(e=>{
+    const badgeTxt = e.result==='partial' ? ('△ 部分正確 '+Math.round((e.score||0)*100)+'%') : resultLabel(e.result);
+    return '<div class="histitem '+resultClass(e.result)+'">'+
       '<div class="hmeta">'+escapeHtml(fmtTime(e.time))+' · '+escapeHtml(modeLabel(e.mode))+(e.diff?' · '+escapeHtml(e.diff):'')+'</div>'+
       '<div class="hq">'+escapeHtml(e.prompt)+'</div>'+
-      '<div class="hans"><span>你的答案：<b class="hbad">'+escapeHtml(e.userAnswer||'—')+'</b></span><span>正確答案：<b class="hgood">'+escapeHtml(e.correctAnswer||'')+'</b></span><span class="hbadge '+resultClass(e.result)+'">'+escapeHtml(resultLabel(e.result))+'</span></div>'+
-    '</div>'
-  ).join('') : '<div class="devempty">（未有歷史紀錄）</div>';
+      '<div class="hans"><span>你的答案：<b class="hbad">'+escapeHtml(e.userAnswer||'—')+'</b></span><span>正確答案：<b class="hgood">'+escapeHtml(e.correctAnswer||'')+'</b></span><span class="hbadge '+resultClass(e.result)+'">'+escapeHtml(badgeTxt)+'</span></div>'+
+      (e.why?'<div class="hwhy">💡 '+escapeHtml(e.why)+'</div>':'')+
+    '</div>';
+  }).join('') : '<div class="devempty">（未有歷史紀錄）</div>';
 }
-function recordResult(correct){
+function recordResult(score){
   const s=getStats();
-  s.total++; if(correct) s.correct++; else s.streak=0;
-  if(correct){ s.streak++; s.best=Math.max(s.best,s.streak); }
+  const pts=Math.max(0, Math.min(1, (typeof score==='number')?score:(score?1:0)));
+  s.total++;
+  s.points=(s.points||0)+pts;
+  if(pts>=0.999) s.correct++;
+  if(pts>=0.8){ s.streak++; s.best=Math.max(s.best||0,s.streak); }
+  else s.streak=0;
   setStats(s); updateHUD();
 }
 let prevStreak=null;
@@ -1848,7 +2642,7 @@ function updateHUD(){
   }
   prevStreak=s.streak;
   $('#streak').textContent=s.streak;
-  $('#acc').textContent = s.total? Math.round(s.correct/s.total*100)+'%' : '–';
+  $('#acc').textContent = s.total? (Math.round((s.points||0)/s.total*1000)/10)+'%' : '–';
   const due=dueItems().length;
   $('#revBadge').textContent = due;
   $('#revBadge').classList.toggle('hidden', due===0);
@@ -2125,7 +2919,7 @@ function updateDots(){
 
 function startSession(){
   mode='normal';
-  session={ qs:[makeQuestion('easy'), makeQuestion('medium'), makeQuestion('hard')], idx:0, results:[] };
+  session={ qs:[makeQuestion('easy'), makeAreaQuestion('easy'), makeQuestion('medium'), makeQuestion('hard'), makeAreaQuestion('hard')], idx:0, results:[] };
   $('#startCard').classList.add('hidden');
   $('#reviewCard').classList.add('hidden');
   $('#qcard').classList.remove('hidden');
@@ -2166,7 +2960,14 @@ function startInfinity(){
 function nextInfinityQuestion(){
   $('#nextrow').classList.add('hidden');
   const diffs=['easy','medium','hard'];
-  const q=makeQuestion(diffs[infCount % 3]);
+  let diff;
+  if(infCount>=30){
+    const late=['hard','hard','medium'];
+    diff=late[(infCount-30)%3];
+  } else {
+    diff=diffs[infCount % 3];
+  }
+  const q=makeAnyQuestion(diff);
   session={ qs:[q], idx:0, results:[] };
   showQuestion();
 }
@@ -2184,12 +2985,12 @@ function resetToIdle(){
 }
 
 function answerMode(q){
-  if(q.type==='step') return 'mc';
+  if(q.type==='step' || q.type==='area') return 'mc';
   if(q.forceAnswer) return q.forceAnswer;
   if(q.type==='compare') return 'compare';
   return q.diff==='easy' ? 'mc' : 'typed';
 }
-function correctStrOf(q){ return (q.type==='compare' || q.type==='step') ? q.correct : fracFrom(q.correct); }
+function correctStrOf(q){ return (q.type==='compare' || q.type==='step' || q.type==='area') ? q.correct : fracFrom(q.correct); }
 
 function showQuestion(){
   const q=session.qs[session.idx];
@@ -2231,25 +3032,37 @@ function enableTyped(on){
 }
 function shakeTyped(){ const t=$('#typedBox'); t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake'); }
 
+function optMetaOf(q,i){
+  if(q && Array.isArray(q.optMeta) && q.optMeta[i]) return q.optMeta[i];
+  if(i===q.correctIndex) return {score:1,tag:'correct',why:''};
+  if(q && i===q.minorLastIndex) return {score:0.8,tag:'laststep',why:'最後一步計錯，方法大致正確'};
+  if(q && i===q.minorIndex) return {score:0.9,tag:'simplify',why:'忘記約簡到最簡分數'};
+  return {score:0,tag:'wrong',why:'再檢查計算方法'};
+}
+function clampScore(v){ return Math.max(0, Math.min(1, (typeof v==='number')?v:0)); }
 function choose(i){
   const q=session.qs[session.idx];
   const btns=[...$('#options').children];
   if(btns.some(b=>b.disabled)) return;
   btns.forEach(b=>b.disabled=true);
-  const isCorrect = i===q.correctIndex;
-  const isMinor = (!isCorrect && i===q.minorIndex);
-  const isMinorLast = (!isCorrect && i===q.minorLastIndex);
-  const score = isCorrect ? 1 : isMinorLast ? 0.8 : isMinor ? 0.9 : 0;
+  const meta=optMetaOf(q,i);
+  const isCorrect = (i===q.correctIndex);
+  const score = isCorrect ? 1 : clampScore(meta.score);
+  const partial = !isCorrect && score>0;
   btns.forEach((b,idx)=>{ if(idx===q.correctIndex) b.classList.add('correct'); });
-  if(!isCorrect) btns[i].classList.add('wrong'); else btns[i].classList.add('pick');
+  if(isCorrect) btns[i].classList.add('pick');
+  else if(partial) btns[i].classList.add('partial');
+  else btns[i].classList.add('wrong');
   const fb=$('#feedback');
   const spot = q.type==='step' && q.stepKind==='spot';
-  if(isCorrect){ fb.textContent='✓ 答啱喇！好勁呀！'; fb.className='feedback ok'; sndCorrect(); mascotAnim('hop'); eyeStarPop(); say(encourage()); }
-  else if(isMinorLast){ fb.innerHTML='△ 差少少！方法啱，最後一步計錯咗～ 正確答案：'+correctStrOf(q); fb.className='feedback minor'; sndCorrect(); mascotAnim('hop'); say('差少少，小心最後一步！'); }
-  else if(isMinor){ fb.innerHTML='△ 計法啱，只係未約簡！最簡答案：'+correctStrOf(q); fb.className='feedback minor'; sndCorrect(); mascotAnim('hop'); say('記得約簡到最簡分數～'); }
+  if(isCorrect){ fb.innerHTML='✓ 答啱喇！好勁呀！'+(q.type==='area'?'　<span style="color:var(--gold);font-weight:800;">🪙 面積獎勵 +3</span>':''); fb.className='feedback ok'; sndCorrect(); mascotAnim('hop'); eyeStarPop(); say(encourage()); }
+  else if(partial){
+    fb.innerHTML='△ 常見錯誤：'+(meta.why||'部分正確')+'<br><b>得 '+Math.round(score*100)+'% 分</b>　正確答案：'+correctStrOf(q);
+    fb.className='feedback minor'; sndCorrect(); mascotAnim('hop'); say('差少少！留意呢個常見錯誤～');
+  }
   else { fb.innerHTML='✗ 唔啱呀，'+(spot?'錯嘅係：':'正確答案係 ')+correctStrOf(q); fb.className='feedback no'; sndWrong(); mascotAnim('sad'); say(warm()); }
   const chosen = typeof q.options[i]==='string' ? q.options[i] : fracFrom(q.options[i]);
-  afterAnswer(q, {isCorrect, score, isMinor, isMinorLast, chosenStr:chosen, remind:false});
+  afterAnswer(q, {isCorrect, score, tag:isCorrect?'correct':meta.tag, why:isCorrect?'':meta.why, isMinor:partial, isMinorLast:false, chosenStr:chosen, remind:false});
 }
 
 function submitTyped(){
@@ -2268,31 +3081,59 @@ function submitTyped(){
   }
   const n=w*den+num, d=den;
   const ts=simplify(n,d);
-  const isCorrect=sameF(ts,q.correct);
-  const remind=isCorrect && gcd(n,d)>1;
-  const score = isCorrect ? (remind ? 0.9 : 1) : 0;
+  const exact=sameF(ts,q.correct);
+  const remind=exact && gcd(n,d)>1;
+  let isCorrect=exact;
+  let score=0, tag='wrong', why='再檢查計算方法';
+  if(exact){
+    if(remind){ score=0.9; tag='simplify'; why='忘記約簡到最簡分數'; }
+    else { score=1; tag='correct'; why=''; }
+  } else {
+    let best=null;
+    (q.typedMistakes||[]).forEach(m=>{
+      if(!m || m.n<=0 || m.d<=0) return;
+      if(sameF(ts, simplify(m.n,m.d))){
+        if(!best || (m.score||0)>(best.score||0)) best=m;
+      }
+    });
+    if(best && best.score>0){ score=clampScore(best.score); tag=best.tag||'common_mistake'; why=best.why||'常見錯誤：再檢查計算方法'; }
+  }
   enableTyped(false);
-  if(isCorrect){ fb.textContent = remind ? '✓ 答啱！不過記得約簡到最簡分數呀～' : '✓ 答啱喇！好勁呀！'; fb.className='feedback ok'; sndCorrect(); mascotAnim('hop'); eyeStarPop(); say(encourage()); }
-  else { fb.innerHTML='✗ 唔啱呀，正確答案係 '+correctStrOf(q); fb.className='feedback no'; sndWrong(); mascotAnim('sad'); say(warm()); }
-  afterAnswer(q, {isCorrect, score, isMinor:false, isMinorLast:false, chosenStr:fracRawHTML(n,d), remind});
+  if(exact){
+    fb.textContent = remind ? '✓ 答啱！不過記得約簡到最簡分數呀～ 得 90% 分' : '✓ 答啱喇！好勁呀！';
+    fb.className='feedback ok'; sndCorrect(); mascotAnim('hop'); eyeStarPop(); say(encourage());
+  } else if(score>0){
+    fb.innerHTML='△ 常見錯誤：'+why+'<br><b>得 '+Math.round(score*100)+'% 分</b>　正確答案：'+correctStrOf(q);
+    fb.className='feedback minor'; sndCorrect(); mascotAnim('hop'); say('差少少！留意呢個常見錯誤～');
+  } else {
+    fb.innerHTML='✗ 唔啱呀，正確答案係 '+correctStrOf(q); fb.className='feedback no'; sndWrong(); mascotAnim('sad'); say(warm());
+  }
+  afterAnswer(q, {isCorrect:exact, score, tag, why, isMinor:!exact&&score>0, isMinorLast:false, chosenStr:fracRawHTML(n,d), remind});
 }
 
 function afterAnswer(q, o){
-  const r={q, isCorrect:!!o.isCorrect, score:(typeof o.score==='number'?o.score:0),
+  const score=clampScore(o.score);
+  const r={q, isCorrect:!!o.isCorrect, score,
+    tag:o.tag||'', why:o.why||'',
     isMinor:!!o.isMinor, isMinorLast:!!o.isMinorLast, remind:!!o.remind,
     chosenStr:o.chosenStr, correctStr:correctStrOf(q)};
   session.results.push(r);
   updateDots();
-  recordResult(r.isCorrect);
-  const uxCoin = (mode==='infinity' && r.isCorrect) ? 1 : 0;
-  if(r.score>=1) applyUxie(2,2,3,uxCoin);
-  else if(r.score>=0.8) applyUxie(1,1,1,uxCoin);
-  else applyUxie(-1.5,-1.5,-2,0);
-  const hres = r.score>=1 ? 'correct' : r.isCorrect ? 'remind' : r.isMinorLast ? 'laststep' : r.isMinor ? 'simplify' : 'wrong';
-  if(hres==='wrong'){ // dev log: major mistakes only
-    logWrong({mode, diff:q.diff||'', qtype:qTypeLabel(q), prompt:plainText(q.prompt), userAnswer:plainText(r.chosenStr), correctAnswer:plainText(correctStrOf(q)), kind:'wrong'});
+  recordResult(score);
+  if(r.isCorrect && q.type==='area' && mode!=='review'){
+    r.areaBonus=3;
+    addCoins(3);
   }
-  logHistory({mode, diff:q.diff||'', prompt:plainText(q.prompt), userAnswer:plainText(r.chosenStr), correctAnswer:plainText(correctStrOf(q)), result:hres, score:r.score});
+  const uxCoin = (mode==='infinity' && r.isCorrect) ? 1 : 0;
+  if(score>=0.999) applyUxie(2,2,3,uxCoin);
+  else if(score>=0.8) applyUxie(1,1,1,uxCoin);
+  else if(score>0) { /* partial: neutral care */ }
+  else applyUxie(-1.5,-1.5,-2,0);
+  const hres = score>=0.999 ? 'correct' : (score>0 ? 'partial' : 'wrong');
+  if(score<0.8){ // dev log: mistakes worth reviewing
+    logWrong({mode, diff:q.diff||'', qtype:qTypeLabel(q), prompt:plainText(q.prompt), userAnswer:plainText(r.chosenStr), correctAnswer:plainText(correctStrOf(q)), kind:score>0?(r.tag||'partial'):'wrong'});
+  }
+  logHistory({mode, diff:q.diff||'', prompt:plainText(q.prompt), userAnswer:plainText(r.chosenStr), correctAnswer:plainText(correctStrOf(q)), result:hres, score:r.score, tag:r.tag, why:r.why});
   if(mode==='infinity'){
     infScore += r.score;
     infCount++;
@@ -2329,7 +3170,7 @@ function accuracyOf(results){
   return {sum, n, accuracy, pct:Math.round(accuracy*100), starFill:accuracy*3};
 }
 function starTier(acc){
-  if(acc>=0.999) return {title:'完美全對！', sub:'三顆星全滿！你係分數小天才！'};
+  if(acc>=0.999) return {title:'完美全對！', sub:'全部答對！三顆星全滿！你係分數同面積小天才！'};
   if(acc>=0.8) return {title:'好叻呀！', sub:'差少少就滿星，繼續努力！'};
   if(acc>=0.6) return {title:'做得唔錯！', sub:'再細心啲就更好！'};
   if(acc>=0.35) return {title:'有進步！', sub:'睇下回顧，下次實得！'};
@@ -2346,7 +3187,9 @@ function finishSession(){
   const maxCoins=(lastSessionMode==='handson'?30:20);
   if(acc.accuracy>=0.6) gained=Math.round(acc.accuracy*maxCoins);
   if(gained>0) addCoins(gained);
-  const sub = tier.sub + (gained>0 ? '　🪙 +'+gained : '');
+  const areaBonus = session.results.reduce((a,r)=>a+((r.q && r.q.type==='area' && r.isCorrect) ? 3 : 0), 0);
+  const totalGained = gained + areaBonus;
+  const sub = tier.sub + (totalGained>0 ? '　🪙 +'+totalGained+(areaBonus>0 ? '（面積獎勵 +'+areaBonus+'）' : '') : '');
   const punch = (getCharacter()==='mewtwo' && acc.accuracy>0.8);
   celebrate({kind:'session', starFill:acc.starFill, pct:acc.pct, title:tier.title, sub, btn:'太棒了！', punch});
   showReview(session.results);
@@ -2358,20 +3201,17 @@ function showReview(results){
   const list=$('#reviewList'); list.innerHTML='';
   results.forEach((r,i)=>{
     const d=document.createElement('div');
-    d.className='review-item '+(r.isCorrect?'ok':((r.isMinor||r.isMinorLast)?'minor':'no'));
+    const score=clampScore(r.score);
+    d.className='review-item '+(score>=0.999?'ok':(score>0?'minor':'no'));
     const spot = r.q.type==='step' && r.q.stepKind==='spot';
     let html='<div class="q">'+(i+1)+'. '+r.q.prompt+'</div>';
-    if(r.isCorrect){
-      html+='<div class="line" style="color:var(--good);font-weight:700;">✓ 正確！'+(spot?'錯的步驟：':'答案：')+r.correctStr+'</div>';
-      if(r.remind){ html+='<div class="example">💡 提提你：記得約簡到最簡分數。例如 <span class="frac"><span class="num">4</span><span class="den">6</span></span> = <span class="frac"><span class="num">2</span><span class="den">3</span></span>（分子分母同時 ÷2）。</div>'; }
-    } else if(r.isMinorLast){
-      html+='<div class="line">你的答案：'+r.chosenStr+'　<span style="color:var(--gold);font-weight:700;">△ 方法啱，最後一步計錯咗！</span></div>';
-      html+='<div class="line">正確答案：'+r.correctStr+'</div>';
-      html+='<div class="example">💡 小心最後一步的計算／約簡，再檢查一次！</div>';
-    } else if(r.isMinor){
-      html+='<div class="line">你的答案：'+r.chosenStr+'　<span style="color:var(--good);font-weight:700;">✓ 計法啱，只係未約簡！</span></div>';
-      html+='<div class="line">最簡答案：'+r.correctStr+'</div>';
-      html+='<div class="example">💡 記住要約簡到最簡分數。例如：<span class="frac"><span class="num">4</span><span class="den">6</span></span> = <span class="frac"><span class="num">2</span><span class="den">3</span></span>（分子分母同時 ÷2）。</div>';
+    if(score>=0.999 && r.isCorrect){
+      html+='<div class="line" style="color:var(--good);font-weight:700;">✓ 正確！100%　'+(spot?'錯的步驟：':'答案：')+r.correctStr+'</div>';
+    } else if(score>0){
+      html+='<div class="line">你的答案：'+r.chosenStr+'　<span style="color:var(--gold);font-weight:700;">△ 得 '+Math.round(score*100)+'% 分</span></div>';
+      if(r.why) html+='<div class="example">💡 常見錯誤：'+r.why+'</div>';
+      html+='<div class="line">'+(spot?'正確答案（錯的步驟）：':'正確答案：')+'<b style="color:var(--good);">'+r.correctStr+'</b></div>';
+      if(score<0.8) addToBank(r.q);
     } else {
       html+='<div class="line">你的答案：'+r.chosenStr+'</div>';
       html+='<div class="line">'+(spot?'錯的步驟：':'正確答案：')+'<b style="color:var(--good);">'+r.correctStr+'</b></div>';
@@ -2387,13 +3227,17 @@ function showReview(results){
 function addToBank(q){
   const bank=getBank();
   if(bank.some(x=>x.prompt===q.prompt && Date.now()<x.nextReview)) return;
-  let options, correctIndex;
-  if(answerMode(q)==='typed'){
-    const b=buildOpts(q.correct, null); options=b.options; correctIndex=b.correctIndex;
-  } else { options=q.options; correctIndex=q.correctIndex; }
+  let options=q.options, optMeta=q.optMeta, correctIndex=q.correctIndex;
+  if(!options || !options.length){
+    const b=buildOpts(q.correct, q.typedMistakes||[], null);
+    options=b.options; optMeta=b.optMeta; correctIndex=b.correctIndex;
+  }
   bank.push({
     id: Date.now()+''+Math.floor(Math.random()*1000),
-    prompt: q.prompt, type:q.type, stepKind:q.stepKind||'', correct:q.correct, options, correctIndex,
+    prompt: q.prompt, type:q.type, stepKind:q.stepKind||'', correct:q.correct,
+    options, optMeta:optMeta||null, correctIndex,
+    minorIndex:(typeof q.minorIndex==='number'?q.minorIndex:-1),
+    minorLastIndex:(typeof q.minorLastIndex==='number'?q.minorLastIndex:-1),
     stage:0, nextReview: Date.now()+SCHEDULE[0]*DAY
   });
   setBank(bank); updateHUD();
@@ -2441,20 +3285,30 @@ function chooseReview(i){
   const btns=[...$('#options').children];
   if(btns.some(b=>b.disabled)) return;
   btns.forEach(b=>b.disabled=true);
+  const meta=optMetaOf(item,i);
   const ok = i===item.correctIndex;
+  const score = ok ? 1 : clampScore(meta.score);
+  const mastered = score>=0.85;
+  const partial = !ok && score>0;
   btns.forEach((b,idx)=>{ if(idx===item.correctIndex) b.classList.add('correct'); });
-  if(!ok) btns[i].classList.add('wrong'); else btns[i].classList.add('pick');
+  if(ok) btns[i].classList.add('pick');
+  else if(partial) btns[i].classList.add('partial');
+  else btns[i].classList.add('wrong');
   const fb=$('#feedback');
-  if(ok){ fb.textContent='✓ 記得返，好嘢！'; fb.className='feedback ok'; sndCorrect(); mascotAnim('hop'); eyeStarPop(); say('記得返晒，叻！💙'); }
+  if(ok){ fb.textContent='✓ 記得返，好嘢！100%'; fb.className='feedback ok'; sndCorrect(); mascotAnim('hop'); eyeStarPop(); say('記得返晒，叻！💙'); }
+  else if(partial){ fb.innerHTML='△ 常見錯誤：'+(meta.why||'部分正確')+'<br><b>得 '+Math.round(score*100)+'% 分</b>　正確答案係 '+(typeof item.correct==='string'?item.correct:fracFrom(item.correct)); fb.className='feedback minor'; sndCorrect(); mascotAnim('hop'); say('差少少！記住正確做法～'); }
   else { fb.innerHTML='✗ 要再記多一次呀！正確答案係 '+(typeof item.correct==='string'?item.correct:fracFrom(item.correct)); fb.className='feedback no'; sndWrong(); mascotAnim('sad'); say('再睇多次正確答案～'); }
-  logHistory({mode:'review', diff:'', prompt:plainText(item.prompt), userAnswer:plainOpt(item.options[i]), correctAnswer:plainOpt(item.correct), result: ok?'correct':'wrong', score: ok?1:0});
-  if(!ok){
-    logWrong({mode:'review', diff:'', qtype:qTypeLabel(item), prompt:plainText(item.prompt), userAnswer:plainOpt(item.options[i]), correctAnswer:plainOpt(item.correct), kind:'wrong'});
+  const userAns=plainOpt(item.options[i]);
+  const correctAns=plainOpt(item.correct);
+  const hres = score>=0.999 ? 'correct' : (score>0 ? 'partial' : 'wrong');
+  logHistory({mode:'review', diff:'', prompt:plainText(item.prompt), userAnswer:userAns, correctAnswer:correctAns, result:hres, score, tag:partial?(meta.tag||''):'', why:partial?(meta.why||''):''});
+  if(!mastered){
+    logWrong({mode:'review', diff:'', qtype:qTypeLabel(item), prompt:plainText(item.prompt), userAnswer:userAns, correctAnswer:correctAns, kind:score>0?(meta.tag||'partial'):'wrong'});
   }
   const bank=getBank();
   const idx=bank.findIndex(x=>x.id===item.id);
   if(idx>=0){
-    if(ok){
+    if(mastered){
       bank[idx].stage++;
       if(bank[idx].stage>=SCHEDULE.length){ bank.splice(idx,1); }
       else { bank[idx].nextReview=Date.now()+SCHEDULE[bank[idx].stage]*DAY; }
@@ -2464,7 +3318,9 @@ function chooseReview(i){
     setBank(bank);
   }
   reviewQueue.shift();
-  if(ok){ reviewCorrect++; applyUxie(4,4,6,2); } else { applyUxie(-1.5,-1.5,-2,0); }
+  if(mastered){ reviewCorrect++; applyUxie(4,4,6,2); }
+  else if(score>0){ applyUxie(1,1,2,0); }
+  else { applyUxie(-1.5,-1.5,-2,0); }
   if(reviewQueue.length===0 && reviewCorrect>0){ applyUxie(6,6,8,5); }
   $('#nextrow').classList.remove('hidden');
   $('#nextBtn').textContent = reviewQueue.length>0 ? '下一題 ➜' : '完成複習 ✔';
@@ -2532,7 +3388,7 @@ function celebrate(opts){
   celebKind=opts.kind||'session';
   const punch=!!opts.punch;
   const starFill=(typeof opts.starFill==='number')?Math.max(0,Math.min(3,opts.starFill)):3;
-  $('#celebTitle').textContent=opts.title||'三題全對！';
+  $('#celebTitle').textContent=opts.title||'五題全對！';
   $('#celebSub').textContent=opts.sub||'你係分數小天才！';
   $('#celebAgain').textContent=opts.btn||'太棒了！';
   sndCelebrate();
@@ -2682,18 +3538,68 @@ function closeScratch(){
 }
 function updateScratchBtn(){
   const prac=$('#pracSec'), qc=$('#qcard');
-  const show = prac && qc && !prac.classList.contains('hidden') && !qc.classList.contains('hidden');
+  const showPrac = prac && qc && !prac.classList.contains('hidden') && !qc.classList.contains('hidden');
+  const pveSec=$('#pveSec'), pveBat=$('#pveBattle');
+  const showPve = pveSec && pveBat && !pveSec.classList.contains('hidden') && !pveBat.classList.contains('hidden');
+  const show = showPrac || showPve;
   const btn=$('#scratchBtn'); if(btn) btn.classList.toggle('hidden', !show);
   if(!show){ const pad=$('#scratchPad'); if(pad) pad.classList.add('hidden'); }
 }
 
-/* ============================ PVE battle system ============================ */
-const PVE_STAGES=[
-  {name:'史萊姆怪', symbol:'#enemySlime', hp:36, atk:7, diff:'easy', coins:8, xp:25},
-  {name:'蝙蝠怪', symbol:'#enemyBat', hp:46, atk:8, diff:'easy', coins:10, xp:35},
-  {name:'石頭怪', symbol:'#enemyRock', hp:58, atk:10, diff:'medium', coins:12, xp:45},
-  {name:'火焰怪', symbol:'#enemyFlame', hp:70, atk:11, diff:'medium', coins:14, xp:55},
-  {name:'暗影魔王', symbol:'#enemyBoss', hp:95, atk:13, diff:'hard', coins:25, xp:90}
+/* ============================ PVE battle system (100-floor tower) ============================ */
+const PVE_MAX_FLOORS=100;
+const PVE_ACTIVE_FLOORS=5;
+const PVE_RETRY_WAITS=[300,600,3600,86400]; // seconds: 5m, 10m, 1h, 24h
+const PVE_FLOORS=[
+  {floor:1, name:'草原之門', icon:'🌿', color:'#3f7a60', timeLimit:0, desc:'微風吹拂的新手草原，先熟悉戰鬥吧！',
+   levels:[
+    {name:'史萊姆怪', symbol:'#enemySlime', hp:36, atk:7, diff:'easy', coins:8, xp:25},
+    {name:'蝙蝠怪', symbol:'#enemyBat', hp:46, atk:8, diff:'easy', coins:10, xp:35},
+    {name:'石頭怪', symbol:'#enemyRock', hp:58, atk:10, diff:'medium', coins:12, xp:45},
+    {name:'火焰怪', symbol:'#enemyFlame', hp:70, atk:11, diff:'medium', coins:14, xp:55},
+    {name:'暗影魔王', symbol:'#enemyBoss', hp:95, atk:13, diff:'hard', coins:25, xp:90, isBoss:true}
+   ]},
+  {floor:2, name:'森林迷宮', icon:'🌲', color:'#2f7d4f', timeLimit:240, desc:'森林迷宮，敵人變強了，但限時仍然寬裕。',
+   levels:[
+    {name:'蘑菇怪', symbol:'#enemyMushroom', hp:52, atk:9, diff:'easy', coins:10, xp:30},
+    {name:'毒刺蜂', symbol:'#enemyWasp', hp:64, atk:10, diff:'easy', coins:12, xp:38},
+    {name:'樹精', symbol:'#enemyTreant', hp:78, atk:12, diff:'medium', coins:15, xp:48},
+    {name:'森林狼', symbol:'#enemyWolf', hp:90, atk:13, diff:'medium', coins:18, xp:60},
+    {name:'牛角森林王', symbol:'#enemyForestBoss', hp:120, atk:16, diff:'hard', coins:32, xp:110, isBoss:true}
+   ]},
+  {floor:3, name:'熔岩洞窟', icon:'🌋', color:'#c2410c', timeLimit:180, desc:'熔岩洞窟，高溫與限時雙重考驗！',
+   levels:[
+    {name:'熔岩史萊姆', symbol:'#enemyLavaSlime', hp:70, atk:11, diff:'easy', coins:12, xp:35},
+    {name:'火蜥蜴', symbol:'#enemySalamander', hp:84, atk:13, diff:'medium', coins:15, xp:45},
+    {name:'岩石守衛', symbol:'#enemyRockGuard', hp:100, atk:15, diff:'medium', coins:18, xp:58},
+    {name:'熔岩魔像', symbol:'#enemyLavaGolem', hp:118, atk:16, diff:'hard', coins:22, xp:72},
+    {name:'炎角魔王', symbol:'#enemyFlameDemon', hp:150, atk:19, diff:'hard', coins:40, xp:140, isBoss:true}
+   ]},
+  {floor:4, name:'冰雪城堡', icon:'❄️', color:'#2b7bb9', timeLimit:135, desc:'冰雪城堡，時間更緊湊，小心每一步！',
+   levels:[
+    {name:'冰晶蝙蝠', symbol:'#enemyIceBat', hp:88, atk:13, diff:'medium', coins:15, xp:42},
+    {name:'雪狼', symbol:'#enemySnowWolf', hp:104, atk:15, diff:'medium', coins:18, xp:54},
+    {name:'冰甲騎士', symbol:'#enemyIceKnight', hp:122, atk:17, diff:'hard', coins:22, xp:68},
+    {name:'冰霜巫師', symbol:'#enemyFrostMage', hp:138, atk:18, diff:'hard', coins:26, xp:84},
+    {name:'霜翼冰龍', symbol:'#enemyFrostDragon', hp:178, atk:22, diff:'hard', coins:50, xp:175, isBoss:true}
+   ]},
+  {floor:5, name:'暗影王座', icon:'🌑', color:'#6d3bbf', timeLimit:90, desc:'暗影王座，最終層！完成後 To be continued…',
+   levels:[
+    {name:'暗影骷髏', symbol:'#enemyShadowSkeleton', hp:106, atk:15, diff:'medium', coins:18, xp:50},
+    {name:'深淵法師', symbol:'#enemyAbyssMage', hp:124, atk:17, diff:'hard', coins:22, xp:64},
+    {name:'暗影刺客', symbol:'#enemyShadowAssassin', hp:142, atk:19, diff:'hard', coins:26, xp:80},
+    {name:'虛空魔犬', symbol:'#enemyVoidHound', hp:160, atk:21, diff:'hard', coins:30, xp:98},
+    {name:'虛空巨像', symbol:'#enemyVoidColossus', hp:210, atk:25, diff:'hard', coins:65, xp:220, isBoss:true}
+   ]}
+];
+const PVE_FUTURE_ZONES=[
+  {from:6,to:10,name:'蒼穹神殿'}, {from:11,to:15,name:'沙漠遺跡'}, {from:16,to:20,name:'深海宮殿'},
+  {from:21,to:25,name:'雷電高原'}, {from:26,to:30,name:'星空圖書館'}, {from:31,to:35,name:'時鐘迷城'},
+  {from:36,to:40,name:'鏡像迴廊'}, {from:41,to:45,name:'水晶礦坑'}, {from:46,to:50,name:'迷霧沼澤'},
+  {from:51,to:55,name:'機械工房'}, {from:56,to:60,name:'血月戰場'}, {from:61,to:65,name:'龍骨山脈'},
+  {from:66,to:70,name:'混沌深淵'}, {from:71,to:75,name:'天界之門'}, {from:76,to:80,name:'浮空王座'},
+  {from:81,to:85,name:'極光冰原'}, {from:86,to:90,name:'巨神兵工廠'}, {from:91,to:95,name:'終焉火山'},
+  {from:96,to:100,name:'紅玉宮殿'}
 ];
 const PVE_WEAPONS=[
   {key:'wood', name:'木劍', emoji:'🗡️', price:12, dur:15, atk:4, fx:'slash', fxEmoji:'⚔️', fxDesc:'普通斬擊', desc:'攻擊 +4・耐久 15・普通斬擊'},
@@ -2701,9 +3607,68 @@ const PVE_WEAPONS=[
   {key:'bow', name:'長弓', emoji:'🏹', price:45, dur:25, atk:14, fx:'arrow', fxEmoji:'🎯', effect:'crit20', fxDesc:'20% 暴擊 ×1.6', desc:'攻擊 +14・耐久 25・20% 暴擊 ×1.6'},
   {key:'thunder', name:'雷霆劍', emoji:'⚡', price:80, dur:30, atk:24, fx:'thunder', fxEmoji:'⚡', effect:'stun20', fxDesc:'20% 麻痺（敵人反擊減半）', desc:'攻擊 +24・耐久 30・20% 麻痺（敵人下次反擊減半）'}
 ];
+let pveSelectedFloor=1;
+let pve=null, pveToken=0, pveTimerInt=null;
+function getFloorTimeLimit(floor){
+  if(floor<=1) return 0;
+  const fd=PVE_FLOORS[floor-1];
+  if(fd && fd.timeLimit) return fd.timeLimit;
+  return Math.max(45, 80-(floor-6)*4); // future floors 6-100 fallback
+}
+function getLevelTimeLimit(floor,level,def){
+  const base=getFloorTimeLimit(floor);
+  if(!base) return 0;
+  const s=def || (PVE_FLOORS[floor-1] && PVE_FLOORS[floor-1].levels[level-1]);
+  let t=base+(level-1)*15; // later levels within a floor have more HP/enemies
+  if(s){
+    if(s.isBoss) t+=90;        // boss gets extra 1:30
+    else if(s.diff==='hard') t+=30;
+    else if(s.diff==='medium') t+=15;
+  }
+  return t;
+}
+function getFloorThemeName(floor){
+  if(floor<=PVE_ACTIVE_FLOORS && PVE_FLOORS[floor-1]) return PVE_FLOORS[floor-1].name;
+  for(const z of PVE_FUTURE_ZONES){ if(floor>=z.from && floor<=z.to) return z.name; }
+  return '未知領域';
+}
+function getFloorColor(floor){
+  if(floor<=PVE_ACTIVE_FLOORS && PVE_FLOORS[floor-1]) return PVE_FLOORS[floor-1].color;
+  return '#9aa8c0';
+}
+function defaultLevelRec(){ return {best:0, attempts:0, completed:false, cleared:false, passed:false, retryCount:0, nextAt:0}; }
+function ensureLevelRec(d,floor,level){
+  d.levels=d.levels||{};
+  const k=floor+'-'+level;
+  let r=d.levels[k];
+  if(!r || typeof r!=='object'){ r=defaultLevelRec(); d.levels[k]=r; }
+  if(typeof r.best!=='number') r.best=0;
+  r.attempts=r.attempts||0;
+  r.completed=!!r.completed;
+  r.cleared=!!r.cleared;
+  r.passed=!!r.passed;
+  r.retryCount=r.retryCount||0;
+  r.nextAt=r.nextAt||0;
+  return r;
+}
 function getPveData(){
-  const d=load('frieze_pve', null) || {stage:0, bestWave:0, xp:0, wins:0};
-  d.stage=d.stage||0; d.bestWave=d.bestWave||0; d.xp=d.xp||0; d.wins=d.wins||0;
+  let d=load('frieze_pve', null);
+  if(!d || typeof d!=='object') d={};
+  if(!d.levels || typeof d.levels!=='object') d.levels={};
+  if(d.stage!==undefined){
+    const clearedCount=Math.max(0, Math.min(5, d.stage||0));
+    for(let l=1;l<=clearedCount;l++){
+      const r=ensureLevelRec(d,1,l);
+      if(!r.attempts){ r.best=0.9; r.attempts=1; r.completed=true; r.cleared=true; r.passed=true; r.retryCount=0; r.nextAt=0; }
+    }
+    if(!d.floor && clearedCount>=5) d.floor=2;
+    delete d.stage;
+  }
+  delete d.bestWave;
+  d.floor=Math.max(1, Math.min(PVE_ACTIVE_FLOORS, d.floor||1));
+  d.xp=d.xp||0;
+  d.wins=d.wins||0;
+  d.finalCleared=!!d.finalCleared;
   return d;
 }
 function savePveData(d){ save('frieze_pve', d); }
@@ -2712,17 +3677,26 @@ function pveStats(){
   const lv=pveLevel(), mew=(getCharacter()==='mewtwo');
   return {maxhp:(mew?60:50)+(lv-1)*6, atk:(mew?12:10)+(lv-1)*1.5, level:lv};
 }
-let pve=null, pveToken=0;
-function pveEnemyStage(i){
-  const s=PVE_STAGES[i];
-  return {name:s.name, symbol:s.symbol, hp:s.hp, maxhp:s.hp, atk:s.atk, diff:s.diff, coins:s.coins, xp:s.xp};
+function pveFloorAvg(d,floor){
+  let sum=0;
+  for(let l=1;l<=5;l++){ sum+=ensureLevelRec(d,floor,l).best||0; }
+  return sum/5;
 }
-function pveEnemyEndless(wave){
-  const isBoss=(wave%5===0);
-  const look=isBoss ? PVE_STAGES[4] : PVE_STAGES[(wave-1)%4];
-  const maxhp=Math.round(26+wave*9+(isBoss?18:0));
-  const atk=Math.round((5+wave*1.1+(isBoss?2:0))*10)/10;
-  return {name:(isBoss?'👑 ':'')+look.name, symbol:look.symbol, hp:maxhp, maxhp, atk, diff:(wave<=2?'easy':(wave<=4?'medium':'hard')), isBoss};
+function pveFloorAllCleared(d,floor){
+  for(let l=1;l<=5;l++){ if(!ensureLevelRec(d,floor,l).cleared) return false; }
+  return true;
+}
+function pveFloorPassed(avg){ return avg > 0.88 + 1e-9; }
+function pveLevelPassed(acc){ return acc >= 0.88 - 1e-9; }
+function fmtCountdown(ms){
+  let s=Math.max(0, Math.ceil(ms/1000));
+  const h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=s%60;
+  const p=n=>String(n).padStart(2,'0');
+  return h>0 ? (h+':'+p(m)+':'+p(sec)) : (p(m)+':'+p(sec));
+}
+function fmtTimeLimit(sec){
+  const m=Math.floor(sec/60), s=sec%60;
+  return m+':'+String(s).padStart(2,'0');
 }
 const PVE_LEVEL_BONUS=10; // coins granted per level up
 function pveAddXp(xp){
@@ -2749,29 +3723,155 @@ function updateHeldWeapon(){
   const emoji=def ? def.emoji : '';
   ['#holdWeapon','#hubHoldWeapon'].forEach(sel=>{ const el=$(sel); if(el) el.textContent=emoji; });
 }
+function buildTowerSVG(d,maxUnlocked){
+  const yOf=f=>72+(100-f)*23;
+  let s='<svg class="tower-svg" viewBox="0 0 360 2520" role="img" aria-label="100層浮空塔">';
+  s+='<defs>'
+    +'<linearGradient id="towerSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1536"/><stop offset="0.55" stop-color="#1f3468"/><stop offset="1" stop-color="#9bc7ee"/></linearGradient>'
+    +'<linearGradient id="towerGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#334167"/><stop offset="1" stop-color="#202a47"/></linearGradient>'
+    +'</defs>';
+  s+='<rect x="0" y="0" width="360" height="2520" fill="url(#towerSky)"/>';
+  // back clouds
+  s+='<g fill="#ffffff" opacity=".16"><ellipse cx="70" cy="2230" rx="75" ry="16"/><ellipse cx="300" cy="2060" rx="65" ry="14"/><ellipse cx="55" cy="1450" rx="60" ry="13"/><ellipse cx="310" cy="860" rx="55" ry="12"/></g>';
+  // top palace & spire
+  s+='<path d="M180 6 L188 30 L204 38 L192 50 L198 66 L162 66 L168 50 L156 38 L172 30 Z" fill="#d94b6b" stroke="#ffd76a" stroke-width="2.5" stroke-linejoin="round"/>';
+  s+='<circle cx="180" cy="18" r="7" fill="#fff0a8"/><circle cx="180" cy="18" r="13" fill="#fff0a8" opacity=".25"/>';
+  s+='<path d="M150 66 L210 66 L196 82 L164 82 Z" fill="#b23b5a" stroke="#ffd76a" stroke-width="2"/>';
+  // main body
+  s+='<polygon points="102,60 258,60 305,2390 55,2390" fill="url(#towerGrad)" stroke="#3c4d78" stroke-width="3"/>';
+  s+='<line x1="102" y1="60" x2="55" y2="2390" stroke="#5f74a8" stroke-width="2" opacity=".65"/>';
+  s+='<line x1="258" y1="60" x2="305" y2="2390" stroke="#1b243d" stroke-width="3" opacity=".8"/>';
+  for(let f=1;f<=100;f++){
+    const y=yOf(f);
+    const t=(y-72)/(99*23);
+    const half=78+t*(125-78);
+    const xL=180-half, xR=180+half;
+    const active=f<=PVE_ACTIVE_FLOORS;
+    const unlocked=active && f<=maxUnlocked;
+    const done=active && pveFloorAllCleared(d,f) && pveFloorPassed(pveFloorAvg(d,f));
+    const sel=f===pveSelectedFloor;
+    const tbc=(f===6 && d.finalCleared);
+    const name=getFloorThemeName(f);
+    let fill,stroke,txt,fs;
+    if(active){
+      fill=unlocked?getFloorColor(f):'#58617a';
+      stroke=sel?'#fff176':(unlocked?'rgba(255,255,255,.75)':'#8590ad');
+      txt=unlocked?'#ffffff':'#d5dcea';
+      fs=15;
+    } else {
+      fill=tbc?'#5b4a2e':(f%2?'#34415f':'#2e3a55');
+      stroke=sel?'#fff176':'#495b82';
+      txt=tbc?'#ffe1a0':'#aebbd8';
+      fs=12.5;
+    }
+    const label='第 '+f+' 層 · '+name+(done?' ✅':(tbc?' ⏳待續':(active&&!unlocked?' 🔒':'')));
+    const cls='tower-floor'+(unlocked?' unlocked':' locked')+(done?' done':'')+(sel?' selected':'')+(active?' active':'');
+    s+='<g class="'+cls+'" data-tf="'+f+'">';
+    s+='<rect x="'+xL.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(xR-xL).toFixed(1)+'" height="20" rx="4" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(sel?1.6:1.4)+'"/>';
+    s+='<text x="180" y="'+(y+14.2).toFixed(1)+'" text-anchor="middle" font-size="'+fs+'" font-weight="800" fill="'+txt+'">'+label+'</text>';
+    // boss crown marker on each floor
+    const crownFill=active?(unlocked?'#ffd76a':'#9aa3b8'):(tbc?'#ffd76a':'#6c7da3');
+    s+='<path d="M'+(xR-19).toFixed(1)+' '+(y+15).toFixed(1)+' l0 -6 l3 2 l2 -4 l2 4 l3 -2 l0 6 z" fill="'+crownFill+'" opacity="'+(active||tbc?'1':'.72')+'"/>';
+    if(!active && !tbc){
+      const lx=xL+12, ly=y+10;
+      s+='<rect x="'+(lx-3).toFixed(1)+'" y="'+(ly-1).toFixed(1)+'" width="6" height="5" rx="1" fill="none" stroke="#7b89aa" stroke-width="1.2"/><path d="M'+(lx-2).toFixed(1)+' '+(ly-1).toFixed(1)+' v-2 a2 2 0 0 1 4 0 v2" fill="none" stroke="#7b89aa" stroke-width="1.2"/>';
+    }
+    s+='</g>';
+  }
+  // floating rock base
+  s+='<polygon points="55,2380 305,2380 275,2428 225,2442 200,2512 175,2460 120,2444 80,2415" fill="#453a5c" stroke="#2b2238" stroke-width="3" stroke-linejoin="round"/>';
+  s+='<path d="M80 2415 L120 2444 L150 2438 M275 2428 L225 2442 L205 2470" fill="none" stroke="#5d4f7a" stroke-width="3" opacity=".8"/>';
+  // front clouds
+  s+='<g fill="#ffffff" opacity=".62"><ellipse cx="45" cy="2420" rx="62" ry="18"/><ellipse cx="105" cy="2440" rx="50" ry="15"/><ellipse cx="315" cy="2425" rx="66" ry="18"/><ellipse cx="255" cy="2445" rx="50" ry="15"/><ellipse cx="180" cy="2488" rx="70" ry="16"/></g>';
+  s+='</svg>';
+  return s;
+}
 function renderPveHub(){
   const d=getPveData(), st=pveStats();
   const hub=$('#pveHub'), bat=$('#pveBattle');
   if(hub) hub.classList.remove('hidden');
   if(bat) bat.classList.add('hidden');
+  if(pveTimerInt) pveStopTimer();
   pve=null;
+  updateScratchBtn();
   updateHeldWeapon();
   setUseSymbolEl($('#pveCharUse'), charSymbol());
   const cn=$('#pveCharName'); if(cn) cn.textContent=charName();
   const lv=$('#pveLevel'); if(lv) lv.textContent=st.level;
   const xb=$('#pveXpBar'); if(xb) xb.style.width=(d.xp%100)+'%';
   const xt=$('#pveXpText'); if(xt) xt.textContent='XP '+(d.xp%100)+' / 100（Lv.'+st.level+'）';
-  const bw=$('#pveBestWave'); if(bw) bw.textContent=d.bestWave;
+  const maxUnlocked=Math.min(d.floor||1,PVE_ACTIVE_FLOORS);
+  if(!pveSelectedFloor || pveSelectedFloor>maxUnlocked) pveSelectedFloor=maxUnlocked;
+  if(pveSelectedFloor<1) pveSelectedFloor=1;
+  const cf=$('#pveCurFloor'); if(cf) cf.textContent=d.floor;
+  const fc=$('#pveFloorCount'); if(fc) fc.textContent=PVE_ACTIVE_FLOORS;
+  const map=$('#pveTowerMap');
+  if(map){
+    const prevScroll=map.scrollTop||0;
+    const prevKey=map.dataset.sel||'';
+    map.innerHTML=buildTowerSVG(d,maxUnlocked);
+    map.querySelectorAll('.tower-floor').forEach(el=>{
+      el.addEventListener('click',()=>{
+        const f=parseInt(el.getAttribute('data-tf'),10);
+        const unlocked=f<=PVE_ACTIVE_FLOORS && f<=maxUnlocked;
+        if(!unlocked){
+          say(f>PVE_ACTIVE_FLOORS?('🔒 第 '+f+' 層未開放'+(d.finalCleared&&f===6?'（待續）':'')):'🔒 先完成上一層', 1800);
+          return;
+        }
+        pveSelectedFloor=f; renderPveHub();
+      });
+    });
+    if(prevKey!==String(pveSelectedFloor) || prevScroll===0){
+      const y=72+(100-pveSelectedFloor)*23;
+      const sh=map.scrollHeight||2520, ch=map.clientHeight||540;
+      map.scrollTop=Math.max(0, (y/2520)*sh - ch/2);
+    } else {
+      map.scrollTop=prevScroll;
+    }
+    map.dataset.sel=String(pveSelectedFloor);
+  }
+  const sf=pveSelectedFloor, fd=PVE_FLOORS[sf-1];
+  const head=$('#pveFloorHead');
+  if(head){
+    const finalTag=(sf===PVE_ACTIVE_FLOORS)?' · 最終層（待續）':'';
+    head.innerHTML='<div class="floor-title">第 '+sf+' 層 · '+fd.icon+' '+fd.name+'</div>'+
+      '<div class="floor-sub">'+fd.desc+finalTag+' · 通關條件：5 關最佳平均 >88%</div>';
+  }
+  const avg=pveFloorAvg(d,sf);
+  const fillEl=$('#pveFloorAccFill'); if(fillEl) fillEl.style.width=Math.max(0,Math.min(100,Math.round(avg*100)))+'%';
+  const note=$('#pveFloorAccNote');
+  if(note){
+    const clearedCount=[1,2,3,4,5].filter(l=>ensureLevelRec(d,sf,l).cleared).length;
+    const lim=getFloorTimeLimit(sf);
+    note.innerHTML='樓層平均：<b>'+Math.round(avg*100)+'%</b>（需 >88%） · 已通關 '+clearedCount+'/5 關'+
+      (lim?(' · ⏱ 時限按關卡難度調整（Boss 關較長）'):' · 不設時限')+
+      (sf===PVE_ACTIVE_FLOORS?'<br>🏁 第 5 層完成後：To be continued… 待續':'');
+  }
   const box=$('#pveStages');
   if(box){
-    box.innerHTML=PVE_STAGES.map((s,i)=>{
-      const unlocked=i<=d.stage, done=i<d.stage;
-      return '<button class="stagebtn'+(i===4?' boss':'')+(done?' done':'')+(unlocked?'':' locked')+'" data-stage="'+i+'"'+(unlocked?'':' disabled')+'>'+
-        '<span>第 '+(i+1)+' 關 · '+s.name+'</span>'+
-        '<span class="sstate">'+(done?'✅ 已通關':(unlocked?'▶ 挑戰':'🔒 未解鎖'))+'</span></button>';
+    box.innerHTML=fd.levels.map((s,i)=>{
+      const l=i+1, rec=ensureLevelRec(d,sf,l);
+      const lim=getLevelTimeLimit(sf,l,s);
+      const prevOk=(l===1)||ensureLevelRec(d,sf,l-1).cleared;
+      const unlocked=sf<=maxUnlocked && prevOk;
+      const now=Date.now();
+      const cooling=rec.attempts>0 && now<(rec.nextAt||0);
+      let state;
+      if(!unlocked) state='🔒 先打敗上一關';
+      else if(rec.cleared){
+        const bestPct=Math.round((rec.best||0)*100);
+        state='✅ 最佳 '+bestPct+'%'+(cooling?(' · ⏳ <span class="cd" data-floor="'+sf+'" data-level="'+l+'">'+fmtCountdown(rec.nextAt-now)+'</span>'):' · 🔁 重試');
+      } else {
+        state=cooling?('⏳ <span class="cd" data-floor="'+sf+'" data-level="'+l+'">'+fmtCountdown(rec.nextAt-now)+'</span>'):'▶ 挑戰';
+      }
+      const timerTxt=lim?(' · ⏱ '+fmtTimeLimit(lim)):'';
+      const dis=(!unlocked||cooling);
+      return '<button class="stagebtn'+(l===5?' boss':'')+(rec.cleared?' done':'')+(unlocked?'':' locked')+(cooling?' cooling':'')+'" data-lvl="'+l+'"'+(dis?' disabled':'')+'>'+
+        '<span>第 '+l+' 關 · '+s.name+(l===5?' 👑':'')+'</span>'+
+        '<span class="sstate">'+state+timerTxt+'</span></button>';
     }).join('');
-    box.querySelectorAll('[data-stage]:not([disabled])').forEach(btn=>{
-      btn.addEventListener('click',()=>startPveStage(parseInt(btn.getAttribute('data-stage'),10)));
+    box.querySelectorAll('[data-lvl]:not([disabled])').forEach(btn=>{
+      btn.addEventListener('click',()=>startPveLevel(sf, parseInt(btn.getAttribute('data-lvl'),10)));
     });
   }
 }
@@ -2790,7 +3890,7 @@ function pveRenderFighters(){
   pveSetBar('#pvePlayerHp','#pvePlayerHpText', pve.player.hp, pve.player.maxhp);
   pveSetBar('#pveEnemyHp','#pveEnemyHpText', pve.enemy.hp, pve.enemy.maxhp);
   const ri=$('#pveRoundInfo');
-  if(ri) ri.textContent = (pve.mode==='stage' ? ('第 '+(pve.stage+1)+' 關 · 第 '+pve.round+' 回合') : ('♾️ 第 '+pve.wave+' 波 · 第 '+pve.round+' 回合'));
+  if(ri) ri.textContent='第 '+pve.floor+' 層 · 第 '+pve.level+' 關 · 第 '+pve.round+' 回合';
   const wi=$('#pveWeaponInfo');
   if(wi){
     const eq=getEquippedWeapon();
@@ -2798,28 +3898,49 @@ function pveRenderFighters(){
     else wi.textContent='武器：冇（去 ⚔️ 武器店買一把）';
   }
 }
-function pveStartBattle(mode, stage){
+function pveStartBattle(floor, level){
   const st=pveStats();
+  const fd=PVE_FLOORS[floor-1], s=fd.levels[level-1];
   pveToken++;
-  pve={mode, stage:(stage||0), wave:1, round:0, token:pveToken, locked:false, coins:0, xp:0, correct:0, wavesCleared:0,
+  pve={floor, level, round:0, token:pveToken, locked:false, ended:false, paid:false, scoreSum:0, answered:0, correct:0, areaCorrect:0, areaScore:0,
+       timeLimit:getLevelTimeLimit(floor,level,s), timerEndAt:0, lastTickSec:0,
        player:{hp:st.maxhp, maxhp:st.maxhp, atk:st.atk, level:st.level},
-       enemy: mode==='stage' ? pveEnemyStage(stage) : pveEnemyEndless(1), q:null};
+       enemy:{name:(s.isBoss?'👑 ':'')+s.name, symbol:s.symbol, hp:s.hp, maxhp:s.hp, atk:s.atk, diff:s.diff, coins:s.coins, xp:s.xp, isBoss:!!s.isBoss},
+       q:null};
+  pveStopTimer();
   $('#pveHub').classList.add('hidden');
   $('#pveBattle').classList.remove('hidden');
+  scratchClear();
+  updateScratchBtn();
   const rs=$('#pveResult'); if(rs){ rs.classList.add('hidden'); rs.innerHTML=''; }
   const fb=$('#pveFeedback'); if(fb){ fb.textContent=''; fb.className='feedback'; }
+  const tbox=$('#pveTimer'); if(tbox) tbox.classList.add('hidden');
   pveRenderFighters();
   pveNextQuestion();
+  if(pve.timeLimit) pveStartTimer();
 }
-function startPveStage(i){ ctx(); pveStartBattle('stage', i); }
-function startPveEndless(){ ctx(); pveStartBattle('endless', 0); }
+function startPveLevel(floor, level){
+  const d=getPveData();
+  const maxUnlocked=Math.min(d.floor||1,PVE_ACTIVE_FLOORS);
+  if(floor>maxUnlocked || floor<1 || floor>PVE_ACTIVE_FLOORS){ say('🔒 未解鎖的樓層', 1800); return; }
+  if(level>1 && !ensureLevelRec(d,floor,level-1).cleared){ say('先打敗上一關啦！', 1800); return; }
+  const rec=ensureLevelRec(d,floor,level);
+  const now=Date.now();
+  if(rec.attempts>0 && now<(rec.nextAt||0)){
+    say('⏳ 冷卻中，仲要等 '+fmtCountdown(rec.nextAt-now), 2200);
+    renderPveHub();
+    return;
+  }
+  ctx();
+  pveSelectedFloor=floor;
+  pveStartBattle(floor, level);
+}
 function pveNextQuestion(){
   if(!pve) return;
   pve.round++;
-  const q=makeQuestion(pve.enemy.diff);
+  const q=makeAnyQuestion(pve.enemy.diff);
   pve.q=q; pve.locked=false;
-  const ri=$('#pveRoundInfo');
-  if(ri) ri.textContent = (pve.mode==='stage' ? ('第 '+(pve.stage+1)+' 關 · 第 '+pve.round+' 回合') : ('♾️ 第 '+pve.wave+' 波 · 第 '+pve.round+' 回合'));
+  pveRenderFighters();
   $('#pvePrompt').innerHTML=q.prompt;
   $('#pvePrompt').classList.toggle('stepmode', q.type==='step');
   const fb=$('#pveFeedback'); if(fb){ fb.textContent=''; fb.className='feedback'; }
@@ -2832,6 +3953,44 @@ function pveNextQuestion(){
     btn.addEventListener('click',()=>pveAnswer(i));
     box.appendChild(btn);
   });
+}
+/* ---- level timer (floor 2+) ---- */
+function pveUpdateTimerUI(remain){
+  const txt=$('#pveTimerText'); if(txt) txt.textContent='⏱ '+fmtCountdown(remain);
+  const bar=$('#pveTimerBar'); if(bar && pve && pve.timeLimit) bar.style.width=Math.max(0,Math.min(100,remain/(pve.timeLimit*1000)*100))+'%';
+  const box=$('#pveTimer');
+  if(box){ box.classList.toggle('warn', remain<=30000 && remain>10000); box.classList.toggle('danger', remain<=10000); }
+}
+function pveStartTimer(){
+  pveStopTimer();
+  if(!pve || !pve.timeLimit) return;
+  const box=$('#pveTimer'); if(box) box.classList.remove('hidden','warn','danger');
+  pve.timerEndAt=Date.now()+pve.timeLimit*1000;
+  pve.lastTickSec=0;
+  pveUpdateTimerUI(pve.timeLimit*1000);
+  pveTimerInt=setInterval(pveTimerTick, 200);
+}
+function pveStopTimer(){
+  if(pveTimerInt){ clearInterval(pveTimerInt); pveTimerInt=null; }
+  if(pve) pve.timerEndAt=0;
+  const box=$('#pveTimer'); if(box) box.classList.remove('warn','danger');
+}
+function pveTimerTick(){
+  if(!pve || !pve.timerEndAt || pve.ended){ pveStopTimer(); return; }
+  const remain=pve.timerEndAt-Date.now();
+  pveUpdateTimerUI(Math.max(0,remain));
+  const sec=Math.ceil(Math.max(0,remain)/1000);
+  if(sec<=10 && sec>0 && sec!==pve.lastTickSec){
+    pve.lastTickSec=sec;
+    try{ tone(880,0,.05,'square',0.05); }catch(e){}
+  }
+  if(remain<=0) pveTimeUp(pve.token);
+}
+function pveTimeUp(token){
+  if(!pve || pve.token!==token || pve.ended) return;
+  pve.locked=true;
+  pveFloat('#pvePlayerSprite','⏰');
+  pveFinishLevel(false,'timeout');
 }
 function pveAnim(sel, cls, ms){
   const el=$(sel); if(!el) return;
@@ -2857,58 +4016,79 @@ function pveWeaponFx(fx, emoji){
   setTimeout(()=>d.remove(), 800);
 }
 function pveAnswer(i){
-  if(!pve||pve.locked) return;
+  if(!pve||pve.locked||pve.ended) return;
   pve.locked=true;
   const q=pve.q, token=pve.token;
   const btns=[...$('#pveOptions').children];
   btns.forEach(b=>b.disabled=true);
+  const meta=optMetaOf(q,i);
   const isCorrect=(i===q.correctIndex);
-  const isMinor=(!isCorrect && i===q.minorIndex);
+  const sc=isCorrect?1:clampScore(meta.score);
+  pve.answered++;
+  pve.scoreSum += sc;
   btns.forEach((b,idx)=>{ if(idx===q.correctIndex) b.classList.add('correct'); });
-  if(!isCorrect) btns[i].classList.add('wrong'); else btns[i].classList.add('pick');
+  if(isCorrect) btns[i].classList.add('pick');
+  else if(sc>0) btns[i].classList.add('partial');
+  else btns[i].classList.add('wrong');
   const fb=$('#pveFeedback');
-  if(isCorrect){
+  if(sc>0){
     const fac=(q.diff==='hard'?1.35:(q.diff==='medium'?1.05:0.85));
     const eqW=getEquippedWeapon();
     let wBonus=0, wDef=null;
     if(eqW){ const def=PVE_WEAPONS.find(d=>d.key===eqW.key); if(def){ wBonus=def.atk; wDef=def; } }
-    let dmg=Math.max(1, Math.round(pve.player.atk*fac)+wBonus);
+    let baseDmg=Math.max(1, Math.round(pve.player.atk*fac)+wBonus);
     let extraTxt='';
-    if(wDef && wDef.effect==='crit20' && Math.random()<0.20){ dmg=Math.round(dmg*1.6); extraTxt+=' 💥暴擊！'; }
+    if(wDef && wDef.effect==='crit20' && Math.random()<0.20){ baseDmg=Math.round(baseDmg*1.6); extraTxt+=' 💥暴擊！'; }
+    let dmg=Math.max(1, Math.round(baseDmg*sc));
     pve.enemy.hp=Math.max(0, pve.enemy.hp-dmg);
-    pve.correct++;
-    if(pve.mode==='endless'){ pve.xp+=2; }
+    if(isCorrect) pve.correct++;
+    if(q.type==='area') pve.areaScore=(pve.areaScore||0)+sc;
     let wTxt='';
     if(wDef){
-      if(wDef.effect==='heal2'){ pve.player.hp=Math.min(pve.player.maxhp, pve.player.hp+2); extraTxt+=' 💚+2 HP'; pveFloat('#pvePlayerSprite','+2','heal'); }
+      if(wDef.effect==='heal2'){
+        const before=pve.player.hp;
+        pve.player.hp=Math.min(pve.player.maxhp, pve.player.hp+2);
+        const healed=pve.player.hp-before;
+        if(healed>0){ extraTxt+=' 💚+'+healed+' HP'; pveFloat('#pvePlayerSprite','+'+healed,'heal'); }
+        else extraTxt+=' 💚HP 已滿';
+      }
       if(wDef.effect==='stun20' && Math.random()<0.20){ pve.enemy.stunned=true; extraTxt+=' ⚡麻痺！'; }
       pveWeaponFx(wDef.fx, wDef.fxEmoji);
       const wr=useWeaponDurability();
       if(wr) wTxt='（'+wDef.emoji+' 耐久 '+wr.dur+'/'+wDef.dur+(wr.broke?'，武器壞咗！':'')+'）';
     }
-    if(fb){ fb.innerHTML='✓ 答啱！'+charName()+' 攻擊 −'+dmg+extraTxt+wTxt; fb.className='feedback ok'; }
-    sndCorrect(); applyUxie(1,1,2,0); mascotAnim('hop'); eyeStarPop();
+    // Proportional enemy counter-attack for partial answers
+    let counterTxt='';
+    if(sc<0.999){
+      let cdmg=Math.round(pve.enemy.atk*(1-sc));
+      if(cdmg>0){
+        if(pve.enemy.stunned){ cdmg=Math.max(1,Math.round(cdmg*0.5)); pve.enemy.stunned=false; counterTxt='（⚡麻痺：反擊減半）'; }
+        pve.player.hp=Math.max(0, pve.player.hp-cdmg);
+        counterTxt+=' 敵人反擊 −'+cdmg;
+        pveFloat('#pvePlayerSprite','-'+cdmg);
+        pveBurst('#pvePlayerSprite');
+        pveAnim('#pveEnemySprite','lunge',400);
+        setTimeout(()=>pveAnim('#pvePlayerSprite','hit',450), 250);
+      }
+    }
+    if(fb){
+      if(isCorrect) fb.innerHTML='✓ 答啱！'+charName()+' 攻擊 −'+dmg+extraTxt+wTxt+(q.type==='area'?'　🪙 面積獎勵 +3':'');
+      else fb.innerHTML='△ 常見錯誤：'+(meta.why||'部分正確')+'　<b>得 '+Math.round(sc*100)+'% 分</b><br>'+charName()+' 攻擊 −'+dmg+counterTxt+extraTxt+wTxt;
+      fb.className=isCorrect?'feedback ok':'feedback minor';
+    }
+    if(isCorrect){ sndCorrect(); applyUxie(1,1,2,0); }
+    else { sndCorrect(); applyUxie(0,0,0,0); }
+    mascotAnim('hop'); eyeStarPop();
     pveFloat('#pveEnemySprite','-'+dmg);
     pveBurst('#pveEnemySprite');
     pveAnim('#pvePlayerSprite','lunge',400);
     setTimeout(()=>pveAnim('#pveEnemySprite','hit',450), 250);
-  } else if(isMinor){
-    let dmg=Math.max(1, Math.round(pve.enemy.atk*0.5));
-    let stunTxt='';
-    if(pve.enemy.stunned){ dmg=Math.max(1,Math.round(dmg*0.5)); pve.enemy.stunned=false; stunTxt='（⚡麻痺：傷害減半）'; }
-    pve.player.hp=Math.max(0, pve.player.hp-dmg);
-    if(fb){ fb.textContent='△ 未約簡！受到反擊 −'+dmg+stunTxt; fb.className='feedback minor'; }
-    sndWrong(); applyUxie(-1,-1,-1,0); mascotAnim('sad');
-    pveFloat('#pvePlayerSprite','-'+dmg);
-    pveBurst('#pvePlayerSprite');
-    pveAnim('#pveEnemySprite','lunge',400);
-    setTimeout(()=>pveAnim('#pvePlayerSprite','hit',450), 250);
   } else {
     let dmg=Math.max(1, Math.round(pve.enemy.atk));
     let stunTxt='';
     if(pve.enemy.stunned){ dmg=Math.max(1,Math.round(dmg*0.5)); pve.enemy.stunned=false; stunTxt='（⚡麻痺：傷害減半）'; }
-    pve.player.hp=Math.max(0, pve.player.hp-dmg);
-    if(fb){ fb.textContent='✗ 答錯！'+pve.enemy.name+' 反擊 −'+dmg+stunTxt; fb.className='feedback no'; }
+    pve.player.hp=Math.max(0,pve.player.hp-dmg);
+    if(fb){ fb.innerHTML='✗ 答錯！'+(meta.why&&meta.why!=='再檢查計算方法'?('常見錯誤：'+meta.why+'<br>'):'')+pve.enemy.name+' 反擊 −'+dmg+stunTxt; fb.className='feedback no'; }
     sndWrong(); applyUxie(-1,-1,-1,0); mascotAnim('sad');
     pveFloat('#pvePlayerSprite','-'+dmg);
     pveBurst('#pvePlayerSprite');
@@ -2916,8 +4096,9 @@ function pveAnswer(i){
     setTimeout(()=>pveAnim('#pvePlayerSprite','hit',450), 250);
   }
   pveRenderFighters();
+  if(pve.enemy.hp<=0 || pve.player.hp<=0) pveStopTimer();
   setTimeout(()=>{
-    if(!pve || pve.token!==token) return;
+    if(!pve || pve.token!==token || pve.ended) return;
     if(pve.enemy.hp<=0) pveEnemyDown(token);
     else if(pve.player.hp<=0) pvePlayerDown(token);
     else pveNextQuestion();
@@ -2940,63 +4121,128 @@ function pveShowResult(title, body, buttons){
   const fb=$('#pveFeedback'); if(fb) fb.textContent='';
 }
 function pveEnemyDown(token){
-  if(!pve) return;
+  if(!pve || pve.token!==token || pve.ended) return;
   pveAnim('#pveEnemySprite','faint',600);
-  if(pve.mode==='stage'){
-    const s=PVE_STAGES[pve.stage];
-    const d=getPveData();
-    const firstClear=(pve.stage>=d.stage);
-    if(pve.stage===d.stage) d.stage=Math.min(PVE_STAGES.length, d.stage+1);
-    d.wins++; savePveData(d);
-    const coins=firstClear?s.coins:2;
-    const xp=firstClear?s.xp:8;
-    addCoins(coins); const lvB=pveAddXp(xp);
-    pveShowResult('🎉 勝利！', '打敗咗 '+s.name+'！<br>🪙 +'+coins+' 金幣　✨ +'+xp+' XP'+(firstClear?'':'（重複挑戰獎勵較少）')+(lvB>0?'<br>🎉 升級獎勵：🪙 +'+lvB+' 金幣':''), [
-      {label:'再戰一次', fn:()=>startPveStage(pve.stage)},
-      {label:'返回對戰', fn:pveExit}
-    ]);
-    pve.locked=true;
-  } else {
-    pve.wave++; pve.wavesCleared++;
-    pve.xp+=8;
-    pve.player.hp=Math.min(pve.player.maxhp, pve.player.hp+Math.round(pve.player.maxhp*0.2));
-    pve.enemy=pveEnemyEndless(pve.wave);
-    pveRenderFighters();
-    const fb=$('#pveFeedback'); if(fb){ fb.textContent='💥 打敗敵人！進入第 '+pve.wave+' 波'; fb.className='feedback ok'; }
-    setTimeout(()=>{ if(!pve||pve.token!==token) return; pveNextQuestion(); }, 800);
-  }
+  pveFinishLevel(true,'win');
 }
 function pvePlayerDown(token){
-  if(!pve) return;
+  if(!pve || pve.token!==token || pve.ended) return;
   pveAnim('#pvePlayerSprite','faint',600);
+  pveFinishLevel(false,'lose');
+}
+function pveFinishLevel(won, reason){
+  if(!pve || pve.ended) return;
+  pve.ended=true;
   pve.locked=true;
-  if(pve.mode==='stage'){
-    pveShowResult('💀 戰敗…', '再試一次啦，你可以嘅！', [
-      {label:'再試一次', fn:()=>startPveStage(pve.stage)},
-      {label:'返回對戰', fn:pveExit}
-    ]);
-  } else {
-    const d=getPveData();
-    if(pve.wavesCleared>d.bestWave){ d.bestWave=pve.wavesCleared; savePveData(d); }
-    const coins=pve.wavesCleared*3+Math.floor(pve.correct/2), xp=pve.xp;
-    addCoins(coins); const lvB=pveAddXp(xp);
-    pveShowResult('♾️ 生存結束！', '撐過咗 '+pve.wavesCleared+' 波（答啱 '+pve.correct+' 題）<br>🪙 +'+coins+' 金幣　✨ +'+xp+' XP'+(lvB>0?'<br>🎉 升級獎勵：🪙 +'+lvB+' 金幣':'')+'<br>最高生存波數：'+Math.max(pve.wavesCleared,d.bestWave), [
-      {label:'再嚟一次', fn:startPveEndless},
-      {label:'返回對戰', fn:pveExit}
-    ]);
+  pveStopTimer();
+  const floor=pve.floor, level=pve.level;
+  const fd=PVE_FLOORS[floor-1], s=fd.levels[level-1];
+  const accuracy=pve.answered>0?(pve.scoreSum/pve.answered):0;
+  const accPct=Math.round(accuracy*100);
+  const d=getPveData();
+  const rec=ensureLevelRec(d,floor,level);
+  const wasCleared=!!rec.cleared;
+  const isRetry=rec.attempts>0;
+  const now=Date.now();
+  rec.attempts++;
+  if(isRetry) rec.retryCount=(rec.retryCount||0)+1;
+  rec.completed=true;
+  rec.best=Math.max(rec.best||0, accuracy);
+  rec.passed=pveLevelPassed(rec.best);
+  if(won) rec.cleared=true;
+  if(rec.passed) rec.retryCount=0;
+  rec.nextAt=now+PVE_RETRY_WAITS[Math.min(rec.retryCount||0,3)]*1000;
+  let coins=0, xp=0, areaCoins=0, lvB=0, firstClear=false;
+  if(won){
+    firstClear=!wasCleared;
+    if(firstClear){ coins=s.coins; xp=s.xp; }
+    else { coins=Math.max(2, Math.round(s.coins*0.1)); xp=Math.max(8, Math.round(s.xp*0.15)); }
+    areaCoins=Math.round(((pve.areaScore||0)+(pve.areaCorrect||0))*3);
+    d.wins=(d.wins||0)+1;
   }
+  const avg=pveFloorAvg(d,floor);
+  const allCleared=pveFloorAllCleared(d,floor);
+  let unlockedFloor=0, finalNow=false;
+  if(allCleared && pveFloorPassed(avg)){
+    const capNow=now+PVE_RETRY_WAITS[0]*1000;
+    if(floor<PVE_ACTIVE_FLOORS){
+      if((d.floor||1)<=floor){ d.floor=Math.min(PVE_ACTIVE_FLOORS, floor+1); unlockedFloor=floor+1; }
+      for(let l=1;l<=5;l++){ const r=ensureLevelRec(d,floor,l); r.retryCount=0; if((r.nextAt||0)>capNow) r.nextAt=capNow; }
+      if(unlockedFloor){ pveSelectedFloor=unlockedFloor; }
+    } else if(floor===PVE_ACTIVE_FLOORS && !d.finalCleared){
+      d.finalCleared=true; finalNow=true;
+      for(let l=1;l<=5;l++){ const r=ensureLevelRec(d,floor,l); r.retryCount=0; if((r.nextAt||0)>capNow) r.nextAt=capNow; }
+    }
+  }
+  savePveData(d);
+  if(won){
+    addCoins(coins+areaCoins);
+    lvB=pveAddXp(xp);
+  }
+  const nextLevel=(won && level<5)?level+1:0;
+  let title, body='';
+  if(finalNow) title='🎉 第 5 層完成！';
+  else if(won) title='🎉 勝利！';
+  else if(reason==='timeout') title='⏰ 時間到！';
+  else title='💀 戰敗…';
+  if(finalNow) body+='<div class="tbc">To be continued…<br>待續</div>';
+  const enemyTxt=won?('打敗咗 '+s.name+'！'):(reason==='timeout'?('未能在時限內打敗 '+s.name+'…'):('被 '+s.name+' 打敗了…'));
+  body+=enemyTxt+'<br>';
+  body+='本關準確率：<b>'+accPct+'%</b>（最佳 '+Math.round((rec.best||0)*100)+'%）<br>';
+  if(won){
+    body+='🪙 +'+(coins+areaCoins)+' 金幣'+(areaCoins>0?'（面積獎勵 +'+areaCoins+'）':'')+'　✨ +'+xp+' XP'+(firstClear?'':'（重複挑戰獎勵較少）');
+    if(lvB>0) body+='<br>🎉 升級獎勵：🪙 +'+lvB+' 金幣';
+  } else {
+    body+='（戰敗／超時不獲獎勵）';
+  }
+  body+='<br>⏳ 下次重試：<b>'+fmtCountdown(rec.nextAt-now)+'</b> 後';
+  const avgPct=Math.round(avg*100);
+  if(finalNow){
+    body+='<br>第 5 層平均：<b>'+avgPct+'%</b>（>88%）✅';
+    say('第 5 層完成！To be continued… 待續', 4200);
+  } else if(unlockedFloor){
+    body+='<br>🗝️ 第 '+floor+' 層平均 '+avgPct+'% >88%，解鎖第 '+unlockedFloor+' 層！';
+    if(unlockedFloor===PVE_ACTIVE_FLOORS) say('進入第 5 層！最終層… 待續', 3400);
+  } else if(allCleared){
+    if(pveFloorPassed(avg)) body+='<br>第 '+floor+' 層平均：<b>'+avgPct+'%</b> ✅（已通關）';
+    else body+='<br>第 '+floor+' 層平均：<b>'+avgPct+'%</b>（需 >88% 才可前往下一層，重試較低分關卡吧！）';
+  } else {
+    const cc=[1,2,3,4,5].filter(l=>ensureLevelRec(d,floor,l).cleared).length;
+    body+='<br>第 '+floor+' 層進度：已通關 '+cc+'/5 關 · 平均 '+avgPct+'%（需 >88%）';
+  }
+  const btns=[];
+  if(finalNow){
+    btns.push({label:'返回對戰', fn:()=>{ pveSelectedFloor=PVE_ACTIVE_FLOORS; pveExit(); }});
+  } else if(unlockedFloor){
+    btns.push({label:'前往第 '+unlockedFloor+' 層', fn:()=>{ pveSelectedFloor=unlockedFloor; pveExit(); }});
+    btns.push({label:'返回對戰', fn:pveExit});
+  } else if(won && nextLevel){
+    btns.push({label:'下一關 ➜', fn:()=>startPveLevel(floor,nextLevel)});
+    btns.push({label:'返回對戰', fn:pveExit});
+  } else {
+    btns.push({label:'返回對戰', fn:pveExit});
+  }
+  pveShowResult(title, body, btns);
 }
 function pveExit(){
-  if(pve && pve.mode==='endless' && !pve.locked && (pve.wavesCleared>0 || pve.xp>0)){
-    const d=getPveData();
-    if(pve.wavesCleared>d.bestWave){ d.bestWave=pve.wavesCleared; savePveData(d); }
-    const coins=pve.wavesCleared*3+Math.floor(pve.correct/2);
-    if(coins>0) addCoins(coins);
-    if(pve.xp>0) pveAddXp(pve.xp);
-    if(coins>0 || pve.xp>0) say('已結算本局獎勵：🪙 +'+coins+' · ✨ +'+pve.xp+' XP', 2600);
-  }
+  pveStopTimer();
   const rs=$('#pveResult'); if(rs){ rs.classList.add('hidden'); rs.innerHTML=''; }
   renderPveHub();
+}
+function pveCooldownTick(){
+  const hub=$('#pveHub');
+  if(!hub || hub.classList.contains('hidden')) return;
+  const els=document.querySelectorAll('.cd[data-floor][data-level]');
+  if(!els.length) return;
+  const d=getPveData();
+  let expired=false;
+  els.forEach(el=>{
+    const f=parseInt(el.getAttribute('data-floor'),10), l=parseInt(el.getAttribute('data-level'),10);
+    const r=ensureLevelRec(d,f,l);
+    const remain=(r.nextAt||0)-Date.now();
+    if(remain<=0) expired=true; else el.textContent=fmtCountdown(remain);
+  });
+  if(expired && !pve) renderPveHub();
 }
 
 /* ============================ Init ============================ */
@@ -3017,8 +4263,8 @@ $('#tabLearn').addEventListener('click',()=>switchTab('learn'));
 $('#tabPractice').addEventListener('click',()=>switchTab('practice'));
 $('#tabUxie').addEventListener('click',()=>switchTab('uxie'));
 $('#tabPve').addEventListener('click',()=>switchTab('pve'));
-$('#pveEndlessBtn').addEventListener('click', startPveEndless);
 $('#pveQuitBtn').addEventListener('click', pveExit);
+setInterval(pveCooldownTick, 1000);
 $('#tickBtn').addEventListener('click', dailyTick);
 $('#startBtn').addEventListener('click',()=>{ ctx(); startSession(); });
 $('#handsonBtn').addEventListener('click',()=>{ ctx(); startHandsOn(); });
