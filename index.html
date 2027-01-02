@@ -483,6 +483,8 @@
   .logininp:focus{outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(74,125,212,.12);}
   .loginbtns{display:flex; gap:8px; flex-wrap:wrap;}
   .loginbtns .btn{flex:1; font-size:15px; padding:12px 10px;}
+  .googlebtn{width:100%; font-size:15px; padding:12px 10px; border-color:#d5dff0; background:#fff; color:#1f2b45;}
+  .googlebtn:before{content:'G'; font-weight:900; color:#4285f4; margin-right:6px;}
   .loginmsg{font-size:14px; color:var(--muted); min-height:18px;}
   .loginclose{position:absolute; top:10px; right:12px; border:none; background:#eef3fb; width:32px; height:32px; border-radius:50%; cursor:pointer; font-size:14px; color:var(--muted);}
   .acctchip{display:inline-flex; align-items:center; gap:5px; border:1px solid #dbe5f5; background:#fff; border-radius:999px; padding:6px 12px; font-family:inherit; font-weight:700; font-size:13px; color:var(--ink); cursor:pointer; box-shadow:0 2px 8px rgba(30,60,120,.06); max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
@@ -533,6 +535,30 @@
   .pve-floor .tfn{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .pve-floor .tfs{font-size:10px; flex:0 0 auto;}
   .tower-side{background:#f7fbff; border:1px solid #e3edfb; border-radius:16px; padding:14px;}
+  .lbbtn{margin-left:auto; border:none; border-radius:999px; padding:7px 14px; font-family:inherit; font-weight:800; font-size:13px; cursor:pointer;
+    color:#3d2d08; background:linear-gradient(90deg,#ffe58a,#ffcf4d); box-shadow:0 2px 8px rgba(180,140,30,.25);}
+  .lbbtn:active{transform:scale(.95);}
+  .lbclose{margin-left:auto; border:1px solid #d9e4f5; background:#fff; border-radius:999px; padding:6px 12px; font-family:inherit; font-weight:800; font-size:12px; color:var(--muted); cursor:pointer;}
+  .lb-toolbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;}
+  .lb-userstate{font-size:12px; font-weight:700; color:var(--muted);}
+  .lb-login{border:none; border-radius:999px; padding:8px 14px; font-family:inherit; font-weight:800; font-size:12px; cursor:pointer; background:linear-gradient(90deg,#4285f4,#5ab8d6); color:#fff;}
+  .lb-status{font-size:13px; font-weight:700; color:var(--muted); background:#f7fbff; border:1px solid #e3edfb; border-radius:12px; padding:10px 12px; margin-bottom:10px; line-height:1.65;}
+  .lb-status:empty{display:none;}
+  .lb-status code{background:#eef3fb; border-radius:5px; padding:1px 5px; font-size:12px;}
+  .lb-list{display:flex; flex-direction:column; gap:8px;}
+  .lb-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:#fbfdff; border:1px solid #e3edfb; border-radius:14px; padding:10px 12px;}
+  .lb-row.me{border-color:#9dbdf0; background:#eef6ff; box-shadow:0 0 0 2px rgba(74,125,212,.12);}
+  .lb-row.top1{border-color:#f0d48a; background:#fffaf0;}
+  .lb-rank{flex:0 0 66px; font-size:15px; font-weight:900; color:var(--ink); text-align:center; white-space:nowrap;}
+  .lb-avatar{width:36px; height:36px; border-radius:50%; flex:0 0 36px; background:linear-gradient(135deg,#6f9be8,#8ed0e6); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; overflow:hidden; font-size:14px;}
+  .lb-avatar img{width:100%; height:100%; object-fit:cover;}
+  .lb-main{flex:1 1 160px; min-width:0;}
+  .lb-name{font-size:14px; font-weight:800; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .lb-sub{font-size:12px; color:var(--muted); font-weight:700; margin-top:2px;}
+  .lb-acc{font-size:15px; font-weight:900; color:#3f7a60; white-space:nowrap;}
+  .lb-floors{width:100%; display:flex; gap:5px; flex-wrap:wrap; margin-top:2px;}
+  .lb-chip{font-size:10px; font-weight:800; padding:2px 7px; border-radius:999px; background:#eef3fb; color:#52627f;}
+  .tie-mark{color:#b7791f; font-weight:900;}
   .floor-title{font-size:19px; font-weight:900; color:var(--ink); margin-bottom:2px;}
   .floor-sub{font-size:12px; color:var(--muted); font-weight:700; margin-bottom:8px;}
   .facc{position:relative; height:16px; background:#e6eef9; border-radius:999px; margin:8px 0 18px;}
@@ -637,6 +663,8 @@
         <button class="btn ghost" id="registerBtn">註冊新帳戶</button>
       </div>
       <div class="loginmsg" id="loginMsg"></div>
+      <button class="btn ghost googlebtn" id="googleBtn">🔐 使用 Google 登入</button>
+      <div class="loginmsg" id="googleMsg"></div>
       <button class="btn ghost" id="guestBtn">以訪客繼續</button>
     </div>
     <div class="loginrow hidden" id="loginInfo">
@@ -1276,7 +1304,7 @@
   <!-- ============ PVE ============ -->
   <section class="pve hidden" id="pveSec">
     <div class="card" id="pveHub">
-      <div class="section-title"><span class="dot"></span>🗼 對戰 · 100 層浮空塔</div>
+      <div class="section-title"><span class="dot"></span>🗼 對戰 · 100 層浮空塔<button class="lbbtn" id="lbBtn">🏆 排行榜</button></div>
       <div class="pve-top">
         <div class="pve-char">
           <svg viewBox="0 0 240 240"><use id="pveCharUse" href="#uxieSymbol" xlink:href="#uxieSymbol" width="100%" height="100%"/></svg>
@@ -1298,6 +1326,18 @@
           <div class="pve-stages" id="pveStages"></div>
         </div>
       </div>
+    </div>
+
+    <div class="card hidden" id="pveLeaderboard">
+      <div class="section-title"><span class="dot"></span>🏆 全球排行榜<button class="lbclose" id="lbClose">✖ 返回對戰</button></div>
+      <p class="intro">按「最高樓層關卡」排名；同層同關再比較已完成樓層的平均準確率。若完全相同，雙方並列第 1 名並以 <b>=</b> 標示，下一名跳過第 2 名。</p>
+      <div class="lb-toolbar">
+        <button class="btn ghost devbtn" id="lbRefresh">🔄 重新整理</button>
+        <span id="lbUserState" class="lb-userstate"></span>
+        <button class="btn lb-login hidden" id="lbLoginBtn">🔐 使用 Google 登入</button>
+      </div>
+      <div id="lbStatus" class="lb-status"></div>
+      <div id="lbList" class="lb-list"></div>
     </div>
 
     <div class="card hidden" id="pveBattle">
@@ -2320,7 +2360,7 @@ function makeAnyQuestion(diff){
 /* ============================ Storage (+ local accounts namespace) ============================ */
 const DAY=86400000;
 const SCHEDULE=[1,3,7,14];
-const ACCT_GLOBAL_KEYS=['frieze_accounts','frieze_current_user','frieze_dev','frieze_guest_mode'];
+const ACCT_GLOBAL_KEYS=['frieze_accounts','frieze_current_user','frieze_dev','frieze_guest_mode','frieze_google_profile'];
 let currentUser=null;
 try{ const cu=localStorage.getItem('frieze_current_user'); if(cu) currentUser=JSON.parse(cu); }catch(e){}
 function isGlobalKey(k){ return ACCT_GLOBAL_KEYS.indexOf(k)>=0; }
@@ -2362,15 +2402,25 @@ function migrateGuestToUser(name){
     try{ const v=localStorage.getItem(k); if(v!==null){ localStorage.setItem(prefix+k, v); localStorage.removeItem(k); } }catch(e){}
   });
 }
+function isGoogleUser(){ return typeof currentUser==='string' && currentUser.indexOf('google:')===0; }
+function googleProfile(){ return load('frieze_google_profile', null) || {}; }
+function displayUserName(){
+  if(isGoogleUser()){
+    const p=googleProfile();
+    return p.name || (currentUser||'').replace(/^google:/,'Google用戶');
+  }
+  return currentUser || '訪客';
+}
 function renderAccountUI(){
   const nameEl=$('#acctName');
-  if(nameEl) nameEl.textContent = currentUser || '訪客';
+  if(nameEl) nameEl.textContent = displayUserName();
   const form=$('#loginForm'), info=$('#loginInfo'), close=$('#loginClose');
   if(form) form.classList.toggle('hidden', !!currentUser);
   if(info) info.classList.toggle('hidden', !currentUser);
-  const who=$('#loginWho'); if(who) who.textContent = currentUser ? ('已登入：'+currentUser) : '';
+  const who=$('#loginWho'); if(who) who.textContent = currentUser ? ('已登入：'+displayUserName()+(isGoogleUser()?'（Google）':'')) : '';
   if(close) close.classList.toggle('hidden', !currentUser && !load('frieze_guest_mode', false));
   const gb=$('#guestBtn'); if(gb) gb.classList.toggle('hidden', !!currentUser);
+  if(typeof updateGoogleUI==='function') updateGoogleUI();
 }
 function openAccount(){
   const ov=$('#loginScreen'); if(!ov) return;
@@ -2398,7 +2448,7 @@ function doRegister(){
   const name=($('#loginName').value||'').trim();
   const pw=($('#loginPass').value||'');
   const msg=$('#loginMsg');
-  if(!name || name.length>20 || /[\\/]/.test(name)){ msg.textContent='名字要 1-20 字（唔可以有斜線）'; return; }
+  if(!name || name.length>20 || /[\\/]/.test(name) || name.indexOf('google:')===0){ msg.textContent='名字要 1-20 字（唔可以有斜線，亦不可用 google: 開頭）'; return; }
   if(!pw || pw.length<4){ msg.textContent='密碼至少 4 個字'; return; }
   const accs=getAccounts();
   if(accs[name]){ msg.textContent='呢個名字已被註冊，請登入或改另一個名'; return; }
@@ -2408,8 +2458,12 @@ function doRegister(){
   save('frieze_current_user', name); save('frieze_guest_mode', false);
   location.reload();
 }
-function doLogout(){
+async function doLogout(){
+  try{
+    if(fbAuth && fbModules && fbModules.authMod){ await fbModules.authMod.signOut(fbAuth); }
+  }catch(e){}
   try{ localStorage.removeItem('frieze_current_user'); }catch(e){}
+  try{ localStorage.removeItem('frieze_google_profile'); }catch(e){}
   save('frieze_guest_mode', false);
   location.reload();
 }
@@ -3791,6 +3845,7 @@ function renderPveHub(){
   const hub=$('#pveHub'), bat=$('#pveBattle');
   if(hub) hub.classList.remove('hidden');
   if(bat) bat.classList.add('hidden');
+  const lbEl=$('#pveLeaderboard'); if(lbEl) lbEl.classList.add('hidden');
   if(pveTimerInt) pveStopTimer();
   pve=null;
   updateScratchBtn();
@@ -4179,6 +4234,7 @@ function pveFinishLevel(won, reason){
     addCoins(coins+areaCoins);
     lvB=pveAddXp(xp);
   }
+  if(typeof syncCloudData==='function') syncCloudData();
   const nextLevel=(won && level<5)?level+1:0;
   let title, body='';
   if(finalNow) title='🎉 第 5 層完成！';
@@ -4245,6 +4301,335 @@ function pveCooldownTick(){
   if(expired && !pve) renderPveHub();
 }
 
+/* ============================ Firebase: Google login + global leaderboard ============================ */
+/* === FIREBASE SETUP ===
+  1) Create a Firebase project (https://console.firebase.google.com)
+  2) Add a Web App and copy its config values below
+  3) Build > Authentication > Sign-in method > enable Google
+  4) Build > Firestore Database > Create database
+  5) Host the file over HTTPS (Firebase Hosting / GitHub Pages etc.)
+  Firestore rules:
+    match /databases/{database}/documents {
+      match /users/{uid} { allow read, write: if request.auth != null && request.auth.uid == uid; }
+      match /leaderboard/{uid} {
+        allow read: if request.auth != null;
+        allow write: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+*/
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyCu3-ZeU7B_WtrulzUjIY4yxuudFPSDm-g",
+  authDomain: "frieze-app-aa096.firebaseapp.com",
+  projectId: "frieze-app-aa096",
+  storageBucket: "frieze-app-aa096.firebasestorage.app",
+  messagingSenderId: "32958994714",
+  appId: "1:32958994714:web:e81dd16eb2fb384e5ab4a3",
+  measurementId: "G-EDQKWYPW60"
+}; (typeof window!=='undefined' && window.FIREBASE_CONFIG) || {});
+let fbReadyPromise=null, fbApp=null, fbAuth=null, fbDb=null, fbUser=null, fbModules=null, fbInitError=null;
+function firebaseConfigured(){
+  return !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.authDomain && FIREBASE_CONFIG.projectId && FIREBASE_CONFIG.appId);
+}
+async function initFirebase(){
+  if(!firebaseConfigured()) return false;
+  if(fbReadyPromise) return fbReadyPromise;
+  fbReadyPromise=(async()=>{
+    try{
+      const base='https://www.gstatic.com/firebasejs/10.12.2/';
+      const [appMod, authMod, dbMod]=await Promise.all([
+        import(base+'firebase-app.js'),
+        import(base+'firebase-auth.js'),
+        import(base+'firebase-firestore.js')
+      ]);
+      fbModules={authMod, dbMod};
+      fbApp=appMod.initializeApp(FIREBASE_CONFIG);
+      fbAuth=authMod.getAuth(fbApp);
+      fbDb=dbMod.getFirestore(fbApp);
+      authMod.onAuthStateChanged(fbAuth, user=>{ handleAuthStateChange(user); });
+      try{ authMod.getRedirectResult(fbAuth).catch(()=>{}); }catch(e){}
+      return true;
+    }catch(e){
+      fbInitError=e; fbReadyPromise=null;
+      console.warn('Firebase init failed', e);
+      return false;
+    }
+  })();
+  return fbReadyPromise;
+}
+function updateGoogleUI(){
+  const gm=$('#googleMsg');
+  if(gm){
+    if(isGoogleUser()) gm.textContent='✓ 已使用 Google 登入：'+displayUserName();
+    else if(!firebaseConfigured()) gm.textContent='⚠️ 未設定 Firebase，Google 登入暫不可用（請在排行榜查看設定方法）';
+    else gm.textContent='';
+  }
+  const lbLogin=$('#lbLoginBtn');
+  if(lbLogin) lbLogin.classList.toggle('hidden', !!fbUser || !firebaseConfigured());
+}
+async function googleLogin(){
+  const msg=$('#googleMsg');
+  if(!firebaseConfigured()){
+    if(msg) msg.textContent='⚠️ 未設定 Firebase：請先建立 Firebase 專案並在 frieze.html 填入 FIREBASE_CONFIG（詳見排行榜頁）。';
+    return;
+  }
+  if(msg) msg.textContent='連線 Google 中…';
+  const ok=await initFirebase();
+  if(!ok){
+    if(msg) msg.textContent='⚠️ Firebase 連線失敗，請檢查網絡及設定。';
+    return;
+  }
+  try{
+    const provider=new fbModules.authMod.GoogleAuthProvider();
+    try{ provider.setCustomParameters({prompt:'select_account'}); }catch(e){}
+    await fbModules.authMod.signInWithPopup(fbAuth, provider);
+  }catch(e){
+    try{
+      if(e && (e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')){
+        await fbModules.authMod.signInWithRedirect(fbAuth, provider);
+        return;
+      }
+    }catch(e2){}
+    if(msg) msg.textContent='Google 登入失敗：'+((e&&e.message)||e);
+  }
+}
+async function handleAuthStateChange(user){
+  fbUser=user||null;
+  const target=fbUser?('google:'+fbUser.uid):null;
+  if(fbUser && currentUser && !isGoogleUser() && currentUser!==target){
+    // A local account is active; don't overwrite it with a stale Google session.
+    try{ await fbModules.authMod.signOut(fbAuth); }catch(e){}
+    fbUser=null;
+    updateGoogleUI();
+    return;
+  }
+  if(fbUser){
+    const profile={
+      uid:fbUser.uid,
+      name:fbUser.displayName || (fbUser.email?fbUser.email.split('@')[0]:'Google朋友'),
+      email:fbUser.email||'',
+      photoURL:fbUser.photoURL||''
+    };
+    if(currentUser===target){
+      save('frieze_google_profile', profile);
+      updateGoogleUI();
+      renderAccountUI();
+      try{ await syncCloudData(); }catch(e){}
+      if($('#pveLeaderboard') && !$('#pveLeaderboard').classList.contains('hidden')) renderLeaderboard();
+      return;
+    }
+    // First Google login: keep current local/guest data snapshot, move to Google namespace
+    const snap={};
+    CLOUD_SYNC_KEYS.forEach(k=>{ const v=load(k, null); if(v!==null) snap[k]=v; });
+    currentUser=target;
+    try{ localStorage.setItem('frieze_current_user', JSON.stringify(currentUser)); }catch(e){}
+    save('frieze_google_profile', profile);
+    let cloud=null;
+    try{
+      const {doc,getDoc}=fbModules.dbMod;
+      const snapDoc=await getDoc(doc(fbDb,'users',fbUser.uid));
+      if(snapDoc.exists()) cloud=snapDoc.data();
+    }catch(e){ console.warn('load cloud failed', e); }
+    if(cloud && cloud.data && typeof cloud.data==='object'){
+      CLOUD_SYNC_KEYS.forEach(k=>{ if(cloud.data[k]!==undefined && cloud.data[k]!==null) save(k, cloud.data[k]); });
+    } else {
+      CLOUD_SYNC_KEYS.forEach(k=>{ if(snap[k]!==undefined) save(k, snap[k]); });
+    }
+    await syncCloudData();
+    try{ location.reload(); }catch(e){}
+    return;
+  }
+  // Logged out
+  if(isGoogleUser()){
+    try{ localStorage.removeItem('frieze_current_user'); }catch(e){}
+    try{ localStorage.removeItem('frieze_google_profile'); }catch(e){}
+    currentUser=null;
+    save('frieze_guest_mode', false);
+    try{ location.reload(); }catch(e){}
+    return;
+  }
+  updateGoogleUI();
+  renderAccountUI();
+}
+async function syncCloudData(){
+  if(!firebaseConfigured() || !fbUser || !fbDb || !fbModules || !isGoogleUser()) return false;
+  try{
+    const uid=fbUser.uid;
+    const data={};
+    CLOUD_SYNC_KEYS.forEach(k=>{
+      const v=load(k, null);
+      if(v!==null && v!==undefined) data[k]=v;
+    });
+    const profile=googleProfile();
+    const name=profile.name || displayUserName();
+    const {doc,setDoc}=fbModules.dbMod;
+    await setDoc(doc(fbDb,'users',uid), {
+      profile:{name, photoURL:profile.photoURL||'', email:profile.email||''},
+      data,
+      updatedAt:Date.now()
+    }, {merge:true});
+    const stats=getRankStats();
+    await setDoc(doc(fbDb,'leaderboard',uid), {
+      uid,
+      name,
+      photoURL:profile.photoURL||'',
+      email:profile.email||'',
+      reachedFloor:stats.reachedFloor,
+      reachedLevel:stats.reachedLevel,
+      avgFloorAccuracy:stats.avgFloorAccuracy,
+      floorAccuracies:stats.floorAccuracies,
+      clearedFloors:stats.clearedFloors,
+      updatedAt:Date.now()
+    }, {merge:true});
+    return true;
+  }catch(e){
+    console.warn('Cloud sync failed', e);
+    return false;
+  }
+}
+/* ---- local rank stats + ranking/tie logic ---- */
+function getRankStats(data){
+  const d=data || getPveData();
+  const maxFloor=Math.min(PVE_ACTIVE_FLOORS, d.floor||1);
+  let reachedFloor=1, reachedLevel=1;
+  for(let f=1; f<=maxFloor; f++){
+    let prevCleared=true;
+    for(let l=1; l<=5; l++){
+      const rec=ensureLevelRec(d,f,l);
+      const unlocked=(l===1)?true:prevCleared;
+      if(!unlocked) break;
+      reachedFloor=f; reachedLevel=l;
+      prevCleared=!!rec.cleared;
+      if(!prevCleared) break;
+    }
+  }
+  const floorAccuracies=[];
+  let clearedFloors=0, sumAcc=0;
+  for(let f=1; f<=PVE_ACTIVE_FLOORS; f++){
+    let clearedCount=0;
+    for(let l=1; l<=5; l++) if(ensureLevelRec(d,f,l).cleared) clearedCount++;
+    if(clearedCount>0){
+      const acc=pveFloorAvg(d,f);
+      floorAccuracies.push({floor:f, name:getFloorThemeName(f), cleared:clearedCount, accuracy:Math.round(acc*10000)/10000});
+      if(clearedCount===5){ clearedFloors++; sumAcc+=acc; }
+    }
+  }
+  const avgFloorAccuracy=clearedFloors ? Math.round(sumAcc/clearedFloors*10000)/10000 : 0;
+  return {reachedFloor, reachedLevel, floorAccuracies, clearedFloors, avgFloorAccuracy};
+}
+function computeLeaderboard(entries){
+  const arr=(entries||[]).filter(e=>e && typeof e==='object').map(e=>({
+    ...e,
+    reachedFloor:Number(e.reachedFloor)||1,
+    reachedLevel:Number(e.reachedLevel)||1,
+    avgFloorAccuracy:Math.round((Number(e.avgFloorAccuracy)||0)*10000)/10000,
+    floorAccuracies:Array.isArray(e.floorAccuracies)?e.floorAccuracies:[]
+  }));
+  arr.sort((a,b)=>
+    b.reachedFloor-a.reachedFloor ||
+    b.reachedLevel-a.reachedLevel ||
+    b.avgFloorAccuracy-a.avgFloorAccuracy ||
+    String(a.name||'').localeCompare(String(b.name||''))
+  );
+  const counts={};
+  arr.forEach(e=>{
+    e._key=e.reachedFloor+'|'+e.reachedLevel+'|'+e.avgFloorAccuracy.toFixed(4);
+    counts[e._key]=(counts[e._key]||0)+1;
+  });
+  let lastKey=null, lastRank=0;
+  arr.forEach((e,i)=>{
+    if(e._key===lastKey){ e.rank=lastRank; }
+    else { e.rank=i+1; lastKey=e._key; lastRank=e.rank; }
+    e.tied=counts[e._key]>1;
+    e.rankDisplay=e.tied ? (e.rank+'=') : String(e.rank);
+  });
+  return arr;
+}
+function fmtAcc(a){ return (Math.round((Number(a)||0)*1000)/10)+'%'; }
+function renderLeaderboardRows(ranked, myUid){
+  return ranked.map(e=>{
+    const medal=e.rank===1?'🥇':(e.rank===2?'🥈':(e.rank===3?'🥉':''));
+    const rankTxt=medal+' '+escapeHtml(e.rankDisplay);
+    const initial=String(e.name||'?').slice(0,1).toUpperCase();
+    const avatar=e.photoURL ? ('<img src="'+escapeHtml(e.photoURL)+'" alt="">') : escapeHtml(initial);
+    const chips=(e.floorAccuracies||[]).map(fa=>
+      '<span class="lb-chip">F'+escapeHtml(fa.floor)+' '+escapeHtml(fa.cleared||0)+'/5 · '+Math.round((Number(fa.accuracy)||0)*100)+'%</span>'
+    ).join('');
+    const isMe=(myUid && e.uid===myUid) || !!e.isLocal;
+    return '<div class="lb-row'+(isMe?' me':'')+(e.rank===1?' top1':'')+'">'+
+      '<div class="lb-rank">'+rankTxt+'</div>'+
+      '<div class="lb-avatar">'+avatar+'</div>'+
+      '<div class="lb-main"><div class="lb-name">'+escapeHtml(e.name||'玩家')+'</div>'+
+      '<div class="lb-sub">第 '+e.reachedFloor+' 層 第 '+e.reachedLevel+' 關 · 平均準確率 '+fmtAcc(e.avgFloorAccuracy)+'</div></div>'+
+      '<div class="lb-acc">'+fmtAcc(e.avgFloorAccuracy)+'</div>'+
+      (chips?('<div class="lb-floors">'+chips+'</div>'):'')+
+      '</div>';
+  }).join('');
+}
+function openLeaderboard(){
+  const hub=$('#pveHub'), bat=$('#pveBattle'), lb=$('#pveLeaderboard');
+  if(hub) hub.classList.add('hidden');
+  if(bat) bat.classList.add('hidden');
+  if(lb) lb.classList.remove('hidden');
+  updateScratchBtn();
+  renderLeaderboard();
+}
+function closeLeaderboard(){
+  const lb=$('#pveLeaderboard'); if(lb) lb.classList.add('hidden');
+  renderPveHub();
+}
+async function renderLeaderboard(){
+  const status=$('#lbStatus'), list=$('#lbList'), userState=$('#lbUserState'), loginBtn=$('#lbLoginBtn');
+  if(!status || !list) return;
+  const localStats=getRankStats();
+  const localName=displayUserName();
+  const localLine='本機進度：第 '+localStats.reachedFloor+' 層 第 '+localStats.reachedLevel+' 關 · 平均 '+fmtAcc(localStats.avgFloorAccuracy);
+  if(!firebaseConfigured()){
+    if(userState) userState.textContent=localLine;
+    if(loginBtn) loginBtn.classList.add('hidden');
+    status.innerHTML='⚠️ 全球排行榜未啟用：請在 <code>frieze.html</code> 的 <code>FIREBASE_CONFIG</code> 填入 Firebase 設定（apiKey、authDomain、projectId、appId），並開啟 Google 登入及 Firestore，然後以 HTTPS 開啟本頁。<br>啟用後即可使用 Google 登入並與全球玩家比較。';
+    const own={uid:'local', name:localName+'（本機）', isLocal:true, ...localStats};
+    list.innerHTML=renderLeaderboardRows(computeLeaderboard([own]), null);
+    return;
+  }
+  const ok=await initFirebase();
+  if(!ok){
+    if(userState) userState.textContent=localLine;
+    status.textContent='⚠️ Firebase 連線失敗，請檢查網絡或 FIREBASE_CONFIG 設定。';
+    list.innerHTML='';
+    return;
+  }
+  const profile=googleProfile();
+  const logged=!!(fbUser && isGoogleUser());
+  if(userState) userState.textContent=(logged?('已登入：'+(profile.name||displayUserName())+' · '):'')+localLine;
+  if(loginBtn) loginBtn.classList.toggle('hidden', logged);
+  if(!logged){
+    status.innerHTML='請先使用 Google 登入，即可同步你的進度並查看全球排行榜。<br>你目前的本機進度：第 '+localStats.reachedFloor+' 層 第 '+localStats.reachedLevel+' 關（平均 '+fmtAcc(localStats.avgFloorAccuracy)+'）。';
+    const own={uid:'local', name:localName+'（本機）', isLocal:true, ...localStats};
+    list.innerHTML=renderLeaderboardRows(computeLeaderboard([own]), null);
+    return;
+  }
+  status.textContent='載入排行榜中…';
+  list.innerHTML='';
+  try{
+    const {collection,getDocs}=fbModules.dbMod;
+    const snap=await getDocs(collection(fbDb,'leaderboard'));
+    const entries=[];
+    snap.forEach(docSnap=>{ const e=docSnap.data(); if(e) entries.push(e); });
+    const ranked=computeLeaderboard(entries);
+    if(!ranked.length){
+      status.textContent='暫時未有玩家上榜，完成第一關就可以上榜！';
+      list.innerHTML='';
+    } else {
+      status.textContent='共 '+ranked.length+' 位玩家上榜 · 同層同關同準確率會以 = 並列，下一名跳過';
+      list.innerHTML=renderLeaderboardRows(ranked, fbUser.uid);
+    }
+  }catch(e){
+    console.warn('Leaderboard load failed', e);
+    status.textContent='讀取排行榜失敗：'+((e&&e.message)||e);
+  }
+}
+
 /* ============================ Init ============================ */
 function switchTab(name){
   const map={learn:['#tabLearn','#learnSec'], practice:['#tabPractice','#pracSec'], uxie:['#tabUxie','#uxieSec'], pve:['#tabPve','#pveSec'], history:['#tabHistory','#historySec'], dev:['#tabDev','#devSec']};
@@ -4264,6 +4649,10 @@ $('#tabPractice').addEventListener('click',()=>switchTab('practice'));
 $('#tabUxie').addEventListener('click',()=>switchTab('uxie'));
 $('#tabPve').addEventListener('click',()=>switchTab('pve'));
 $('#pveQuitBtn').addEventListener('click', pveExit);
+$('#lbBtn').addEventListener('click', openLeaderboard);
+$('#lbClose').addEventListener('click', closeLeaderboard);
+$('#lbRefresh').addEventListener('click', renderLeaderboard);
+$('#lbLoginBtn').addEventListener('click', googleLogin);
 setInterval(pveCooldownTick, 1000);
 $('#tickBtn').addEventListener('click', dailyTick);
 $('#startBtn').addEventListener('click',()=>{ ctx(); startSession(); });
@@ -4326,6 +4715,7 @@ $('#registerBtn').addEventListener('click', doRegister);
   if(el) el.addEventListener('keydown', e=>{ if(e.key==='Enter') doLogin(); });
 });
 $('#guestBtn').addEventListener('click', guestContinue);
+$('#googleBtn').addEventListener('click', googleLogin);
 $('#logoutBtn').addEventListener('click', doLogout);
 $('#loginClose').addEventListener('click', closeAccount);
 $('#charPick').querySelectorAll('.charopt').forEach(b=>{ b.addEventListener('click', ()=>setCharacter(b.getAttribute('data-char'))); });
@@ -4333,6 +4723,8 @@ renderAccountUI();
 if(!currentUser && !load('frieze_guest_mode', false)){ openAccount(); }
 applyCharacter();
 renderPveHub();
+updateGoogleUI();
+if(firebaseConfigured()) initFirebase();
 // remove legacy cloud-sync keys if present
 ['frieze_sheets_url','frieze_dev_pass','frieze_pending'].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
 renderUxieUI();
