@@ -4317,8 +4317,7 @@ function pveCooldownTick(){
       }
     }
 */
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
+const FIREBASE_CONFIG = Object.assign({
   apiKey: "AIzaSyCu3-ZeU7B_WtrulzUjIY4yxuudFPSDm-g",
   authDomain: "frieze-app-aa096.firebaseapp.com",
   projectId: "frieze-app-aa096",
@@ -4326,7 +4325,8 @@ const firebaseConfig = {
   messagingSenderId: "32958994714",
   appId: "1:32958994714:web:e81dd16eb2fb384e5ab4a3",
   measurementId: "G-EDQKWYPW60"
-}; (typeof window!=='undefined' && window.FIREBASE_CONFIG) || {});
+}, (typeof window!=='undefined' && window.FIREBASE_CONFIG) || {});
+const CLOUD_SYNC_KEYS=['frieze_pve','frieze_stats','frieze_uxie','frieze_bank','frieze_wronglog','frieze_unlocked_mewtwo','frieze_character'];
 let fbReadyPromise=null, fbApp=null, fbAuth=null, fbDb=null, fbUser=null, fbModules=null, fbInitError=null;
 function firebaseConfigured(){
   return !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.authDomain && FIREBASE_CONFIG.projectId && FIREBASE_CONFIG.appId);
